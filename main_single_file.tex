@@ -1,0 +1,300 @@
+%% Misfit paper -- single-file version: paste this whole thing into main.tex on Overleaf.
+%% References are in the filecontents block below (references.bib).
+
+\begin{filecontents*}[overwrite]{references.bib}
+%% Add your references here (e.g., copy BibTeX from Google Scholar / ACM DL / DBLP).
+
+@techreport{jonas2019cloud,
+  author      = {Eric Jonas and Johann Schleier-Smith and Vikram Sreekanti and Chia-Che Tsai and Anurag Khandelwal and Qifan Pu and Vaishaal Shankar and Joao Carreira and Karl Krauth and Neeraja Yadwadkar and Joseph E. Gonzalez and Raluca Ada Popa and Ion Stoica and David A. Patterson},
+  title       = {Cloud Programming Simplified: A {Berkeley} View on Serverless Computing},
+  institution = {EECS Department, University of California, Berkeley},
+  number      = {UCB/EECS-2019-3},
+  year        = {2019}
+}
+
+@inproceedings{shahrad2020serverless,
+  author    = {Mohammad Shahrad and Rodrigo Fonseca and {\'I}{\~n}igo Goiri and Gohar Chaudhry and Paul Batum and Jason Cooke and Eduardo Laureano and Colby Tresness and Mark Russinovich and Ricardo Bianchini},
+  title     = {Serverless in the Wild: Characterizing and Optimizing the Serverless Workload at a Large Cloud Provider},
+  booktitle = {2020 USENIX Annual Technical Conference (USENIX ATC 20)},
+  pages     = {205--218},
+  publisher = {USENIX Association},
+  year      = {2020}
+}
+
+@article{wang2024survey,
+  author  = {Lei Wang and Chen Ma and Xueyang Feng and Zeyu Zhang and Hao Yang and Jingsen Zhang and Zhiyuan Chen and Jiakai Tang and Xu Chen and Yankai Lin and Wayne Xin Zhao and Zhewei Wei and Jirong Wen},
+  title   = {A Survey on Large Language Model based Autonomous Agents},
+  journal = {Frontiers of Computer Science},
+  volume  = {18},
+  number  = {6},
+  pages   = {186345},
+  year    = {2024}
+}
+
+@inproceedings{yao2023react,
+  author    = {Shunyu Yao and Jeffrey Zhao and Dian Yu and Nan Du and Izhak Shafran and Karthik Narasimhan and Yuan Cao},
+  title     = {{ReAct}: Synergizing Reasoning and Acting in Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+
+@inproceedings{schick2023toolformer,
+  author    = {Timo Schick and Jane Dwivedi-Yu and Roberto Dess{\`i} and Roberta Raileanu and Maria Lomeli and Eric Hambro and Luke Zettlemoyer and Nicola Cancedda and Thomas Scialom},
+  title     = {Toolformer: Language Models Can Teach Themselves to Use Tools},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023}
+}
+
+@inproceedings{park2023generative,
+  author    = {Joon Sung Park and Joseph O'Brien and Carrie Jun Cai and Meredith Ringel Morris and Percy Liang and Michael S. Bernstein},
+  title     = {Generative Agents: Interactive Simulacra of Human Behavior},
+  booktitle = {Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology (UIST)},
+  publisher = {ACM},
+  address   = {San Francisco, CA, USA},
+  articleno = {2},
+  numpages  = {22},
+  year      = {2023}
+}
+
+@misc{wu2023autogen,
+  author = {Qingyun Wu and Gagan Bansal and Jieyu Zhang and Yiran Wu and Beibin Li and Erkang Zhu and Li Jiang and Xiaoyun Zhang and Shaokun Zhang and Jiale Liu and Ahmed Hassan Awadallah and Ryen W. White and Doug Burger and Chi Wang},
+  title  = {{AutoGen}: Enabling Next-Gen {LLM} Applications via Multi-Agent Conversation},
+  year   = {2023},
+  eprint = {2308.08155},
+  archivePrefix = {arXiv}
+}
+
+@misc{mcp2024,
+  author       = {{Anthropic}},
+  title        = {Model Context Protocol},
+  year         = {2024},
+  howpublished = {\url{https://modelcontextprotocol.io}}
+}
+\end{filecontents*}
+
+%% "nonacm" = draft mode: no ACM copyright box, no conference header.
+%% Remove "nonacm" when preparing the camera-ready version.
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printfolios=true}  % page numbers
+
+%% Venue information (fill in once you pick a venue)
+% \acmConference[Conf '27]{Conference Name}{Month Days, Year}{City, Country}
+% \acmYear{2027}
+% \acmDOI{XXXXXXX.XXXXXXX}
+% \acmISBN{978-X-XXXX-XXXX-X/YY/MM}
+
+\usepackage{xspace}
+\usepackage{subcaption}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+%% Name of the system/paper -- change it in one place
+\newcommand{\sysname}{Misfit\xspace}
+
+%% Inline comments for each author (set \showcommentsfalse to hide all)
+\newif\ifshowcomments
+\showcommentstrue
+\ifshowcomments
+  \newcommand{\bita}[1]{\textcolor{blue}{[Bita: #1]}}
+  \newcommand{\amir}[1]{\textcolor{teal}{[Amir: #1]}}
+  \newcommand{\antonio}[1]{\textcolor{red}{[Antonio: #1]}}
+  \newcommand{\todo}[1]{\textcolor{orange}{[TODO: #1]}}
+\else
+  \newcommand{\bita}[1]{}
+  \newcommand{\amir}[1]{}
+  \newcommand{\antonio}[1]{}
+  \newcommand{\todo}[1]{}
+\fi
+
+%% Page budget (6 pages): Intro ~1, Background ~1, Main Results ~3,
+%% Conclusion ~0.5, References after that.
+
+\begin{document}
+
+\title{\sysname}
+% \subtitle{Optional subtitle}
+
+\author{Bita Asoodeh}
+\affiliation{%
+  \institution{University of Edinburgh}
+  \city{Edinburgh}
+  \country{United Kingdom}}
+\email{bita.asoodeh@ed.ac.uk}
+
+\author{Amir Noohi}
+\affiliation{%
+  \institution{University of Edinburgh}
+  \city{Edinburgh}
+  \country{United Kingdom}}
+\email{amir.noohi@ed.ac.uk}
+
+\author{Antonio Barbalace}
+\affiliation{%
+  \institution{University of Edinburgh}
+  \city{Edinburgh}
+  \country{United Kingdom}}
+\email{antonio.barbalace@ed.ac.uk}
+
+\renewcommand{\shortauthors}{Asoodeh et al.}
+
+\begin{abstract}
+\todo{Write the abstract last: problem, why it matters, what we did,
+key findings (what differs, what is solved, what remains open).}
+\end{abstract}
+
+%% Generate CCS concepts at https://dl.acm.org/ccs and paste here
+% \begin{CCSXML} ... \end{CCSXML}
+% \ccsdesc[500]{...}
+
+\keywords{Serverless Computing, Agentic AI, Large Language Models, LLM Agents, Cloud Computing}
+
+\maketitle
+
+%% ================= INTRODUCTION =================
+\section{Introduction}
+\label{sec:introduction}
+
+\todo{Motivation: what is the problem and why does it matter?}
+
+\todo{What is missing in existing work?}
+
+\todo{Our approach: what does \sysname do / study?}
+
+\paragraph{Contributions.} This paper makes the following contributions:
+\begin{itemize}
+  \item \todo{Contribution 1 -- the differences (\cref{sec:differences}).}
+  \item \todo{Contribution 2 -- what is solved (\cref{sec:solved}).}
+  \item \todo{Contribution 3 -- what remains unsolved (\cref{sec:unsolved}).}
+\end{itemize}
+
+The rest of the paper is organized as follows.
+\Cref{sec:background} provides background,
+\cref{sec:main} presents our experiments and findings,
+and \cref{sec:conclusion} concludes.
+
+%% ================= BACKGROUND =================
+\section{Background}
+\label{sec:background}
+
+%% ------------------------------------------------------------------
+\subsection{Serverless Computing}
+\label{sec:bg-serverless}
+
+Serverless computing, and in particular Function-as-a-Service (FaaS),
+lets developers deploy code as short-lived, stateless functions that
+the cloud provider runs on demand, scales automatically, and bills per
+invocation~\cite{jonas2019cloud}. The provider manages servers,
+provisioning, and scaling, while functions are triggered by events such
+as HTTP requests or queue messages~\cite{shahrad2020serverless}.
+
+%% ------------------------------------------------------------------
+\subsection{Agentic AI}
+\label{sec:bg-agentic}
+
+Agentic AI refers to systems in which a large language model (LLM) does
+not just answer a single prompt, but acts as an \emph{agent} that
+pursues a goal over multiple steps~\cite{wang2024survey}. An agent
+typically runs in a loop: it reasons about the current state, decides on
+an action, executes it, observes the result, and repeats until the task
+is complete~\cite{yao2023react}.
+
+\paragraph{Components.} A typical LLM agent combines:
+(i)~a \emph{model} that plans and reasons;
+(ii)~\emph{tools}, such as code interpreters, search, databases, or
+external APIs, that the agent invokes to act on the
+world~\cite{schick2023toolformer, mcp2024};
+(iii)~\emph{memory}, which keeps short-term context within a task and
+long-term state across tasks~\cite{park2023generative}; and
+(iv)~an \emph{orchestrator} that drives the loop and handles failures.
+Multiple agents can also cooperate, each with its own role, to solve
+larger tasks~\cite{wu2023autogen}.
+
+\paragraph{Execution characteristics.} Unlike traditional request/response
+services, agentic workloads are long-running and multi-step, alternate
+between LLM inference and tool execution, spend much of their time
+waiting on external calls, carry state between steps, and have
+unpredictable, input-dependent control flow and resource demands.
+\todo{Connect these characteristics to the problem \sysname studies.}
+
+%% ------------------------------------------------------------------
+\subsection{Serverless for Agentic AI}
+\label{sec:bg-serverless-agentic}
+
+\todo{Why run agents on serverless platforms (elasticity, pay-per-use,
+isolation of tool execution), and where the two models clash (statelessness,
+execution time limits, cold starts). This motivates \cref{sec:main}.}
+
+%% ================= MAIN =================
+%% Main body: experiments + the three parts
+\section{Main Results}
+\label{sec:main}
+
+\todo{Short overview of this section.}
+
+%% ------------------------------------------------------------------
+\subsection{Experiments}
+\label{sec:experiments}
+
+\paragraph{Setup.} \todo{Hardware, software versions, configuration.}
+
+\paragraph{Methodology.} \todo{What is measured and how; number of runs.}
+
+\paragraph{Workloads.} \todo{Benchmarks / applications used.}
+
+\begin{table}[t]
+  \caption{Experimental setup.}
+  \label{tab:setup}
+  \begin{tabular}{ll}
+    \toprule
+    Component & Value \\
+    \midrule
+    CPU       & \todo{...} \\
+    Memory    & \todo{...} \\
+    OS        & \todo{...} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%% ------------------------------------------------------------------
+\subsection{Differences}
+\label{sec:differences}
+
+\todo{Describe how they differ. Example figure: \cref{fig:differences}.}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{example-image}
+  % Upload your own figure to Overleaf and use e.g.
+  % \includegraphics[width=\columnwidth]{differences.pdf}
+  \Description{TODO: text description of the figure for accessibility.}
+  \caption{\todo{Caption describing the differences.}}
+  \label{fig:differences}
+\end{figure}
+
+%% ------------------------------------------------------------------
+\subsection{Solved}
+\label{sec:solved}
+
+\todo{What is solved, how, and the evidence from the experiments.}
+
+%% ------------------------------------------------------------------
+\subsection{Not Solved}
+\label{sec:unsolved}
+
+\todo{What remains unsolved, why it is hard, and possible directions.}
+
+%% ================= CONCLUSION =================
+\section{Conclusion}
+\label{sec:conclusion}
+
+\todo{Summarize the problem, the differences we found, what is solved,
+what remains open, and future work.}
+
+% \begin{acks}
+% We thank ...
+% \end{acks}
+
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

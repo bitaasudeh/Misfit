@@ -1,0 +1,50 @@
+\section{Background}
+\label{sec:background}
+
+%% ------------------------------------------------------------------
+\subsection{Serverless Computing}
+\label{sec:bg-serverless}
+
+Serverless computing, and in particular Function-as-a-Service (FaaS),
+lets developers deploy code as short-lived, stateless functions that
+the cloud provider runs on demand, scales automatically, and bills per
+invocation~\cite{jonas2019cloud}. The provider manages servers,
+provisioning, and scaling, while functions are triggered by events such
+as HTTP requests or queue messages~\cite{shahrad2020serverless}.
+
+%% ------------------------------------------------------------------
+\subsection{Agentic AI}
+\label{sec:bg-agentic}
+
+Agentic AI refers to systems in which a large language model (LLM) does
+not just answer a single prompt, but acts as an \emph{agent} that
+pursues a goal over multiple steps~\cite{wang2024survey}. An agent
+typically runs in a loop: it reasons about the current state, decides on
+an action, executes it, observes the result, and repeats until the task
+is complete~\cite{yao2023react}.
+
+\paragraph{Components.} A typical LLM agent combines:
+(i)~a \emph{model} that plans and reasons;
+(ii)~\emph{tools}, such as code interpreters, search, databases, or
+external APIs, that the agent invokes to act on the
+world~\cite{schick2023toolformer, mcp2024};
+(iii)~\emph{memory}, which keeps short-term context within a task and
+long-term state across tasks~\cite{park2023generative}; and
+(iv)~an \emph{orchestrator} that drives the loop and handles failures.
+Multiple agents can also cooperate, each with its own role, to solve
+larger tasks~\cite{wu2023autogen}.
+
+\paragraph{Execution characteristics.} Unlike traditional request/response
+services, agentic workloads are long-running and multi-step, alternate
+between LLM inference and tool execution, spend much of their time
+waiting on external calls, carry state between steps, and have
+unpredictable, input-dependent control flow and resource demands.
+\todo{Connect these characteristics to the problem \sysname studies.}
+
+%% ------------------------------------------------------------------
+\subsection{Serverless for Agentic AI}
+\label{sec:bg-serverless-agentic}
+
+\todo{Why run agents on serverless platforms (elasticity, pay-per-use,
+isolation of tool execution), and where the two models clash (statelessness,
+execution time limits, cold starts). This motivates \cref{sec:main}.}
