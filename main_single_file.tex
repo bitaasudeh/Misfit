@@ -1,5 +1,7 @@
-%% Misfit paper -- single-file version: paste this whole thing into main.tex on Overleaf.
-%% References are in the filecontents block below (references.bib).
+%% Misfit paper for WoAIS2 '26 -- single-file version: paste this whole
+%% thing into main.tex on Overleaf (compiler: pdfLaTeX). References are in
+%% the filecontents block below. This version uses the acmart class installed
+%% on Overleaf; the folder/zip version bundles the official acmart v2.20.
 
 \begin{filecontents*}[overwrite]{references.bib}
 %% Add your references here (e.g., copy BibTeX from Google Scholar / ACM DL / DBLP).
@@ -72,16 +74,52 @@
 }
 \end{filecontents*}
 
-%% "nonacm" = draft mode: no ACM copyright box, no conference header.
-%% Remove "nonacm" when preparing the camera-ready version.
-\documentclass[sigconf,nonacm]{acmart}
-\settopmatter{printfolios=true}  % page numbers
+%% Venue: WoAIS2 '26
+%%   Second International Workshop on AI and Serverless, co-located with
+%%   ACM/IFIP Middleware 2026 (Tarragona, Spain, December 14, 2026).
+%%   CFP:    https://www.serverlesscomputing.org/woais2/cfp/
+%%   Submit: https://woais26.hotcrp.com/  (PDF only)
+%%
+%% CFP rules this template follows:
+%%   - Deadline: October 1, 2026, AoE (notification Oct 12, camera-ready Oct 16).
+%%   - ACM SIGPLAN style, 10pt font.
+%%   - At most 6 pages of technical content, INCLUDING figures, tables, and
+%%     appendices. References do not count (any number of extra pages).
+%%   - Double-blind review (see the checklist below).
+%%
+%% BEFORE YOU SUBMIT (double-blind rules from the CFP):
+%%   [ ] Set \showcommentsfalse below: the author notes print your NAMES.
+%%   [ ] No names or affiliations anywhere. The "anonymous" option already
+%%       removes them from the title block, running heads, and PDF metadata.
+%%   [ ] No acknowledgments and no funding sources (add them at camera-ready).
+%%   [ ] Cite your own prior work in the third person ("X et al. showed ..."),
+%%       and do not cite tech reports or extended versions of this paper.
+%%   [ ] No links that identify you (GitHub, lab pages). Put code/data on
+%%       https://anonymous.4open.science instead.
+%%   [ ] Figures and screenshots show no names, user names, or host names.
+%%   [ ] The PDF file name does not identify you (e.g., misfit-woais2.pdf).
+%%   [ ] Technical content ends by page 6 (references may continue after).
 
-%% Venue information (fill in once you pick a venue)
-% \acmConference[Conf '27]{Conference Name}{Month Days, Year}{City, Country}
-% \acmYear{2027}
-% \acmDOI{XXXXXXX.XXXXXXX}
-% \acmISBN{978-X-XXXX-XXXX-X/YY/MM}
+%% Submission: "review" adds line numbers (SIGPLAN strongly encourages it);
+%% "anonymous" hides authors, affiliations, emails, and the acks environment.
+\documentclass[sigplan,10pt,review,anonymous]{acmart}
+%% Hide the CCS concepts and the ACM reference block to get the most space.
+\settopmatter{printfolios=true,printccs=false,printacmref=false}
+
+%% CAMERA-READY (after acceptance): use the line below instead, delete the
+%% \settopmatter line above, and replace the venue block below with the
+%% commands from ACM's rights-form email.
+% \documentclass[sigplan,10pt,screen]{acmart}
+
+%% Venue information for the review copy (page header and first-page footer)
+\setcopyright{none}
+\acmConference[WoAIS2 '26]{Second International Workshop on AI and
+  Serverless}{December 14, 2026}{Tarragona, Spain}
+\acmYear{2026}
+\acmISBN{}
+\acmDOI{}
+%% Optional: your HotCRP paper number, printed as "Submission Id"
+% \acmSubmissionID{123}
 
 \usepackage{xspace}
 \usepackage{subcaption}
@@ -90,7 +128,8 @@
 %% Name of the system/paper -- change it in one place
 \newcommand{\sysname}{Misfit\xspace}
 
-%% Inline comments for each author (set \showcommentsfalse to hide all)
+%% Inline comments for each author (set \showcommentsfalse to hide all).
+%% They print author names, so they must be hidden in the submitted PDF.
 \newif\ifshowcomments
 \showcommentstrue
 \ifshowcomments
@@ -105,14 +144,17 @@
   \newcommand{\todo}[1]{}
 \fi
 
-%% Page budget (6 pages): Intro ~1, Background ~1, Main Results ~3,
-%% Conclusion ~0.5, References after that.
+%% Page budget (6 pages incl. figures, tables, and appendices; references
+%% are extra): Intro ~1, Background ~1, Main Results ~3, Conclusion ~0.5.
 
 \begin{document}
 
 \title{\sysname}
 % \subtitle{Optional subtitle}
 
+%% Keep the real author data: "anonymous" removes it from the PDF (text and
+%% metadata), and the camera-ready needs it. ACM also requires an ORCID for
+%% every author at camera-ready: add \orcid{xxxx-xxxx-xxxx-xxxx} after each \author.
 \author{Bita Asoodeh}
 \affiliation{%
   \institution{University of Edinburgh}
@@ -134,6 +176,7 @@
   \country{United Kingdom}}
 \email{antonio.barbalace@ed.ac.uk}
 
+%% Ignored while "anonymous" is on (the running head shows "Anon.")
 \renewcommand{\shortauthors}{Asoodeh et al.}
 
 \begin{abstract}
@@ -142,6 +185,7 @@ key findings (what differs, what is solved, what remains open).}
 \end{abstract}
 
 %% Generate CCS concepts at https://dl.acm.org/ccs and paste here
+%% (required for the camera-ready; not printed in the review copy)
 % \begin{CCSXML} ... \end{CCSXML}
 % \ccsdesc[500]{...}
 
@@ -170,7 +214,6 @@ The rest of the paper is organized as follows.
 \Cref{sec:background} provides background,
 \cref{sec:main} presents our experiments and findings,
 and \cref{sec:conclusion} concludes.
-
 %% ================= BACKGROUND =================
 \section{Background}
 \label{sec:background}
@@ -208,7 +251,7 @@ long-term state across tasks~\cite{park2023generative}; and
 Multiple agents can also cooperate, each with its own role, to solve
 larger tasks~\cite{wu2023autogen}.
 
-\paragraph{Execution characteristics.} Unlike traditional request/response
+\paragraph{Execution characteristics.} Unlike traditional request\slash response
 services, agentic workloads are long-running and multi-step, alternate
 between LLM inference and tool execution, spend much of their time
 waiting on external calls, carry state between steps, and have
@@ -222,7 +265,6 @@ unpredictable, input-dependent control flow and resource demands.
 \todo{Why run agents on serverless platforms (elasticity, pay-per-use,
 isolation of tool execution), and where the two models clash (statelessness,
 execution time limits, cold starts). This motivates \cref{sec:main}.}
-
 %% ================= MAIN =================
 %% Main body: experiments + the three parts
 \section{Main Results}
@@ -281,7 +323,6 @@ execution time limits, cold starts). This motivates \cref{sec:main}.}
 \label{sec:unsolved}
 
 \todo{What remains unsolved, why it is hard, and possible directions.}
-
 %% ================= CONCLUSION =================
 \section{Conclusion}
 \label{sec:conclusion}
@@ -289,10 +330,12 @@ execution time limits, cold starts). This motivates \cref{sec:main}.}
 \todo{Summarize the problem, the differences we found, what is solved,
 what remains open, and future work.}
 
+%% No acknowledgments or funding in the double-blind submission (CFP rule).
+%% "anonymous" hides the acks environment anyway; keep \begin{acks} and
+%% \end{acks} on lines of their own, or the build fails in anonymous mode.
 % \begin{acks}
 % We thank ...
 % \end{acks}
-
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
