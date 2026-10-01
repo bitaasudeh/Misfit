@@ -39,12 +39,5 @@ services, agentic workloads are long-running and multi-step, alternate
 between LLM inference and tool execution, spend much of their time
 waiting on external calls, carry state between steps, and have
 unpredictable, input-dependent control flow and resource demands.
-\todo{Connect these characteristics to the problem \sysname studies.}
-
-%% ------------------------------------------------------------------
-\subsection{Serverless for Agentic AI}
-\label{sec:bg-serverless-agentic}
-
-\todo{Why run agents on serverless platforms (elasticity, pay-per-use,
-isolation of tool execution), and where the two models clash (statelessness,
-execution time limits, cold starts). This motivates \cref{sec:main}.}
+\Cref{sec:char} measures each of these traits against the serverless
+contract, on the same sandbox.

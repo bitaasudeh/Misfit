@@ -1,0 +1,79 @@
+\section{The Misfit, and What the OS Should Manage}
+\label{sec:misfit}
+
+\Cref{tab:misfit} puts the findings side by side: every clause of the contract
+breaks for an agent, and each break names something the OS must manage per
+session rather than per call.
+
+\begin{table*}[t]\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.17\textwidth}p{0.15\textwidth}p{0.43\textwidth}p{0.2\textwidth}@{}}
+\toprule
+serverless clause & function & agent tool call & the OS should manage \\
+\midrule
+a call is short and stands alone & \SvExecMs\,ms, independent &
+  \AgExecMs\,ms, but one of \AgStepsPub{} dependent steps over \AgSessMin\,min;
+  sandbox idle \AgIdle\% & the session's phases (M3) \\
+no state survives a call & kept externally & stateless: \BrokenFresh\% of calls
+  broken; workspace restore: \BrokenWs\%; shared sandbox: leaks in
+  \CenOutside/\CenSess{} sessions & versioned state (M1) \\
+one memory size & peak \SvPeakTyp$\times$ mean & peak \AgPeakTyp$\times$ the
+  typical call (up to \AgPeakTypMax$\times$); 128\,MB breaks \CapABroken\% &
+  elastic envelope (M2) \\
+one cold start: boot the box & \SvColdCost\,s, nothing lost & save \SnapSave\,s
+  + restore \SnapRestoreMs\,ms; evicted GPU context: prefill \LatFour\,s
+  $\rightarrow$ \LatEight\,s & joint residency (M4) \\
+one owner, trusted code & the platform & model server, harness and sandbox,
+  three timers; commands written by a model & a session object;
+  per-call privilege \\
+\bottomrule
+\end{tabular}
+\caption{The serverless contract, clause by clause, for a function and an agent
+tool call on the same microVM (measured).}
+\label{tab:misfit}
+\end{table*}
+
+\paragraph{Why today's fixes fall short.} Each existing fix repairs one clause,
+from the point of view of one owner. Serverless agent systems keep the agent's
+state in external storage between stateless
+calls~\cite{tokal2025agentx,kollorath2026fame}, which misses the environment
+(\cref{sec:state}); rolling back after each call~\cite{alzayat2023groundhog}
+discards the work; sharing one sandbox~\cite{akkus2018sand} keeps it but trusts
+every command. Agent sandboxes now pause and resume with their
+memory~\cite{e2b2026infra,aws2026lambdamicrovms}, and research systems checkpoint
+them at every step~\cite{dong2026deltabox,wu2026crab}, but platforms still stop
+them on idle timers that know nothing of the model: AgentCore stops a session
+after 15 idle minutes~\cite{aws2026agentcore}. On the model side, serving systems
+keep or offload a session's KV cache across tool
+calls~\cite{abhyankar2024infercept,li2025continuum} without knowing what the
+sandbox does, and ThunderAgent schedules whole agent programs across GPUs and
+sandboxes for throughput~\cite{kang2026thunderagent}. No layer sees the session
+whole, so none can trade one owner's resources against another's.
+
+\paragraph{The session as the unit.} We propose that the platform's OS manage an
+\emph{agent session} as an OS manages a process: one object bundling the
+sandbox (memory, disk, processes), the session's context on the model server,
+and the harness's view of where the session is in its loop. The session, not
+the call, is scheduled, sized, versioned and torn down:
+
+\emph{M1, versioned state.} Take a copy-on-write snapshot of the session's
+memory and disk at each call boundary. Undo, retry and forks restore a version
+instead of resetting or re-running the session, and a crash loses one call. DeltaBox shows that such checkpoints of a
+Firecracker sandbox can hide under the model's decoding~\cite{dong2026deltabox};
+M1 makes them the session's default state model.
+
+\emph{M2, elastic memory.} Give each session a memory envelope: a small floor
+between calls, grown for the call that needs it (ballooning, hot-plug or a
+per-call cgroup limit) and shrunk after. Admit sessions by envelope, not peak. Sharing memory templates across sandboxes, as
+TrEnv-X does~\cite{huang2025trenvx}, lowers the floor further.
+
+\emph{M3, suspension while the model thinks.} Replace the three timers with one
+that knows the session's phase (model decoding, command running, waiting for
+the user). When the model's turn runs long, suspend the sandbox to a snapshot
+and free its memory; resume it when the next command arrives. SpecBox works in the
+other direction, warming a sandbox while the model decodes~\cite{zhang2026specbox};
+both need the phase that only the session knows.
+
+\emph{M4, joint residency.} Move the sandbox and the GPU context together: a
+suspended session's KV cache goes to host DRAM instead of being dropped, and a
+resuming session restores its sandbox while its KV cache streams back.
