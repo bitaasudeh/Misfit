@@ -1,0 +1,18 @@
+# LaTeX build files (build.sh removes them after a successful build)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+# Python caches
+__pycache__/
+# The study's data, code and VM images stay out of git (about 268 GB),
+# except the files the paper is generated from.
+study/*
+!study/lit/
+!study/bench/
+study/bench/*
+!study/bench/pcie_bw.py
+!study/results/
+study/results/*
+!study/results/pcie_bw.json
