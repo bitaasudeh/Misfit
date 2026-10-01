@@ -1,8 +1,8 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Trust and ownership.} A model that may have read a malicious file
-writes each command, so permissions should differ per call, yet today's defenses
+\paragraph{Trust and ownership.} Each command comes from a model that reads
+untrusted files, so permissions must differ per call, yet today's defenses
 act above the OS~\cite{debenedetti2025defeating,shi2025progent,wu2025isolategpt}.
 The mechanisms need one party that sees all three owners, like one provider~\cite{aws2026agentcore} or tool-protocol
 hints~\cite{mcp2024}.
@@ -19,5 +19,5 @@ workloads~\cite{yuan2026agentic,chang2026llm,kondrashov2026rethinking}, controls
 tool-call resources~\cite{zheng2026agentcgroup}, overlaps tools with
 thinking~\cite{sui2026parallelizing,zhang2026specbox}, keeps KV caches across
 tool calls~\cite{abhyankar2024infercept,li2025continuum,kang2026thunderagent} and
-calls for an agent OS~\cite{steinder2026agent}; we test the serverless contract
-on one sandbox and name the session as the unit these address in part.
+calls for an agent OS~\cite{steinder2026agent}; each covers one piece of the
+session, and we make the session itself the OS's unit.

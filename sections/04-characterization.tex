@@ -62,8 +62,7 @@ the sandbox runs \TLCalls{} commands but is busy for \TLBusy\% of the
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/timeline.pdf}
-\caption{One live session. The model decodes almost all the time; the sandbox
-runs \TLCalls{} short commands but keeps the memory it touched for the whole session.}
+\caption{One live session. The sandbox runs \TLCalls{} short commands and is busy \TLBusy\% of the time, yet keeps the memory it touched for the whole session.}
 \label{fig:timeline}
 \end{figure}
 
@@ -96,8 +95,8 @@ memory.}
 \subsection{Same cold-start rate, different cold start}
 \label{sec:lifecycle}
 
-Serverless platforms keep a sandbox warm for a while after each call, with a
-fixed time-to-live (TTL) or a histogram of each application's idle
+Serverless platforms keep a sandbox warm after each call, for a
+fixed time-to-live (TTL) or for a time learned from a histogram of each application's idle
 times~\cite{shahrad2020serverless}. We apply the same policies with the same
 code to the Azure trace and to the agent sessions. The cold-start rates are
 alike. With a ten-minute TTL, \KASvTenMin\% of function calls and \KAAgTenMin\%
@@ -152,13 +151,13 @@ session's largest call needs \AgPeakTyp$\times$ the memory of its typical call
 serverless-style fixed limit must therefore be sized for the rare peak. A
 128\,MB limit breaks \CapABroken\% of the calls and 256\,MB breaks \CapBBroken\%, with
 \CapAOOM{} and \CapBOOM{} calls killed by the OOM killer (\cref{fig:char}d).
-Only 512\,MB is safe, hundreds of times what the typical call uses. Others
+Only 512\,MB is safe, \SafeOverTyp$\times$ what the typical call uses. Others
 report the same burstiness, with tool-call memory peaking at up to 15.4$\times$
 its average~\cite{zheng2026agentcgroup} and one session's sandbox reaching
 28\,GB~\cite{chang2026llm}.
 
 \insight{3}{Agent memory is bursty, so a fixed size either breaks calls or
-reserves memory the session almost never uses.}
+reserves memory that sits idle outside rare peak calls.}
 
 \subsection{GPU context is a second cold start}
 \label{sec:gpu}
@@ -166,18 +165,18 @@ reserves memory the session almost never uses.}
 An agent session holds a second piece of state, its context in the model
 server, for which serverless has no word. Each step re-sends the conversation,
 \AgPromptTok{} tokens at the median, and the server reuses the prefix it cached,
-\AgCacheHit\% of the prompt in a live session. On a shared GPU that prefix can
-be evicted between steps. We replay the live sessions' conversations at 1 to 8
+\AgCacheHit\% of the prompt in a live session. On a shared GPU, other sessions evict
+that prefix between steps. We replay the live sessions' conversations at 1 to 8
 concurrent sessions with their recorded gaps, generating one token per step to
 isolate prefill. Up to four sessions, \HitFour\% or more of the prompt hits the
 cache and the median prefill takes \LatFour\,s; at six and eight, whose combined
 context is \CtxCapSix{} and \CtxCapEight$\times$ the \KVCapTok-token KV cache,
 hits fall to \HitSix\% and \HitEight\% and the prefill rises to \LatSix\,s and
 \LatEight\,s (\cref{fig:lifecycle}b). On
-datacenter GPUs, Yuan et al.\ see the same collapse, from about 98\% to 16--26\%
-hits under thrashing~\cite{yuan2026agentic}.
+datacenter GPUs, Yuan et al.\ measure the same collapse, to 16--26\% hits under
+thrashing~\cite{yuan2026agentic}.
 
-\insight{4}{An agent can start cold twice, in the sandbox and on the GPU.}
+\insight{4}{An agent session starts cold twice, in the sandbox and on the GPU.}
 
 \subsection{Three owners, three timers}
 \label{sec:owners}

@@ -56,7 +56,7 @@ M.update(SvBoot=r(S["vm_boot_s"]["p50"], 2), AgBoot=r(L["vm_boot_s"]["p50"], 2),
 # memory
 M.update(SvPeakTyp=r(S["peak_over_mean"]["p50"], 1), SvPeakTypMax=r(S["peak_over_mean"]["max"], 1),
          AgPeakTyp=r(P["peak_over_typical"]["p50"]), AgPeakTypMax=r(P["peak_over_typical"]["max"]),
-         AgCallMemMB=r(P["mem_peak_mb"]["p50"], 1), AgCallMemMaxGiB=r(P["mem_peak_mb"]["max"] / 1024, 1),
+         AgCallMemMB=r(P["mem_peak_mb"]["p50"], 1), SafeOverTyp=r(512 / P["mem_peak_mb"]["p50"]), AgCallMemMaxGiB=r(P["mem_peak_mb"]["max"] / 1024, 1),
          AgSessPeakMB=r(P["session_peak_mb"]["p50"]), SvMemMaxMB=r(S["mem_peak_mb"]["max"]),
          SvMemMedMB=r(S["mem_peak_mb"]["p50"]), GuestFloorMB=r(L["guest_floor_mb"]["p50"]),
          LiveRSSMax=r(max(max(s["vmm_rss_kb"] for s in t["samples"]) for t in D.live_sessions()) / 1024))

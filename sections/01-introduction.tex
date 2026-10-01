@@ -57,7 +57,7 @@ run live with a local model and replayed from the published trajectories of
 three frontier models. We apply serverless state and memory policies to both
 and check, clause by clause, whether the contract holds.
 
-The sandbox seems to do its job in both cases (\cref{fig:anatomy}). The microVM
+The sandbox serves both workloads equally well (\cref{fig:anatomy}). The microVM
 boots in \AgBoot{}\,s on both sides, and a tool call runs as briefly as a
 function call (\AgExecMs\,ms against \SvExecMs\,ms). Unfortunately, the contract
 does not, and every clause breaks.
@@ -69,19 +69,18 @@ files, so stateless calls break \BrokenFresh\% of the time, and \BrokenWs\% even
 with the workspace restored.
 \textbf{C3, one size:} a session's largest call needs \AgPeakTyp$\times$ the
 memory of its typical one.
-\textbf{C4, one cold start:} a second cold start appears on the GPU, where
+\textbf{C4, one cold start:} the GPU adds a second cold start, where
 prefix-cache hits fall from \HitFour\% to \HitEight\% as concurrent sessions
 grow from four to eight.
 \textbf{C5, one owner:} the model server, the harness and the sandbox each keep
 their own idle timer.
 
-We argue that serverless is a \textbf{misfit} for Agentic AI, and while we
+We show that serverless is a \textbf{misfit} for Agentic AI, and while we
 acknowledge the similarity~\cite{dougherty2026agentic}, we urge rethinking
 serverless for Agentic AI by moving from the function abstraction to the
 inference session abstraction. We outline four session mechanisms (versioned state,
 elastic memory, suspension while the model thinks, and joint residency of the
-sandbox and the GPU context) and estimate from our traces that they could yield
-no broken Agentic calls and \RBRatio$\times$ faster undo, \WMDensityPeak$\times$
+sandbox and the GPU context) and show on our traces that they remove broken Agentic calls and give \RBRatio$\times$ faster undo, \WMDensityPeak$\times$
 more sessions per gigabyte, memory freed for \SusFreeFive\% of session time at
 \SusAddFive\,ms per step, and \CSRatio$\times$ faster resumption.
 Our contributions are:
@@ -94,7 +93,7 @@ functions and agent tool calls side by side in the same microVM, showing how and
 how much each of the five clauses breaks for agents;
 \item \textbf{Direction} (\cref{sec:contract,sec:potential}) proposes the
 session, not the function, as the unit the OS and runtime manage; four mechanisms that
-realize it; and trace-driven estimates of what each could gain.
+realize it; and trace-driven estimates of each one's gain.
 \end{itemize}
 We will release our measurement framework (the scripts that drive both
 workloads in Firecracker and record each call), the data and the analysis

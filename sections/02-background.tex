@@ -6,8 +6,8 @@
 \label{sec:bg-serverless}
 
 Function-as-a-Service (FaaS) runs short, stateless functions on demand. The
-provider runs each call in a sandbox it manages, keeps the sandbox warm for a
-while afterwards, and bills per invocation~\cite{jonas2019cloud,shahrad2020serverless}.
+provider runs each call in a sandbox it manages, keeps the sandbox warm for
+minutes afterwards, and bills per invocation~\cite{jonas2019cloud,shahrad2020serverless}.
 
 %% ------------------------------------------------------------------
 \subsection{Agentic AI}
@@ -28,7 +28,7 @@ world~\cite{schick2023toolformer, mcp2024};
 (iii)~\emph{memory}, which keeps short-term context within a task and
 long-term state across tasks~\cite{park2023generative}; and
 (iv)~an \emph{orchestrator} that drives the loop and handles failures.
-Multiple agents can also cooperate, each with its own role, to solve
+Multiple agents also cooperate, each with its own role, to solve
 larger tasks~\cite{wu2023autogen}.
 
 \paragraph{Coding agents and their sandboxes.} The agents we study act through

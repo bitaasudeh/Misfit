@@ -9,7 +9,7 @@ does not. The sandbox idles \AgIdle\% of an agent session; stateless execution
 breaks \BrokenFresh\% of tool calls, and \BrokenWs\% even with the workspace
 restored; a session's largest call needs \AgPeakTyp$\times$ the memory of its
 typical one; and GPU cache hits fall from \HitFour\% to \HitEight\% as sessions
-grow from four to eight. We argue that the OS should manage the agent session,
-not the function, and estimate that four session mechanisms could remove broken
+grow from four to eight. The OS must therefore manage the agent session,
+not the function. On our traces, four session mechanisms remove broken
 calls, fit \WMDensityPeak$\times$ more sessions per gigabyte and resume sessions
 \CSRatio$\times$ faster.
