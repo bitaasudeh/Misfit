@@ -9,20 +9,21 @@
 
 \paragraph{Setup.} One host (dual AMD EPYC 9255, 768\,GB DRAM, an RTX~3070 with
 8\,GB, Linux 6.8) runs every workload in a Firecracker v1.16.1 microVM with two
-vCPUs and 4\,GiB, booted from a Docker image; an init agent runs each command in
+vCPUs and 4.3\,GB of memory, booted from a Docker image; an init agent runs each command in
 a fresh cgroup and reports its time and memory peak. The serverless workload is
 \NumFn{} Python functions from FunctionBench and
 vSwarm~\cite{kim2019functionbench,vswarm2026github}, with code unchanged and
 storage calls redirected to local files, each behind a warm HTTP handler
-(\NumInv{} invocations); arrivals follow the Azure Functions trace of \NumApps{}
-applications~\cite{shahrad2020serverless}. The agent workload has two parts.
+(\NumInv{} invocations). We take their invocation times from the public Azure
+Functions trace~\cite{shahrad2020serverless}, recorded in Azure's production
+service across \NumApps{} applications, and replay them on our host. The agent workload has two parts.
 \emph{Live sessions} run mini-SWE-agent~\cite{miniswe2026docs} with Qwen3-4B
 (AWQ) on vLLM~\cite{kwon2023efficient}, whose KV cache holds \KVCapTok{} tokens,
 on \NumTasks{} SWE-bench Verified tasks~\cite{openai2024swebenchverified} from
 \NumRepos{} repositories, twice each (\NumLiveSess{} sessions, \NumLiveSteps{}
 steps). \emph{Replayed sessions} re-execute, in order and without any model, the
 shell commands that Claude 4.5 Sonnet, GPT-5 mini and GLM-5 issued on the same
-tasks in their published SWE-bench runs (\NumPubSess{} sessions, \NumPubCalls{}
+tasks in their published SWE-bench traces (\NumPubSess{} sessions, \NumPubCalls{}
 commands). The small local model rarely changes its environment, so state and
 memory results come from replayed sessions, timing and GPU results from live
 ones.
@@ -84,9 +85,8 @@ for \TLBusy\% of the \TLMin{} minutes, and the microVM's host memory grows to
 
 Other agent characterizations report the same idleness~\cite{kondrashov2026rethinking,chang2026llm}.
 
-\insight{1}{The sandbox and the call carry over, but a tool call is a turn in a
-dependent loop, and the sandbox idles \AgIdle\% of the session holding its
-memory.}
+\insight{1}{A tool call is one turn of a dependent loop, and the sandbox idles
+\AgIdle\% of the session while holding its memory.}
 
 \subsection{Same cold-start rate, different cold start}
 \label{sec:lifecycle}
@@ -103,7 +103,7 @@ and \KAAgHybrid\% (\cref{fig:lifecycle}a). For agents even this is generous, sin
 
 The cost of a cold start is what differs. A function loses nothing, as it boots
 and starts its runtime in \SvColdCost\,s. An agent's sandbox holds the session,
-so tearing it down means saving its \SnapMemMB\,MB of memory (\SnapSave\,s)
+so tearing it down means saving its \SnapMemGB\,GB of memory (\SnapSave\,s)
 and restoring it (\SnapRestoreMs\,ms), or losing the session. Aries finds that
 tearing sandboxes down after each call, with snapshots, raises total cost
 4.9-fold~\cite{kondrashov2026rethinking}.
@@ -140,9 +140,8 @@ because they trust each other~\cite{akkus2018sand}. Commands written by a model
 that reads untrusted input earn no such trust, so a sandbox can serve only one
 session.
 
-\insight{2}{Agent state is the whole sandbox, not only the repository, so one
-sandbox per session is the only safe unit, and losing it on a cold start loses
-the session.}
+\insight{2}{Agent state is the whole sandbox, so one sandbox per session is the
+only safe unit, and a cold start loses the session.}
 
 \subsection{One memory size fits no session}
 \label{sec:memory}

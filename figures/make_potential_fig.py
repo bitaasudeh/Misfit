@@ -25,8 +25,8 @@ def value(v):
 # (a) memory reserved ---------------------------------------------------------------------------------
 ax = fig.add_subplot(gs[0])
 span = sum(r["span"] for r in WM["rows"])
-avg = {k: sum(r[k] for r in WM["rows"]) / span / 1024 for k in ("fixed_vm", "fixed_peak", "elastic")}
-items = [("fixed_vm", "VM\n4 GiB", BASE, "///"), ("fixed_peak", "fixed\npeak", AG, "..."), ("elastic", "elastic", OURS, "")]
+avg = {k: sum(r[k] for r in WM["rows"]) / span * 1.048576 / 1000 for k in ("fixed_vm", "fixed_peak", "elastic")}   # MiB -> GB
+items = [("fixed_vm", "fixed\nVM", BASE, "///"), ("fixed_peak", "fixed\npeak", AG, "..."), ("elastic", "elastic", OURS, "")]
 for i, (k, _, fc, h) in enumerate(items):
     bar(ax, i, avg[k], 0.62, fc, h)
     note(ax, i, avg[k] * 1.15, D.rnd(avg[k], 2) if avg[k] < 1 else D.rnd(avg[k], 1), ha="center", va="bottom", fp=SB)
@@ -34,7 +34,7 @@ ax.set_yscale("log"); ax.set_ylim(0.05, 12)
 log_ticks(ax, "y", [0.1, 1, 10], lambda v: f"{v:g}")
 ax.set_xticks(range(3)); ax.set_xticklabels([lab for _, lab, _, _ in items])
 chart_axes(ax, grid="y")
-titles(ax, y="memory (GiB)")
+titles(ax, y="memory (GB)")
 panel(ax, "a", "elastic memory", x=-0.55)
 
 # (b) suspend while the model thinks: the trade-off -----------------------------------------------------
@@ -49,7 +49,7 @@ for r, x_, y_ in zip(rows, xs, ys):
 ax.set_xlim(-0.6, 14); ax.set_ylim(0, 80)
 ax.set_xticks([0, 5, 10]); ax.set_yticks([0, 40, 80])
 chart_axes(ax, grid="both")
-note(ax, 13.6, 4, "idle\nthreshold", ha="right", va="bottom", color=MID)
+note(ax, 13.6, 4, "idle\nperiod", ha="right", va="bottom", color=MID)
 titles(ax, x="latency added per step (ms)", y="memory freed (%)")
 panel(ax, "b", "suspend when idle", x=-0.25)
 

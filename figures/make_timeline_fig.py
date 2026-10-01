@@ -38,8 +38,8 @@ note(gl, 0.0, 1.32, f"sandbox busy {D.rnd(100 * busy / span, 1)}% of the session
      ha="left", va="bottom", fp=SB, transform=gl.transAxes)
 
 ts = np.array([s["t"] - t0 for s in t["samples"]])
-gu = np.array([s["guest_used_kb"] / 1024 for s in t["samples"]])
-rss = np.array([s["vmm_rss_kb"] / 1024 for s in t["samples"]])
+gu = np.array([s["guest_used_kb"] * 1.024e-3 for s in t["samples"]])      # KiB -> MB
+rss = np.array([s["vmm_rss_kb"] * 1.024e-3 for s in t["samples"]])
 gm.plot(ts, rss, color=AG, lw=1.2, zorder=4)
 gm.plot(ts, gu, color=EDGE, lw=1.0, ls=DASH, zorder=4)
 gm.set_xlim(0, end); gm.set_ylim(0, 420)

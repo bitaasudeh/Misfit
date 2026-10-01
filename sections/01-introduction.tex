@@ -37,11 +37,12 @@ If they do not, the OS and the runtime need new abstractions.
 \end{figure*}
 
 We study the question at the OS level\footnote{Language runtimes such as
-WebAssembly are out of scope.}, on the sandbox both worlds already share.
+WebAssembly are out of scope.}, because each clause is a promise about what the
+OS and its sandbox manage for a call, namely its lifetime, state, memory,
+start-up and owner. We study it on the sandbox both worlds already share.
 Firecracker microVMs~\cite{agache2020firecracker} isolate AWS Lambda
 functions~\cite{aws2022security,aws2026snapstart} and Fly.io
-machines~\cite{flyio2026architecture}, and research platforms such as vHive and
-FaaSnap build on them~\cite{vhive2026github,ao2022faasnap}. The same microVMs
+machines~\cite{flyio2026architecture}. The same microVMs
 isolate agent sessions in Amazon Bedrock AgentCore~\cite{aws2026agentcore}, AWS
 Lambda MicroVMs~\cite{aws2026lambdamicrovms}, E2B~\cite{e2b2026infra} and Vercel
 Sandbox~\cite{vercel2026sandbox}, and serverless agent systems run their tools as
@@ -51,7 +52,7 @@ same Firecracker microVM, so any difference comes from the workload, not the
 sandbox. The serverless workload is \NumFn{} functions invoked as
 in the Azure Functions trace~\cite{shahrad2020serverless}. The agentic workload
 is coding agents solving SWE-bench Verified tasks~\cite{jimenez2024swebench},
-run live with a local model and replayed from the published trajectories of
+run live with a local model and replayed from the published traces of
 three frontier models. We apply serverless state and memory policies to both
 and check, clause by clause, whether the contract holds.
 

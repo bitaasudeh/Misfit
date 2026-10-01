@@ -11,7 +11,7 @@ from paper_style import (FULL, SIZE, INK, MID, LIGHT, DASH, SV, AG, GPU, EDGE, R
                          log_ticks, seconds, fit, save)
 
 S, L, P, POL = D.serverless(), D.live(), D.published(), D.policies()
-fig = plt.figure(figsize=(FULL, 1.62))
+fig = plt.figure(figsize=(FULL, 1.58))
 gs = fig.add_gridspec(1, 4, width_ratios=[1.5, 1, 1, 1.12], wspace=0.55, left=0.0, right=1.0, bottom=0.0, top=1.0)
 
 # (a) where one call's time goes ------------------------------------------------------------------
@@ -79,7 +79,7 @@ for i, b in enumerate(br):
 ax.set_xticks(range(len(caps))); ax.set_xticklabels([str(c) for c in caps])
 ax.set_xlim(-0.7, 3.6); ax.set_ylim(0, 3.4); ax.set_yticks([0, 1, 2, 3])
 chart_axes(ax, grid="y")
-note(ax, 2.5, 2.3, f"typical {D.rnd(P['mem_peak_mb']['p50'], 1)} MB\nlargest {D.rnd(P['mem_peak_mb']['max'] / 1024, 1)} GiB",
+note(ax, 2.5, 2.3, f"typical {D.rnd(P['mem_peak_mb']['p50'] * 1.048576, 1)} MB\nlargest {D.rnd(P['mem_peak_mb']['max'] * 1.048576 / 1000, 1)} GB",
      ha="center", va="center", color=MID, bg=True)
 titles(ax, x="per-call limit (MB)", y="calls broken (%)")
 panel(ax, "d", "fixed memory size", x=-0.35)

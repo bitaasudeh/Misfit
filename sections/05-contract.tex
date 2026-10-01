@@ -1,7 +1,9 @@
-\section{Agents Are Not Functions, and What the OS Should Manage}
-\label{sec:contract}
+\section{Proposed Solution}
+\label{sec:contract}\label{sec:potential}
 
-Each broken clause (\cref{tab:contract}) names what the OS must own.
+\Cref{tab:contract} summarizes our findings. For each clause of the serverless
+contract, it compares a function with an agent tool call and lists what the OS
+would have to manage to serve agents.
 
 \begin{table*}[t]\centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -32,62 +34,69 @@ one owner & the platform & model server, harness, sandbox, three timers &
 \end{figure*}
 
 \paragraph{Why today's fixes fall short.} Each fix repairs one clause for one
-owner. Serverless agent systems keep state
-externally~\cite{tokal2025agentx,kollorath2026fame}, missing the environment
-(\cref{sec:state}); per-call rollback~\cite{alzayat2023groundhog} discards the
-work; one shared sandbox~\cite{akkus2018sand} trusts every command. Agent
-sandboxes pause with their memory~\cite{e2b2026infra,aws2026lambdamicrovms} and
-research systems checkpoint every step~\cite{dong2026deltabox,wu2026crab}, but
-idle timers still ignore the model. Serving systems keep or offload KV caches
-across tool calls~\cite{abhyankar2024infercept,li2025continuum,kang2026thunderagent}
-without seeing the sandbox. Other work overlaps tools with the model's
+owner. Serverless agent systems keep only the
+repository~\cite{tokal2025agentx,kollorath2026fame}, per-call
+rollback~\cite{alzayat2023groundhog} discards the agent's work, and a shared
+sandbox~\cite{akkus2018sand} trusts every command (\cref{sec:state}). Agent
+sandboxes pause~\cite{e2b2026infra,aws2026lambdamicrovms} and research systems
+checkpoint every step~\cite{dong2026deltabox,wu2026crab}, but idle timers still
+ignore the model. Serving systems keep or offload KV
+caches~\cite{abhyankar2024infercept,li2025continuum,kang2026thunderagent}
+without seeing the sandbox, and other work overlaps tools with
 thinking~\cite{sui2026parallelizing,zhang2026specbox} or calls for an agent
-OS~\cite{steinder2026agent}, but no layer manages the whole session.
+OS~\cite{steinder2026agent}. No layer manages the whole session.
 
-\paragraph{The session as the unit.} We propose that the OS manage an
-\emph{agent session} as an OS manages a process, as one object bundling the
-sandbox, the session's context on the model server,
-and its place in the harness's loop. The session, not the call, is scheduled,
-sized, versioned and torn down. We estimate each mechanism's gain by replaying
-our traces through a model of it (\cref{fig:potential}), an upper bound.
-\label{sec:potential}
+\paragraph{The session as the unit.} We propose that the OS manage an \emph{agent session} as it manages a process,
+as one object that bundles the sandbox, the session's context on the model
+server and its place in the harness's loop. The session, not the call, is then
+scheduled, sized, versioned and torn down, through the four mechanisms below. We
+estimate what each one gains with a trace-driven simulation. A script replays
+every recorded session (its commands, their timing and their memory peaks) and
+charges each mechanism the costs we measured on our host, such as the snapshot
+save and restore, the host-to-GPU copy rate and the prefill rate. The
+simulation assumes that each mechanism knows in advance what it needs and that
+sessions do not compete, so its estimates are upper bounds
+(\cref{fig:potential}).
 
 \emph{M1, versioned state.} Snapshot the session's memory and disk,
-copy-on-write, at each call boundary. Undo, retry and forks then restore a
-version instead of re-running the session, and a crash loses one call; DeltaBox
-hides such checkpoints under the model's decoding~\cite{dong2026deltabox}.
-Keeping the whole sandbox removes the breakage of \cref{sec:state}, and undo
-drops from re-running every earlier command, \RBReplay\,s at the median, to a
-\RBSnapMs\,ms restore, \RBRatio$\times$ less (\cref{fig:potential}d).
+copy-on-write, after each command. In \cref{sec:state}, starting each command in
+a clean sandbox lost the packages the agent had installed and broke a third of
+its commands; keeping every version of the whole sandbox removes this breakage.
+Versions also make \emph{undo} cheap. Agents return to an earlier state to retry
+a failed step or try another path~\cite{dong2026deltabox}, and without versions
+the platform rebuilds that state by re-running every earlier command in a new
+sandbox, \RBReplay\,s at the median. Restoring a snapshot and a copy-on-write
+disk clone takes \RBSnapMs\,ms, \RBRatio$\times$ less (\cref{fig:potential}d).
 
 \emph{M2, elastic memory.} Give each session a memory envelope, a small floor
-between calls that grows for the call that needs it (ballooning, hot-plug or a
-cgroup limit) and shrinks after, and admit sessions by envelope, not peak;
-TrEnv-X's shared memory templates~\cite{huang2025trenvx} lower the floor
-further. A fixed size must cover the session's peak for its life,
-\WMFixedPeakGiB\,GiB on average. The envelope (a
-\GuestFloorMB\,MB idle floor plus each call's peak while it runs) reserves
-\WMElasticGiB\,GiB, fitting \WMDensityPeak$\times$ more sessions per gigabyte,
-and \WMDensityVM$\times$ more than 4\,GiB microVMs (\cref{fig:potential}a).
+between commands that grows for the command that needs it (ballooning,
+hot-plug or a cgroup limit) and shrinks after. A fixed memory size that never
+breaks a command must cover the session's peak for its whole life,
+\WMFixedPeakGB\,GB on average, and the provider pays for that memory whether it
+is used or not. The envelope keeps only the memory that the microVM's guest OS
+uses between commands (\GuestFloorMB\,MB, median over live sessions) and adds
+each command's peak while it runs. It reserves \WMElasticGB\,GB, fitting
+\WMDensityPeak$\times$ more sessions per gigabyte than the fixed peak and
+\WMDensityVM$\times$ more than 4\,GB microVMs (\cref{fig:potential}a).
 
 \emph{M3, suspension while the model thinks.} Replace the three timers with one
 that knows the session's phase (model decoding, command running, waiting for
-the user), snapshot the sandbox when the model's turn runs long (the
-\SnapSave\,s save runs off the critical path), and restore it
-when the next command arrives; SpecBox, conversely, warms a sandbox while the
-model decodes~\cite{zhang2026specbox}. With a 5\,s idle threshold, memory is
-free \SusFreeFive\% of the time, and \SusResumeFive\% of steps wait for a
-\SnapRestoreMs\,ms restore, adding \SusAddFive\,ms per step on average against
-the \AgGap\,s each waits for the model; with 1\,s, \SusFreeOne\% at
-\SusAddOne\,ms per step (\cref{fig:potential}b).
+the user). Snapshot the sandbox after a configurable idle period; the snapshot
+(\SnapSave\,s) is off the critical path but holds the memory until done.
+Restore it when the next command arrives. With a 5\,s configurable period,
+memory is free \SusFreeFive\% of the time, and \SusResumeFive\% of steps wait for
+a \SnapRestoreMs\,ms restore, adding \SusAddFive\,ms per step on average against
+the \AgGap\,s each waits for the model. With 1\,s, memory is free
+\SusFreeOne\% of the time at \SusAddOne\,ms per step (\cref{fig:potential}b).
 
 \emph{M4, joint residency.} Move the sandbox and the GPU context together, so a
 suspended session's KV cache goes to host DRAM instead of being dropped and
-streams back while the sandbox restores. At eight sessions (\cref{sec:gpu}),
-recomputing evicted context at \PrefillRate{} tokens/s costs \KVRecompTurn\,s
-per turn at the median, while copying it back from DRAM at \HtoD\,GB/s takes
-\KVReloadTurnMs\,ms (\cref{fig:potential}c), \KVSpeedup$\times$ less. Resuming a
-paused session takes \CSSerial\,s if the sandbox restore and a re-prefill run in
-sequence, \CSJointMs\,ms if the context streams back meanwhile
+streams back while the sandbox restores. In our GPU experiment, where eight live
+sessions share one GPU (\cref{sec:gpu}), the model server recomputes evicted
+context at \PrefillRate{} tokens/s, \KVRecompTurn\,s per turn at the median.
+Copying the KV cache back from host DRAM at \HtoD\,GB/s takes \KVReloadTurnMs\,ms
+(\cref{fig:potential}c), \KVSpeedup$\times$ less. Resuming a paused session
+takes \CSSerial\,s if the sandbox restore and a re-prefill run in sequence,
+\CSJointMs\,ms if the context streams back during the restore
 (\CSRatio$\times$ faster), and \CSLost\,s if the session was lost
 (\cref{fig:potential}d).

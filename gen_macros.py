@@ -31,9 +31,10 @@ M.update(NumFn=r(S["functions"]), NumFnFB=r(S["n_fb"]), NumFnVS=r(S["n_vs"]), Nu
          NumLiveSess=r(L["sessions"]), NumLiveSteps=r(L["steps"]), NumTasks=r(L["tasks"]), NumRepos=r(L["repos"]),
          NumPubSess=r(P["sessions"]), NumPubCalls=r(P["calls_total"]), NumPubComparable=r(P["calls"]),
          NumModels=r(len(P["models"])), NumSubmitted=r(L["exit"]["Submitted"]))
+MB = 1.048576                                         # one MiB in decimal MB; the paper uses MB and GB
 M.update(KVKiBTok=r(H["kv_bytes_per_token"] / 1024), KVCapTok=r(H["kv_capacity_tokens"]), KVMemGiB=r(H["kv_mem_gib"], 2),
          HtoD=r(H["h2d_gbps"], 1), PrefillRate=r(rate, -2) if False else r(round(rate, -2)),
-         SnapMemMB=r(S["snap_mem_mb"]))
+         SnapMemMB=r(S["snap_mem_mb"] * MB), SnapMemGB=r(S["snap_mem_mb"] * MB / 1000, 1))
 
 # ------------------------------------------------------------------ E1: one call
 M.update(SvBoot=r(S["vm_boot_s"]["p50"], 2), AgBoot=r(L["vm_boot_s"]["p50"], 2),
@@ -56,9 +57,9 @@ M.update(SvBoot=r(S["vm_boot_s"]["p50"], 2), AgBoot=r(L["vm_boot_s"]["p50"], 2),
 # memory
 M.update(SvPeakTyp=r(S["peak_over_mean"]["p50"], 1), SvPeakTypMax=r(S["peak_over_mean"]["max"], 1),
          AgPeakTyp=r(P["peak_over_typical"]["p50"]), AgPeakTypMax=r(P["peak_over_typical"]["max"]),
-         AgCallMemMB=r(P["mem_peak_mb"]["p50"], 1), SafeOverTyp=r(512 / P["mem_peak_mb"]["p50"]), AgCallMemMaxGiB=r(P["mem_peak_mb"]["max"] / 1024, 1),
+         AgCallMemMB=r(P["mem_peak_mb"]["p50"] * MB, 1), SafeOverTyp=r(512 / P["mem_peak_mb"]["p50"]), AgCallMemMaxGB=r(P["mem_peak_mb"]["max"] * MB / 1000, 1),
          AgSessPeakMB=r(P["session_peak_mb"]["p50"]), SvMemMaxMB=r(S["mem_peak_mb"]["max"]),
-         SvMemMedMB=r(S["mem_peak_mb"]["p50"]), GuestFloorMB=r(L["guest_floor_mb"]["p50"]),
+         SvMemMedMB=r(S["mem_peak_mb"]["p50"]), GuestFloorMB=r(L["guest_floor_mb"]["p50"] * MB),
          LiveRSSMax=r(max(max(s["vmm_rss_kb"] for s in t["samples"]) for t in D.live_sessions()) / 1024))
 for c in (128, 256, 512, 1024):
     M[f"Cap{ {128: 'A', 256: 'B', 512: 'C', 1024: 'D'}[c]}Broken"] = pct(POL["rate"][f"memcap:{c}"])
@@ -69,7 +70,7 @@ _t = json.load(open(D.RES / "agent" / "baseline" / "sympy__sympy-19346.r0.json")
 _tc = [c for c in _t["tool_calls"] if "t_end" in c]
 M.update(TLBusy=r(100 * sum(c["t_end"] - c["t_start"] for c in _tc) / (_tc[-1]["t_end"] - _tc[0]["t_start"]), 1),
          TLCalls=r(len(_tc)), TLMin=r((_t["t_end"] - _t["t_begin"]) / 60, 1),
-         TLHostMB=r(max(s["vmm_rss_kb"] for s in _t["samples"]) / 1024))
+         TLHostMB=r(max(s["vmm_rss_kb"] for s in _t["samples"]) / 1024 * MB))
 
 # ------------------------------------------------------------------ E2/E5: state
 M.update(BrokenFresh=pct(POL["rate"]["fresh"]), BrokenWs=pct(POL["rate"]["fresh_extstate"]),
@@ -112,8 +113,8 @@ M.update(LiveHitLo=pct(min(x["cache_hit_mean"] for x in _e6.values()), 0),
 span = sum(x["span"] for x in WM["rows"])
 M.update(WMSavePeak=pct(WM["save_vs_peak"], 0), WMDensityPeak=r(WM["density_vs_peak"], 1),
          WMSaveVM=pct(WM["save_vs_vm"], 0), WMDensityVM=r(WM["density_vs_vm"]),
-         WMFixedPeakGiB=r(sum(x["fixed_peak"] for x in WM["rows"]) / span / 1024, 2),
-         WMElasticGiB=r(sum(x["elastic"] for x in WM["rows"]) / span / 1024, 2),
+         WMFixedPeakGB=r(sum(x["fixed_peak"] for x in WM["rows"]) / span * MB / 1000, 2),
+         WMElasticGB=r(sum(x["elastic"] for x in WM["rows"]) / span * MB / 1000, 2),
          WMSessSaveMed=pct(WM["per_session_save"]["p50"], 0))
 sus = {x["T"]: x for x in WS["rows"]}
 for T, tag in ((1, "One"), (5, "Five"), (10, "Ten")):

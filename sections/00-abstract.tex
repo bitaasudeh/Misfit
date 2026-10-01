@@ -2,7 +2,7 @@ Cloud providers run AI agents' tool calls in serverless sandboxes, and a recent
 paper argues that agentic workflows are serverless applications. We test this
 claim from an operating-system (OS) view, running \NumFn{} serverless functions
 driven by the Azure Functions trace and coding agents on SWE-bench Verified (live,
-and replayed from three frontier models' published trajectories) in one
+and replayed from three frontier models' published traces) in one
 Firecracker microVM. The sandbox carries over, booting in
 \AgBoot{}\,s for both, and a tool call is as short as a function call. The serverless contract
 does not. The sandbox idles \AgIdle\% of an agent session; stateless execution
