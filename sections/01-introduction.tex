@@ -24,8 +24,8 @@ the function is deployed;
 \textbf{(C4)} the only cold start is booting the sandbox; and
 \textbf{(C5)} one platform owns the whole
 call~\cite{jonas2019cloud,shahrad2020serverless}.
-Each clause lets the operating system (OS) and the runtime take a shortcut. Sandboxes isolate calls
-by forgetting them, a timer decides how long to keep a sandbox warm, sizing is a
+Each clause lets the operating system (OS) and the runtime take a shortcut. Each call starts in a
+clean sandbox, so isolation needs no cleanup, a timer decides how long to keep a sandbox warm, sizing is a
 configuration setting, snapshots hide cold starts, and one owner schedules
 everything. If agents honor this contract, these techniques carry over to them.
 If they do not, the OS and the runtime need new abstractions.
@@ -64,7 +64,7 @@ steps in a session, and the sandbox idles \AgIdle\% of the session while the
 model writes the next command.
 \textbf{C2, no state:} agents change the whole environment, not only their
 files, so stateless calls break \BrokenFresh\% of the time, and \BrokenWs\% even
-with the workspace restored.
+with the repository restored.
 \textbf{C3, one size:} a session's largest call needs \AgPeakTyp$\times$ the
 memory of its typical one.
 \textbf{C4, one cold start:} the GPU adds a second cold start, where
@@ -89,7 +89,7 @@ different lifecycle contracts;
 \item \textbf{Characterization} (\cref{sec:char}) measures serverless
 functions and agent tool calls side by side in the same microVM, showing how and by
 how much each of the five clauses breaks for agents;
-\item \textbf{Direction} (\cref{sec:contract,sec:potential}) proposes the
+\item \textbf{Direction} (\cref{sec:contract}) proposes the
 session, not the function, as the unit the OS and runtime manage; four mechanisms that
 realize it; and trace-driven estimates of each one's gain.
 \end{itemize}

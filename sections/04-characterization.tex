@@ -7,35 +7,41 @@
 \label{fig:char}
 \end{figure*}
 
-\paragraph{Setup.} One host (two AMD EPYC 9255, 629\,GB DRAM, an RTX~3070 with
+\paragraph{Setup.} One host (dual AMD EPYC 9255, 768\,GB DRAM, an RTX~3070 with
 8\,GB, Linux 6.8) runs every workload in a Firecracker v1.16.1 microVM with two
 vCPUs and 4\,GiB, booted from a Docker image; an init agent runs each command in
 a fresh cgroup and reports its time and memory peak. The serverless workload is
 \NumFn{} Python functions from FunctionBench and
-vSwarm~\cite{kim2019functionbench,vswarm2026github}, with bodies unchanged and
+vSwarm~\cite{kim2019functionbench,vswarm2026github}, with code unchanged and
 storage calls redirected to local files, each behind a warm HTTP handler
 (\NumInv{} invocations); arrivals follow the Azure Functions trace of \NumApps{}
-applications~\cite{shahrad2020serverless}. In the live agent workload,
-mini-SWE-agent~\cite{miniswe2026docs} with Qwen3-4B (AWQ) on
-vLLM~\cite{kwon2023efficient}, whose KV cache holds \KVCapTok{} tokens, solves
-\NumTasks{} SWE-bench Verified tasks~\cite{openai2024swebenchverified} from
-\NumRepos{} repositories twice (\NumLiveSess{} sessions, \NumLiveSteps{} steps).
-The published agent workload replays the official trajectories of Claude 4.5
-Sonnet, GPT-5 mini and GLM-5 on the same tasks (\NumPubSess{} sessions, \NumPubCalls{}
-commands), re-executed in order in the same microVM without the model. The
-small local model rarely changes its environment, so state and memory data come
-from the published runs, and timing and GPU data from the live ones.
+applications~\cite{shahrad2020serverless}. The agent workload has two parts.
+\emph{Live sessions} run mini-SWE-agent~\cite{miniswe2026docs} with Qwen3-4B
+(AWQ) on vLLM~\cite{kwon2023efficient}, whose KV cache holds \KVCapTok{} tokens,
+on \NumTasks{} SWE-bench Verified tasks~\cite{openai2024swebenchverified} from
+\NumRepos{} repositories, twice each (\NumLiveSess{} sessions, \NumLiveSteps{}
+steps). \emph{Replayed sessions} re-execute, in order and without any model, the
+shell commands that Claude 4.5 Sonnet, GPT-5 mini and GLM-5 issued on the same
+tasks in their published SWE-bench runs (\NumPubSess{} sessions, \NumPubCalls{}
+commands). The small local model rarely changes its environment, so state and
+memory results come from replayed sessions, timing and GPU results from live
+ones.
 
-\paragraph{Replay policies.} Each published session runs once in one shared
-microVM, the \emph{control}, and once under each of four policies,
-namely \emph{fresh}, a new microVM per call (stateless FaaS); \emph{fresh+workspace},
-which also saves the repository after each call and restores it before the next,
-as serverless agent systems do~\cite{tokal2025agentx,kollorath2026fame}; \emph{reset}, which
-rolls the microVM back to its pristine snapshot after each call, as Groundhog
-does between requests~\cite{alzayat2023groundhog}; and a fixed per-call memory
-limit. A call counts as \emph{broken} only when the control reproduces its
-recorded output (digits masked) and the policy does not, which leaves
-\NumPubComparable{} comparable calls.
+\paragraph{Serverless policies.} To test whether agent state survives
+serverless execution, we run each replayed session several times. The
+\emph{control} run executes the session's commands in order in one microVM, as
+the agent did. Three policies then apply serverless practice to every command.
+\emph{Fresh} runs each command in a new microVM, as a stateless function runs.
+\emph{Fresh+files} also copies the task's repository out after each command and
+back in before the next, as serverless agent
+systems do~\cite{tokal2025agentx,kollorath2026fame}. \emph{Reset} keeps one
+microVM but rolls it back to its initial snapshot after each command, as
+Groundhog does between requests~\cite{alzayat2023groundhog}. A fourth policy
+gives each command a fixed memory limit, as a function has. A command is
+\emph{broken} when its output under a policy differs from its output in the
+control run. We count only the \NumPubComparable{} commands whose control
+output matches the output in the published run (ignoring digits such as
+timings), so that every difference comes from the policy and none from replay.
 
 \subsection{A short call inside a long session}
 \label{sec:time}
@@ -44,17 +50,18 @@ The sandbox is not what differs. The same microVM boots in \SvBootMs\,ms for a
 function and \AgBootMs\,ms for an agent (\cref{fig:char}a), and the platform adds
 \SvOverheadMs\,ms to a warm function call while the harness adds
 \AgHarnessMs\,ms to a tool call. Tool calls are even shorter than functions. The
-median published command runs for \AgExecMs\,ms, against \SvExecMs\,ms for a warm
+median replayed command runs for \AgExecMs\,ms, against \SvExecMs\,ms for a warm
 function, and the slowest 1\% stay under \AgExecPnn\,s (\cref{fig:char}b).
 
-What differs is what surrounds the call. Before each command the model decodes
-for \AgDecode\,s (median); published sessions wait \AgGap\,s between commands
-(\AgGapPnn\,s at p99). The model takes \AgShareLLM\% of a live session, the
-sandbox \AgShareTool\%. A function call ends when it returns; a tool call is one
-of \AgStepsPub{} steps over \AgSessMin{} minutes (published medians), each
-feeding the next. In the session of \cref{fig:timeline},
-the sandbox runs \TLCalls{} commands but is busy for \TLBusy\% of the
-\TLMin{} minutes, and the microVM's host memory grows to
+What differs is what surrounds the call. Before each command the live model
+decodes for \AgDecode\,s (median), and in the frontier models' runs consecutive
+commands are \AgGap\,s apart (\AgGapPnn\,s at p99). The model takes
+\AgShareLLM\% of a live session, the sandbox \AgShareTool\%. A function call
+ends when it returns. A tool call is one of \AgStepsPub{} steps in a session
+that lasts \AgSessMin{} minutes (medians over the \NumPubSess{} replayed
+sessions), and each step depends on the previous one's output. In the live
+session of \cref{fig:timeline}, the sandbox runs \TLCalls{} commands but is busy
+for \TLBusy\% of the \TLMin{} minutes, and the microVM's host memory grows to
 \TLHostMB\,MB in seconds and never shrinks.
 
 \begin{figure}[t]\centering
@@ -75,7 +82,7 @@ the sandbox runs \TLCalls{} commands but is busy for \TLBusy\% of the
 \label{fig:state}
 \end{figure}
 
-Others report the same idleness~\cite{kondrashov2026rethinking,chang2026llm}.
+Other agent characterizations report the same idleness~\cite{kondrashov2026rethinking,chang2026llm}.
 
 \insight{1}{The sandbox and the call carry over, but a tool call is a turn in a
 dependent loop, and the sandbox idles \AgIdle\% of the session holding its
@@ -89,7 +96,7 @@ fixed time-to-live (TTL) or for a time learned from a histogram of each applicat
 times~\cite{shahrad2020serverless}. We apply the same policies with the same
 code to the Azure trace and to the agent sessions. The cold-start rates are
 alike. With a ten-minute TTL, \KASvTenMin\% of function calls and \KAAgTenMin\%
-of published tool calls start cold, and the histogram policy gives \KASvHybrid\%
+of replayed tool calls start cold, and the histogram policy gives \KASvHybrid\%
 and \KAAgHybrid\% (\cref{fig:lifecycle}a). For agents even this is generous, since
 \AgGapUnderMin\% of inter-command gaps are under a minute, so with a TTL of
 5 minutes or more only a session's first call starts cold.
@@ -103,32 +110,39 @@ tearing sandboxes down after each call, with snapshots, raises total cost
 Yet a TTL that never expires holds the microVM through every pause in which the
 model thinks.
 
-\subsection{State lives outside the workspace}
+\subsection{Agent state is the whole sandbox}
 \label{sec:state}
 
-Serverless isolates calls by forgetting. Running each published command in a
-fresh microVM breaks \BrokenFresh\% of the calls, in all \SessFresh{} sessions
-(\cref{fig:state}a, whiskers span the three models). Keeping the agent's files
-outside and restoring them around each call (+ files)~\cite{tokal2025agentx,kollorath2026fame} still breaks \BrokenWs\%, in
-\SessWs{} sessions, because agents change the environment, not only files. In one Claude~4.5
-Sonnet session, the agent runs \texttt{pip install -e .}, which installs a
-\texttt{pytest} entry point into the image's Python installation under
-\texttt{/opt}; the next command,
-\texttt{pytest}, then fails with code \ExRc{} in a fresh sandbox with the
-workspace restored. Rolling back after every call, as Groundhog
-does~\cite{alzayat2023groundhog}, breaks as many calls, although the rollback
-itself is cheap, with a \ResetRestoreMs\,ms restore and a \ResetRevertMs\,ms
-copy-on-write disk revert.
+A serverless platform keeps nothing from one call to the next. Each call
+starts in a clean sandbox, whether a container or a microVM, and any state that
+must survive lives in external storage. For agents this breaks commands. Running
+each replayed command in a fresh microVM breaks \BrokenFresh\% of them, in all
+\SessFresh{} sessions (\cref{fig:state}a, whiskers span the three models).
+Copying the repository out and back in around each command (+ files) still
+breaks \BrokenWs\%, in \SessWs{} sessions, because agents also change files
+outside their repository. In one Claude~4.5 Sonnet session, the agent runs
+\texttt{pip install -e .}, which installs a \texttt{pytest} program into the
+image's Python under \texttt{/opt}; the next command, \texttt{pytest}, then fails
+with exit code \ExRc{} (command not found), because only the repository was
+restored. Rolling back after every command, as Groundhog does, breaks as many
+commands, although the rollback itself takes only \ResetRestoreMs\,ms plus a
+\ResetRevertMs\,ms disk revert.
 
-One shared sandbox per session works but leaks. Every session changes files
-outside the workspace, \CenOutsideMed{} at the median and up to
-\CenOutsideMax{} (bytecode caches excluded), and \CenTmp{} leave files in
-\texttt{/tmp} (\cref{fig:state}b). SAND shares a sandbox among one
-application's functions because they trust each other~\cite{akkus2018sand}; a
-model's commands earn no such trust.
+Keeping all of a session's commands in one sandbox breaks nothing, but the
+sandbox then accumulates the session's changes. Every replayed session changes
+files outside its repository, \CenOutsideMed{} at the median over the
+\NumPubSess{} sessions and up to \CenOutsideMax{} in one session (Python
+bytecode caches excluded), and \CenTmp{} sessions leave files in \texttt{/tmp}
+(\cref{fig:state}b). A platform that reused such a sandbox for the next session,
+as serverless reuses a warm sandbox for the next call, would hand one session's
+files to the next. SAND shares a sandbox among one application's functions only
+because they trust each other~\cite{akkus2018sand}. Commands written by a model
+that reads untrusted input earn no such trust, so a sandbox can serve only one
+session.
 
-\insight{2}{Equal cold-start rates hide unequal cold starts, and agent state is
-the whole environment, so neither forgetting it nor saving the workspace is safe.}
+\insight{2}{Agent state is the whole sandbox, not only the repository, so one
+sandbox per session is the only safe unit, and losing it on a cold start loses
+the session.}
 
 \subsection{One memory size fits no session}
 \label{sec:memory}
@@ -136,8 +150,9 @@ the whole environment, so neither forgetting it nor saving the workspace is safe
 A function's memory barely moves, with a peak \SvPeakTyp$\times$ its mean at the
 median, so one configured size fits every call (\cref{fig:char}c). An agent
 session's largest call needs \AgPeakTyp$\times$ the memory of its typical call
-(median over sessions), and up to \AgPeakTypMax$\times$. A
-serverless-style fixed limit must therefore be sized for the rare peak. A
+(median over sessions), and \AgPeakTypMax$\times$ in the most extreme session. A
+serverless-style fixed limit must therefore be sized for the rare peak, making
+such an approach limited. A
 128\,MB limit breaks \CapABroken\% of the calls and 256\,MB breaks \CapBBroken\%, with
 \CapAOOM{} and \CapBOOM{} calls killed by the OOM killer (\cref{fig:char}d).
 Only 512\,MB is safe, \SafeOverTyp$\times$ what the typical call uses. Others
@@ -171,7 +186,11 @@ datacenter GPUs, Yuan et al.\ measure hits collapsing to
 \label{sec:owners}
 
 A function call has one owner, the platform. An agent session has three, each
-with its own timer (\cref{fig:anatomy}b). The model server keeps the context
+with its own timer (\cref{fig:anatomy}b). The harness and the sandbox are
+separate on purpose. The harness is trusted code that holds the conversation and
+the user's credentials, while the sandbox runs the untrusted commands, and the
+two often run on different machines, for example a harness on a laptop driving
+a cloud sandbox~\cite{e2b2026infra}. The model server keeps the context
 cached for minutes~\cite{anthropic2026caching}, the harness ends the session,
 and the sandbox service stops an idle sandbox~\cite{aws2026agentcore,e2b2026infra}. None knows whether the model is
 thinking, a command is running or the user has left.

@@ -39,7 +39,9 @@ a shell (\cref{fig:anatomy}b). In SWE-agent, OpenHands and mini-SWE-agent, the
 harness sends the conversation to the model server~\step{1}, which decodes the
 next command~\step{2}. The harness sends the command to a sandbox~\step{3}
 that runs it against the task's repository~\step{4} and appends its output to
-the conversation~\step{5}~\cite{yang2024sweagent,wang2025openhands,miniswe2026docs};
+the conversation~\step{5}~\cite{yang2024sweagent,wang2025openhands,miniswe2026docs}.
+One run of this loop on one task is a \emph{session}, and each pass is a
+\emph{step};
 SWE-bench Verified scores whether the final patch fixes a real
 issue~\cite{jimenez2024swebench,openai2024swebenchverified}. Claude Code and
 Codex run the same loop on a developer's machine and confine each command within
