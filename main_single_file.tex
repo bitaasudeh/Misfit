@@ -1918,10 +1918,10 @@ run live with a local model and replayed from the published trajectories of
 three frontier models. We apply serverless state and memory policies to both
 and check, clause by clause, whether the contract holds.
 
-The sandbox serves both workloads equally well (\cref{fig:anatomy}). The microVM
-boots in \AgBoot{}\,s on both sides, and a tool call runs as briefly as a
-function call (\AgExecMs\,ms against \SvExecMs\,ms). Unfortunately, the contract
-does not, and every clause breaks.
+The sandbox fits agents as well as it fits functions (\cref{fig:anatomy}). The
+same microVM boots in \AgBoot{}\,s for both, and a tool call is even shorter
+than a function call (\AgExecMs\,ms against \SvExecMs\,ms). The serverless
+contract, however, does not hold for agents. Each of its five clauses breaks.
 \textbf{C1, short and standalone:} a tool call is one of \AgStepsPub{} dependent
 steps in a session, and the sandbox idles \AgIdle\% of the session while the
 model writes the next command.
