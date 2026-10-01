@@ -1,7 +1,7 @@
-\section{The Misfit, and What the OS Should Manage}
-\label{sec:misfit}
+\section{Agents Are Not Functions, and What the OS Should Manage}
+\label{sec:contract}
 
-\Cref{tab:misfit} puts the findings side by side: every clause of the contract
+\Cref{tab:contract} puts the findings side by side: every clause of the contract
 breaks for an agent, and each break names something the OS must manage per
 session rather than per call.
 
@@ -30,7 +30,7 @@ one owner, trusted code & the platform & model server, harness and sandbox,
 \end{tabular}
 \caption{The serverless contract, clause by clause, for a function and an agent
 tool call on the same microVM (measured).}
-\label{tab:misfit}
+\label{tab:contract}
 \end{table*}
 
 \paragraph{Why today's fixes fall short.} Each existing fix repairs one clause,

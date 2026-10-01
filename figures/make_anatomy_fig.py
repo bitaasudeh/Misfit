@@ -2,12 +2,12 @@
 """Figure 1: the same sandbox, a different contract. Top: one serverless invocation, a straight line
 that one owner (the platform) runs end to end. Bottom: one agent step, a loop through three owners
 (model server, harness, sandbox) that repeats for the whole session. The microVM in the middle is the
-same on both sides; every number is a measured median from this study (misfit_data)."""
+same on both sides; every number is a measured median from this study (paper_data)."""
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-import misfit_data as D
-from misfit_style import (FULL, DG, DG_BLUE, DG_ORANGE, DG_PURPLE, DG_BROWN, DG_RED, DG_TEAL, DG_GRAY, DG_SIZE,
+import paper_data as D
+from paper_style import (FULL, DG, DG_BLUE, DG_ORANGE, DG_PURPLE, DG_BROWN, DG_RED, DG_TEAL, DG_GRAY, DG_SIZE,
                           R, M, SB, B)
 
 S, L, P, K = D.serverless(), D.live(), D.published(), D.keepalive()

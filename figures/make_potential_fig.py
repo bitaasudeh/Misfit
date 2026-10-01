@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Figure: what a session-aware OS could gain, estimated from our traces (what-if upper bounds, see
-misfit_data.whatif_*). (a) memory reserved per session under three sizing rules; (b) suspending an idle
+paper_data.whatif_*). (a) memory reserved per session under three sizing rules; (b) suspending an idle
 sandbox: memory released vs latency added; (c) bringing back evicted GPU context: recompute vs reload
 from host DRAM; (d) undoing and resuming a session: today vs with session snapshots."""
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FuncFormatter
 
-import misfit_data as D
-from misfit_style import (FULL, SIZE, TXT, TXT_MID, EDGE, SB, R, RED, TEAL, GRAY, ORANGE, PURPLE, chart_axes,
+import paper_data as D
+from paper_style import (FULL, SIZE, TXT, TXT_MID, EDGE, SB, R, RED, TEAL, GRAY, ORANGE, PURPLE, chart_axes,
                           titles, framed_legend, line, patch, note, bar, panel, cdf, plain_log_ticks, seconds_fmt,
                           save)
 

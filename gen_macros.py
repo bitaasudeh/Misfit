@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single source of truth: writes macros.tex from the study's raw data (via figures/misfit_data.py).
+"""Single source of truth: writes macros.tex from the study's raw data (via figures/paper_data.py).
 Every number in the paper's text MUST come from here. Rerun after any data refresh:
     python3 gen_macros.py && python3 figures/make_all_figs.py && ./build.sh
 """
@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "figures"))
-import misfit_data as D                                    # noqa: E402
+import paper_data as D                                    # noqa: E402
 
 r = D.rnd
 S, L, P, POL, C, K, E, H = (D.serverless(), D.live(), D.published(), D.policies(), D.census(),

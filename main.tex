@@ -1,4 +1,4 @@
-%% main.tex -- Misfit paper, formatted for WoAIS2 '26
+%% main.tex -- "Agents Are Not Functions", formatted for WoAIS2 '26
 %%   Second International Workshop on AI and Serverless, co-located with
 %%   ACM/IFIP Middleware 2026 (Tarragona, Spain, December 14, 2026).
 %%   CFP:    https://www.serverlesscomputing.org/woais2/cfp/
@@ -11,7 +11,7 @@
 %%     appendices. References do not count (any number of extra pages).
 %%   - Double-blind review (see the checklist below).
 %%
-%% Upload the whole folder (or misfit-overleaf.zip) to Overleaf.
+%% Upload the whole folder (or agents-not-functions-overleaf.zip) to Overleaf.
 %% Compiler: pdfLaTeX. Main document: main.tex. Local build: ./build.sh
 %% acmart.cls and ACM-Reference-Format.bst are the official ACM template
 %% files (acmart v2.20, 2026/08/16, from CTAN); keep them next to main.tex.
@@ -35,7 +35,7 @@
 %%   [ ] No links that identify you (GitHub, lab pages). Put code/data on
 %%       https://anonymous.4open.science instead.
 %%   [ ] Figures and screenshots show no names, user names, or host names.
-%%   [ ] The PDF file name does not identify you (e.g., misfit-woais2.pdf).
+%%   [ ] The PDF file name does not identify you (e.g., agents-not-functions.pdf).
 %%   [ ] Technical content ends by page 6 (references may continue after).
 
 %% Submission: "review" adds line numbers (SIGPLAN strongly encourages it);
@@ -69,8 +69,6 @@
 \input{macros}
 \InputIfFileExists{tables/practice-macros}{}{\newcommand{\NumSurvey}{\PH{N}}}
 
-%% Name of the system/paper -- change it in one place
-\newcommand{\sysname}{Misfit\xspace}
 %% A finding, stated once where its evidence ends
 \newcommand{\insight}[2]{\vspace{2pt}\noindent\textbf{Insight #1.} \textit{#2}\vspace{2pt}}
 %% Let a line with a long unbreakable name stretch instead of overflowing
@@ -103,7 +101,7 @@
 
 \begin{document}
 
-\title[Same Sandbox, Different Contract]{Same Sandbox, Different Contract:\\Why AI Agents Misfit Serverless}
+\title[Agents Are Not Functions]{Agents Are Not Functions:\texorpdfstring{\\}{ }Same Sandbox, Different Contract}
 
 %% Keep the real author data: "anonymous" removes it from the PDF (text and
 %% metadata), and the camera-ready needs it. ACM also requires an ORCID for
@@ -151,7 +149,7 @@
 \input{sections/02-background}
 \input{sections/03-practice}
 \input{sections/04-characterization}
-\input{sections/05-misfit}
+\input{sections/05-contract}
 \input{sections/06-potential}
 \input{sections/07-discussion}
 \input{sections/08-conclusion}

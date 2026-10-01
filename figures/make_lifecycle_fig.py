@@ -5,8 +5,8 @@ prefill latency as more agent sessions share one GPU (trace-driven replay)."""
 import numpy as np
 import matplotlib.pyplot as plt
 
-import misfit_data as D
-from misfit_style import (COL, SIZE, SIDE_C, PART_C, TXT, TXT_MID, EDGE, SB, RED, chart_axes, titles,
+import paper_data as D
+from paper_style import (COL, SIZE, SIDE_C, PART_C, TXT, TXT_MID, EDGE, SB, RED, chart_axes, titles,
                           framed_legend, line, patch, note, bar, panel, save)
 
 K, E, H, S = D.keepalive(), D.e6b(), D.host(), D.serverless()

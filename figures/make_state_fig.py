@@ -4,8 +4,8 @@ per model; (b) per session, files changed outside the workspace in one shared sa
 import numpy as np
 import matplotlib.pyplot as plt
 
-import misfit_data as D
-from misfit_style import (COL, SIZE, POL_C, POL_H, MODEL_NAME, TXT, TXT_MID, EDGE, SB, chart_axes, titles,
+import paper_data as D
+from paper_style import (COL, SIZE, POL_C, POL_H, MODEL_NAME, TXT, TXT_MID, EDGE, SB, chart_axes, titles,
                           framed_legend, patch, note, bar, panel, plain_log_ticks, save, ORANGE, BLUE, GRAY)
 
 POL, C = D.policies(), D.census()

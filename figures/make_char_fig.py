@@ -5,8 +5,8 @@ the typical call, per function and per agent session; (d) calls broken by a fixe
 import numpy as np
 import matplotlib.pyplot as plt
 
-import misfit_data as D
-from misfit_style import (FULL, SIZE, SIDE_C, PART_C, TXT, TXT_MID, EDGE, R, SB, chart_axes, titles, panel,
+import paper_data as D
+from paper_style import (FULL, SIZE, SIDE_C, PART_C, TXT, TXT_MID, EDGE, R, SB, chart_axes, titles, panel,
                           cdf, plain_log_ticks, seconds_fmt, framed_legend, line, note, bar, save, RED, TEAL)
 
 S, L, P, POL = D.serverless(), D.live(), D.published(), D.policies()

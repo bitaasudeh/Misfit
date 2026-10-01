@@ -6,8 +6,8 @@ import json
 import numpy as np
 import matplotlib.pyplot as plt
 
-import misfit_data as D
-from misfit_style import (COL, SIZE, PART_C, SIDE_C, TXT, TXT_MID, GRAY, EDGE, SB, R, chart_axes, titles,
+import paper_data as D
+from paper_style import (COL, SIZE, PART_C, SIDE_C, TXT, TXT_MID, GRAY, EDGE, SB, R, chart_axes, titles,
                           framed_legend, line, note, save)
 
 SESSION = "sympy__sympy-19346.r0"

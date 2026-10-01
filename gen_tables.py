@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes tables/practice.tex, the survey of what isolation serverless and agent systems say they use,
-from the verified rows in study/lit/*_practice.csv (via figures/misfit_data.py). Rerun after editing
+from the verified rows in study/lit/*_practice.csv (via figures/paper_data.py). Rerun after editing
 the CSVs:  python3 gen_tables.py
 Production systems are named; research systems, frameworks and benchmarks are cited by number only, to
 keep the table to one column."""
@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "figures"))
-import misfit_data as D                                    # noqa: E402
+import paper_data as D                                    # noqa: E402
 
 ORDER = [("firecracker", "Firecracker microVM"), ("gvisor", "gVisor"),
          ("kata-or-lightweight-vm", "Kata / light VM"), ("hyper-v-or-vm", "Hyper-V / full VM"),
