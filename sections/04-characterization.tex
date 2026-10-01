@@ -67,9 +67,27 @@ runs \TLCalls{} short commands but keeps the memory it touched for the whole ses
 \label{fig:timeline}
 \end{figure}
 
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/lifecycle.pdf}
+\caption{Lifecycle. (a) Calls that find no warm sandbox under the same
+keep-alive policies. (b) GPU prefix-cache hits as agent sessions share one GPU;
+the number above each bar is the median prefill time in seconds.}
+\label{fig:lifecycle}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/state.pdf}
+\caption{State. (a) Published tool calls broken by a fresh microVM per call,
+the same with the workspace's files restored (+ files), and a reset after each
+call; bars cover all sessions, whiskers the range across the three models.
+(b) Files that each session changes outside its workspace when all its calls
+share one sandbox.}
+\label{fig:state}
+\end{figure}
+
 Others report the same idleness~\cite{kondrashov2026rethinking,chang2026llm};
-AgentCgroup's larger OS share, 55--60\% of task time~\cite{zheng2026agentcgroup},
-comes mostly from starting multi-GB containers, which a prepared microVM avoids.
+AgentCgroup's larger OS share~\cite{zheng2026agentcgroup} comes mostly from
+starting multi-GB containers.
 
 \insight{1}{The sandbox and the call carry over, but a tool call is a turn in a
 dependent loop, and the sandbox idles \AgIdle\% of the session holding its
@@ -97,14 +115,6 @@ tearing sandboxes down after each call, with snapshots, raises total cost
 Yet a TTL that never expires holds the microVM through every pause in which the
 model thinks.
 
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{figures/lifecycle.pdf}
-\caption{Lifecycle. (a) Calls that find no warm sandbox under the same
-keep-alive policies. (b) GPU prefix-cache hits as agent sessions share one GPU;
-the number above each bar is the median prefill time in seconds.}
-\label{fig:lifecycle}
-\end{figure}
-
 \subsection{State: it lives outside the workspace}
 \label{sec:state}
 
@@ -129,16 +139,6 @@ outside the workspace, \CenOutsideMed{} at the median and up to
 application's functions because they trust each other~\cite{akkus2018sand}; a
 model's commands earn no such trust.
 
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{figures/state.pdf}
-\caption{State. (a) Published tool calls broken by a fresh microVM per call,
-the same with the workspace's files restored (+ files), and a reset after each
-call; bars cover all sessions, whiskers the range across the three models.
-(b) Files that each session changes outside its workspace when all its calls
-share one sandbox.}
-\label{fig:state}
-\end{figure}
-
 \insight{2}{Equal cold-start rates hide unequal cold starts, and agent state is
 the whole environment: neither forgetting it nor saving the workspace is safe.}
 
@@ -148,8 +148,7 @@ the whole environment: neither forgetting it nor saving the workspace is safe.}
 A function's memory barely moves: its peak is \SvPeakTyp$\times$ its mean at the
 median, so one configured size fits every call (\cref{fig:char}c). An agent
 session's largest call needs \AgPeakTyp$\times$ the memory of its typical call
-(median over sessions), and up to \AgPeakTypMax$\times$. The typical published
-command peaks at \AgCallMemMB\,MB; the largest at \AgCallMemMaxGiB\,GiB. A
+(median over sessions), and up to \AgPeakTypMax$\times$. A
 serverless-style fixed limit must therefore be sized for the rare peak:
 128\,MB breaks \CapABroken\% of the calls and 256\,MB breaks \CapBBroken\%, with
 \CapAOOM{} and \CapBOOM{} calls killed by the OOM killer (\cref{fig:char}d).

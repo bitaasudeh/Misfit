@@ -1,8 +1,8 @@
 \section{Agents Are Not Functions, and What the OS Should Manage}
 \label{sec:contract}
 
-\Cref{tab:contract} sets each clause against our findings: every clause breaks
-for an agent, and each break names something the OS must manage per session.
+Each broken clause (\cref{tab:contract}) names something the OS must manage per
+session.
 
 \begin{table*}[t]\centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -10,7 +10,7 @@ for an agent, and each break names something the OS must manage per session.
 \toprule
 serverless clause & function & agent tool call & the OS should manage \\
 \midrule
-a call is short and stands alone & \SvExecMs\,ms, independent &
+short, standalone call & \SvExecMs\,ms, independent &
   \AgExecMs\,ms, but one of \AgStepsPub{} dependent steps over \AgSessMin\,min;
   sandbox idle \AgIdle\% & the session's phases (M3) \\
 no state survives a call & kept externally & stateless: \BrokenFresh\% of calls
@@ -34,25 +34,24 @@ tool call on the same microVM (measured).}
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/potential.pdf}
-\caption{Estimated potential on our traces. (a) Mean memory reserved per session
-(M2). (b) Suspending an idle sandbox (M3), one point per idle threshold. (c)
-Evicted GPU context at eight sessions: recompute or reload from host DRAM (M4).
-(d) Undo by re-running or by snapshot (M1); resume with the session lost, or with
-sandbox and context restored serially or jointly (M4).}
+\caption{Estimated potential. (a) Memory reserved per session (M2). (b)
+Suspending an idle sandbox (M3), one point per idle threshold. (c) Evicted GPU
+context at eight sessions, recomputed or reloaded from DRAM (M4). (d) Undo (M1);
+resume after losing the session, or restoring sandbox and context serially or
+jointly (M4).}
 \label{fig:potential}
 \end{figure*}
 
 \paragraph{Why today's fixes fall short.} Each fix repairs one clause for one
-owner. Serverless agent systems keep state in external
-storage~\cite{tokal2025agentx,kollorath2026fame}, which misses the environment
+owner. Serverless agent systems keep state
+externally~\cite{tokal2025agentx,kollorath2026fame}, missing the environment
 (\cref{sec:state}); per-call rollback~\cite{alzayat2023groundhog} discards the
 work; one shared sandbox~\cite{akkus2018sand} trusts every command. Agent
 sandboxes pause with their memory~\cite{e2b2026infra,aws2026lambdamicrovms} and
 research systems checkpoint every step~\cite{dong2026deltabox,wu2026crab}, but
 idle timers still ignore the model. Serving systems keep or offload KV caches
 across tool calls~\cite{abhyankar2024infercept,li2025continuum} without seeing
-the sandbox, and ThunderAgent schedules agent programs for
-throughput~\cite{kang2026thunderagent}. No layer sees the whole session.
+the sandbox. No layer sees the session.
 
 \paragraph{The session as the unit.} We propose that the platform's OS manage an
 \emph{agent session} as an OS manages a process: one object bundling the
@@ -63,8 +62,8 @@ sized, versioned and torn down:
 \emph{M1, versioned state.} Snapshot the session's memory and disk,
 copy-on-write, at each call boundary. Undo, retry and forks restore a version
 instead of resetting or re-running the session, and a crash loses one call.
-DeltaBox hides such checkpoints of a Firecracker sandbox under the model's
-decoding~\cite{dong2026deltabox}; M1 makes them the default.
+DeltaBox hides such checkpoints under the model's
+decoding~\cite{dong2026deltabox}.
 
 \emph{M2, elastic memory.} Give each session a memory envelope: a small floor
 between calls, grown for the call that needs it (ballooning, hot-plug or a

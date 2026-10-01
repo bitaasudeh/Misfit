@@ -1,9 +1,9 @@
 \section{Potential}
 \label{sec:potential}
 
-We estimate each mechanism's gain by replaying our traces through a model of it
-(\cref{fig:potential}). Each estimate is an upper bound: it uses measured costs
-and recorded timing, but assumes the mechanism knows what it needs in time.
+We replay our traces through a model of each mechanism with measured costs
+(\cref{fig:potential}); each estimate is an upper bound, assuming the mechanism
+knows what it needs in time.
 
 \paragraph{M1, versioned state.} Keeping the whole environment removes the
 breakage of \cref{sec:state}; versions also make undo cheap. Without them,
@@ -30,9 +30,8 @@ for the model. With one second, it is free \SusFreeOne\% of the time at
 \paragraph{M4, joint residency.} At eight sessions, the replay of \cref{sec:gpu}
 recomputes evicted context at the GPU's measured \PrefillRate{} tokens/s,
 \KVRecompTurn\,s per turn at the median. Copying the KV back from host DRAM at
-the measured \HtoD\,GB/s takes \KVReloadTurnMs\,ms (\cref{fig:potential}c),
-\KVSpeedup$\times$ less, for \KVHostGB\,GB of DRAM. Resuming a paused session
-with the median context of \AgPromptTok{} tokens takes \CSSerial\,s if the
+\HtoD\,GB/s takes \KVReloadTurnMs\,ms (\cref{fig:potential}c),
+\KVSpeedup$\times$ less, for \KVHostGB\,GB of DRAM. Resuming a paused session takes \CSSerial\,s if the
 sandbox restore and a re-prefill run in sequence, \CSJointMs\,ms if the context
-streams back during the restore (\CSRatio$\times$ faster), and \CSLost\,s if the
-session was lost (\cref{fig:potential}d).
+streams back during the restore (\CSRatio$\times$ faster), and \CSLost\,s if it
+was lost (\cref{fig:potential}d).

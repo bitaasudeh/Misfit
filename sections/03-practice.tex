@@ -24,8 +24,7 @@ run tools as Lambda functions.}
 \end{table*}
 
 What differs is the lifecycle around the sandbox. A Lambda function runs for at
-most 15 minutes with one memory size from 128\,MB to 10\,GB, in an environment
-reused while warm and recycled every few hours~\cite{aws2022security}. Agent
+most 15 minutes with one memory size from 128\,MB to 10\,GB~\cite{aws2022security}. Agent
 platforms add the session that serverless lacks, each its own way: AgentCore
 stops a session after 15 idle minutes or 8 hours~\cite{aws2026agentcore}, Lambda
 MicroVMs suspend it with memory and disk~\cite{aws2026lambdamicrovms}, E2B

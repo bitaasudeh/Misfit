@@ -2,11 +2,10 @@
 \label{sec:discussion}
 
 \paragraph{Trust and ownership.} A model that may have read a malicious file
-writes each command, so permissions should differ per call. Today's defenses act
-above the OS~\cite{debenedetti2025defeating,shi2025progent,wu2025isolategpt}; a
-session object would let the OS derive them from M1's versions. The mechanisms
-need one party that sees all three owners: a provider that runs them
-all~\cite{aws2026agentcore}, or hints in the tool protocol~\cite{mcp2024}.
+writes each command, so permissions should differ per call, yet today's defenses
+act above the OS~\cite{debenedetti2025defeating,shi2025progent,wu2025isolategpt}.
+The mechanisms need one party that sees all three owners: one provider running
+all three~\cite{aws2026agentcore}, or tool-protocol hints~\cite{mcp2024}.
 
 \paragraph{Limitations.} We measure one host, one 8\,GB GPU and one small
 model, whose slow decoding dominates live timing; faster models shorten the gaps
