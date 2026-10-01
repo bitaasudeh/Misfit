@@ -57,8 +57,8 @@ sandbox \AgShareTool\%. A function call ends when it returns; a tool call is one
 of \AgStepsPub{} steps over \AgSessMin{} minutes (published medians), each
 feeding the next. In the session of \cref{fig:timeline},
 the sandbox runs \TLCalls{} commands but is busy for \TLBusy\% of the
-\TLMin{} minutes, and the host memory that the microVM touches grows to
-\TLHostMB\,MB in the first seconds and never comes back.
+\TLMin{} minutes, and the microVM's host memory grows to
+\TLHostMB\,MB in seconds and never shrinks.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/timeline.pdf}
@@ -84,9 +84,7 @@ share one sandbox.}
 \label{fig:state}
 \end{figure}
 
-Others report the same idleness~\cite{kondrashov2026rethinking,chang2026llm};
-AgentCgroup's larger OS share~\cite{zheng2026agentcgroup} comes mostly from
-starting multi-GB containers.
+Others report the same idleness~\cite{kondrashov2026rethinking,chang2026llm}.
 
 \insight{1}{The sandbox and the call carry over, but a tool call is a turn in a
 dependent loop, and the sandbox idles \AgIdle\% of the session holding its
@@ -102,8 +100,8 @@ code to the Azure trace and to the agent sessions. The cold-start rates are
 alike. With a ten-minute TTL, \KASvTenMin\% of function calls and \KAAgTenMin\%
 of published tool calls start cold, and the histogram policy gives \KASvHybrid\%
 and \KAAgHybrid\% (\cref{fig:lifecycle}a). For agents even this is generous, since
-\AgGapUnderMin\% of gaps between commands are under a minute, so with a TTL of
-five minutes or more a session's only cold start is its first call.
+\AgGapUnderMin\% of inter-command gaps are under a minute, so with a TTL of
+5 minutes or more only a session's first call starts cold.
 
 The cost of a cold start is what differs. A function loses nothing, as it boots
 and starts its runtime in \SvColdCost\,s. An agent's sandbox holds the session,
@@ -181,12 +179,10 @@ thrashing~\cite{yuan2026agentic}.
 \subsection{Three owners, three timers}
 \label{sec:owners}
 
-A function call has one owner, the platform, which routes it, sizes it and
-decides when its sandbox goes cold. An agent session has three. The model server
-keeps the context cached for minutes after its last use~\cite{anthropic2026caching}
-or evicts it under pressure; the harness decides when the session ends; the
-sandbox service stops an idle sandbox on its own
-timeout~\cite{aws2026agentcore,e2b2026infra}. None knows whether the model is
+A function call has one owner, the platform. An agent session has three, each
+with its own timer (\cref{fig:anatomy}b). The model server keeps the context
+cached for minutes~\cite{anthropic2026caching}, the harness ends the session,
+and the sandbox service stops an idle sandbox~\cite{aws2026agentcore,e2b2026infra}. None knows whether the model is
 thinking, a command is running or the user has left.
 
 \insight{5}{The session spans the GPU, the harness and the sandbox, but no one

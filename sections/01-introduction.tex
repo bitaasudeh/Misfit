@@ -32,9 +32,11 @@ If they do not, the OS and the runtime need new abstractions.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/anatomy.pdf}
-\caption{A serverless invocation, a straight line that one platform owns,
-against an agent tool call, one turn of a loop through three owners, on the
-same microVM (measured medians).}
+\caption{How a serverless function and an agent tool call are served today.
+(a) One owner, the cloud provider, runs the whole call and keeps all state in
+external storage. (b) Each agent step crosses three owners, each with its own
+timer, and the microVM keeps the session's repository between steps. Numbered
+steps are described in \cref{sec:background}.}
 \label{fig:anatomy}
 \end{figure*}
 
@@ -80,9 +82,9 @@ acknowledge the similarity~\cite{dougherty2026agentic}, we urge rethinking
 serverless for Agentic AI by moving from the function abstraction to the
 inference session abstraction. We outline four session mechanisms (versioned state,
 elastic memory, suspension while the model thinks, and joint residency of the
-sandbox and the GPU context) and show on our traces that they remove broken Agentic calls and give \RBRatio$\times$ faster undo, \WMDensityPeak$\times$
-more sessions per gigabyte, memory freed for \SusFreeFive\% of session time at
-\SusAddFive\,ms per step, and \CSRatio$\times$ faster resumption.
+sandbox and the GPU context) and show on our traces that they remove broken Agentic calls, fit
+\WMDensityPeak$\times$ more sessions per gigabyte and resume sessions
+\CSRatio$\times$ faster.
 Our contributions are:
 \begin{itemize}\itemsep1pt
 \item \textbf{Analysis} (\cref{sec:practice}) surveys \NumSurvey{}
@@ -95,6 +97,4 @@ how much each of the five clauses breaks for agents;
 session, not the function, as the unit the OS and runtime manage; four mechanisms that
 realize it; and trace-driven estimates of each one's gain.
 \end{itemize}
-We will release our measurement framework (the scripts that drive both
-workloads in Firecracker and record each call), the data and the analysis
-scripts.
+We will release our framework, data and scripts.

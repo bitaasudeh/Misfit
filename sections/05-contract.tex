@@ -1,8 +1,7 @@
 \section{Agents Are Not Functions, and What the OS Should Manage}
 \label{sec:contract}
 
-Each broken clause (\cref{tab:contract}) names something the OS must manage per
-session.
+Each broken clause (\cref{tab:contract}) names what the OS must own.
 
 \begin{table*}[t]\centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -35,10 +34,8 @@ tool call on the same microVM (measured).}
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/potential.pdf}
 \caption{Estimated potential. (a) Memory reserved per session (M2). (b)
-Suspending an idle sandbox (M3), one point per idle threshold. (c) Evicted GPU
-context at eight sessions, recomputed or reloaded from DRAM (M4). (d) Undo (M1);
-resume after losing the session, or restoring sandbox and context serially or
-jointly (M4).}
+Suspending idle sandboxes (M3), one point per threshold. (c) Recovering evicted
+GPU context at eight sessions (M4). (d) Undo (M1) and resume (M4).}
 \label{fig:potential}
 \end{figure*}
 
@@ -53,9 +50,9 @@ idle timers still ignore the model. Serving systems keep or offload KV caches
 across tool calls~\cite{abhyankar2024infercept,li2025continuum} without seeing
 the sandbox. No layer sees the session.
 
-\paragraph{The session as the unit.} We propose that the platform's OS manage an
+\paragraph{The session as the unit.} We propose that the OS manage an
 \emph{agent session} as an OS manages a process, as one object bundling the
-sandbox (memory, disk, processes), the session's context on the model server,
+sandbox, the session's context on the model server,
 and its place in the harness's loop. The session, not the call, is scheduled,
 sized, versioned and torn down.
 
@@ -74,8 +71,7 @@ shared memory templates~\cite{huang2025trenvx} lower the floor further.
 that knows the session's phase (model decoding, command running, waiting for
 the user). When the model's turn runs long, snapshot the sandbox and free its
 memory; restore it when the next command arrives. SpecBox, conversely, warms a
-sandbox while the model decodes~\cite{zhang2026specbox}; both need the session's
-phase.
+sandbox while the model decodes~\cite{zhang2026specbox}.
 
 \emph{M4, joint residency.} Move the sandbox and the GPU context together, so that a
 suspended session's KV cache goes to host DRAM instead of being dropped and a
