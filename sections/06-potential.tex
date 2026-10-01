@@ -21,10 +21,10 @@ the fixed peak and \WMDensityVM$\times$ more than 4\,GiB microVMs.
 
 \paragraph{M3, suspension while the model thinks.} Snapshot the sandbox after an
 idle threshold; the save (\SnapSave\,s) is off the critical path but holds the
-memory until done. With a five-second threshold, memory is free \SusFreeFive\%
+memory until done. With a 5\,s threshold, memory is free \SusFreeFive\%
 of the time, and \SusResumeFive\% of steps wait for a \SnapRestoreMs\,ms
 restore, adding \SusAddFive\,ms per step on average against the \AgGap\,s each waits
-for the model. With one second, it is free \SusFreeOne\% of the time at
+for the model. With 1\,s, it is free \SusFreeOne\% of the time at
 \SusAddOne\,ms per step (\cref{fig:potential}b).
 
 \paragraph{M4, joint residency.} At eight sessions, the replay of \cref{sec:gpu}

@@ -1867,11 +1867,9 @@ OpenHands, a large language model (LLM) writes a shell command, the agent's
 sandbox, and the output returns to the model's context for its next
 decision~\cite{yao2023react,wang2024survey,wang2025openhands}. Because the model,
 not a developer, writes each command, the sandbox must isolate it, and cloud
-providers build these sandboxes from serverless machinery. Amazon runs each
-AgentCore session in its own Firecracker microVM~\cite{aws2026agentcore}, E2B and
-Lambda's new microVMs use Firecracker as well~\cite{e2b2026infra,aws2026lambdamicrovms},
-and \cref{sec:practice} finds the same isolation across \NumSurvey{} serverless
-and agent systems. A recent paper goes further and argues that agentic workflows are
+providers build these sandboxes from serverless machinery; \cref{sec:practice}
+finds the same isolation technologies across \NumSurvey{} serverless and agent
+systems. A recent paper goes further and argues that agentic workflows are
 serverless applications and should be deployed as such~\cite{dougherty2026agentic}.
 
 We test this claim, quantitatively and qualitatively. Serverless
@@ -1901,9 +1899,18 @@ same microVM (measured medians).}
 \end{figure*}
 
 We study the question at the OS level\footnote{Language runtimes such as
-WebAssembly are out of scope.}, on a single platform. A representative
-serverless workload and a representative agentic workload run in the same
-Firecracker microVM. The serverless workload is \NumFn{} functions invoked as
+WebAssembly are out of scope.}, on the sandbox both worlds already share.
+Firecracker microVMs~\cite{agache2020firecracker} isolate AWS Lambda
+functions~\cite{aws2022security,aws2026snapstart} and Fly.io
+machines~\cite{flyio2026architecture}, and research platforms such as vHive and
+FaaSnap build on them~\cite{vhive2026github,ao2022faasnap}. The same microVMs
+isolate agent sessions in Amazon Bedrock AgentCore~\cite{aws2026agentcore}, AWS
+Lambda MicroVMs~\cite{aws2026lambdamicrovms}, E2B~\cite{e2b2026infra} and Vercel
+Sandbox~\cite{vercel2026sandbox}, and serverless agent systems run their tools as
+Lambda functions~\cite{tokal2025agentx,kollorath2026fame}. We therefore run a
+representative serverless workload and a representative agentic workload in the
+same Firecracker microVM, so any difference comes from the workload, not the
+sandbox. The serverless workload is \NumFn{} functions invoked as
 in the Azure Functions trace~\cite{shahrad2020serverless}. The agentic workload
 is coding agents solving SWE-bench Verified tasks~\cite{jimenez2024swebench},
 run live with a local model and replayed from the published trajectories of
@@ -1926,7 +1933,7 @@ memory of its typical one.
 prefix-cache hits fall from \HitFour\% to \HitEight\% as concurrent sessions
 grow from four to eight.
 \textbf{C5, one owner:} the model server, the harness and the sandbox each keep
-their own idle timer for the same session.
+their own idle timer.
 
 We argue that serverless is a \textbf{misfit} for Agentic AI, and while we
 acknowledge the similarity~\cite{dougherty2026agentic}, we urge rethinking
@@ -2016,19 +2023,6 @@ contract, on the same sandbox.
 \section{One Sandbox, Two Contracts in Practice}
 \label{sec:practice}
 
-\Cref{tab:practice} lists the isolation that \NumSurvey{} serverless and agent
-systems report using in their papers and documentation. The technologies are
-the same on both sides. Firecracker isolates Lambda~\cite{aws2022security} and
-the agent sandboxes of AgentCore, E2B and Vercel; gVisor isolates Cloud Run's
-first-generation instances~\cite{google2026execution} and Modal and GKE's Agent
-Sandbox; light VMs, Hyper-V and containers serve both. Research follows suit, as
-\NumSvResearchDocker{} of \NumSvResearch{} serverless prototypes and
-\NumAgResearchDocker{} of \NumAgResearch{} agent frameworks, benchmarks and
-research systems run in containers. Only the extremes differ. In-process
-isolation (V8 isolates, WebAssembly) suits single-language functions rather
-than shell commands, and the OS-level sandboxes (bubblewrap, Seatbelt) that
-coding agents apply on a developer's machine have no serverless counterpart.
-
 \begin{table*}[t]\centering\scriptsize
 \setlength{\tabcolsep}{4pt}
 %% ================= tables/practice =================
@@ -2057,14 +2051,26 @@ run tools as Lambda functions.}
 \label{tab:practice}
 \end{table*}
 
-What differs is the lifecycle around the sandbox. A Lambda function runs for at
+\Cref{tab:practice} lists the isolation that \NumSurvey{} serverless and agent
+systems report using in their papers and documentation. The technologies are
+the same on both sides. Besides Firecracker (\cref{sec:intro}), gVisor isolates Cloud Run's
+first-generation instances~\cite{google2026execution} and Modal and GKE's Agent
+Sandbox; light VMs, Hyper-V and containers serve both. Research follows suit, as
+\NumSvResearchDocker{} of \NumSvResearch{} serverless prototypes and
+\NumAgResearchDocker{} of \NumAgResearch{} agent frameworks, benchmarks and
+research systems run in containers. Only the extremes differ. In-process
+isolation (V8 isolates, WebAssembly) suits single-language functions rather
+than shell commands, and the OS-level sandboxes (bubblewrap, Seatbelt) that
+coding agents apply on a developer's machine have no serverless counterpart.
+
+What differs is the lifecycle around the sandbox. A Lambda function runs at
 most 15 minutes with one memory size from 128\,MB to 10\,GB~\cite{aws2022security}. Agent
-platforms add the session that serverless lacks, each its own way. AgentCore
+platforms add the session serverless lacks, each its own way. AgentCore
 stops a session after 15 idle minutes or 8 hours~\cite{aws2026agentcore}, Lambda
 MicroVMs suspend it with memory and disk~\cite{aws2026lambdamicrovms}, E2B
 pauses and resumes it~\cite{e2b2026infra}, Daytona stops it after 15 idle
 minutes and drops its memory~\cite{daytona2026sandboxes}, and Azure deletes it
-after a 5 to 60 minute cooldown~\cite{microsoft2026dynamicsessions}. Each bolts
+after a 5--60 minute cooldown~\cite{microsoft2026dynamicsessions}. Each bolts
 session semantics and timers onto function machinery; \cref{sec:char} shows
 why they are needed.
 
@@ -2372,10 +2378,10 @@ the fixed peak and \WMDensityVM$\times$ more than 4\,GiB microVMs.
 
 \paragraph{M3, suspension while the model thinks.} Snapshot the sandbox after an
 idle threshold; the save (\SnapSave\,s) is off the critical path but holds the
-memory until done. With a five-second threshold, memory is free \SusFreeFive\%
+memory until done. With a 5\,s threshold, memory is free \SusFreeFive\%
 of the time, and \SusResumeFive\% of steps wait for a \SnapRestoreMs\,ms
 restore, adding \SusAddFive\,ms per step on average against the \AgGap\,s each waits
-for the model. With one second, it is free \SusFreeOne\% of the time at
+for the model. With 1\,s, it is free \SusFreeOne\% of the time at
 \SusAddOne\,ms per step (\cref{fig:potential}b).
 
 \paragraph{M4, joint residency.} At eight sessions, the replay of \cref{sec:gpu}
@@ -2394,8 +2400,8 @@ was lost (\cref{fig:potential}d).
 \paragraph{Trust and ownership.} A model that may have read a malicious file
 writes each command, so permissions should differ per call, yet today's defenses
 act above the OS~\cite{debenedetti2025defeating,shi2025progent,wu2025isolategpt}.
-The mechanisms need one party that sees all three owners, such as one provider running
-all three~\cite{aws2026agentcore}, or tool-protocol hints~\cite{mcp2024}.
+The mechanisms need one party that sees all three owners, like one provider~\cite{aws2026agentcore} or tool-protocol
+hints~\cite{mcp2024}.
 
 \paragraph{Limitations.} We measure one host, one 8\,GB GPU and one small
 model, whose slow decoding dominates live timing; faster models shorten the gaps

@@ -7,11 +7,9 @@ OpenHands, a large language model (LLM) writes a shell command, the agent's
 sandbox, and the output returns to the model's context for its next
 decision~\cite{yao2023react,wang2024survey,wang2025openhands}. Because the model,
 not a developer, writes each command, the sandbox must isolate it, and cloud
-providers build these sandboxes from serverless machinery. Amazon runs each
-AgentCore session in its own Firecracker microVM~\cite{aws2026agentcore}, E2B and
-Lambda's new microVMs use Firecracker as well~\cite{e2b2026infra,aws2026lambdamicrovms},
-and \cref{sec:practice} finds the same isolation across \NumSurvey{} serverless
-and agent systems. A recent paper goes further and argues that agentic workflows are
+providers build these sandboxes from serverless machinery; \cref{sec:practice}
+finds the same isolation technologies across \NumSurvey{} serverless and agent
+systems. A recent paper goes further and argues that agentic workflows are
 serverless applications and should be deployed as such~\cite{dougherty2026agentic}.
 
 We test this claim, quantitatively and qualitatively. Serverless
@@ -41,9 +39,18 @@ same microVM (measured medians).}
 \end{figure*}
 
 We study the question at the OS level\footnote{Language runtimes such as
-WebAssembly are out of scope.}, on a single platform. A representative
-serverless workload and a representative agentic workload run in the same
-Firecracker microVM. The serverless workload is \NumFn{} functions invoked as
+WebAssembly are out of scope.}, on the sandbox both worlds already share.
+Firecracker microVMs~\cite{agache2020firecracker} isolate AWS Lambda
+functions~\cite{aws2022security,aws2026snapstart} and Fly.io
+machines~\cite{flyio2026architecture}, and research platforms such as vHive and
+FaaSnap build on them~\cite{vhive2026github,ao2022faasnap}. The same microVMs
+isolate agent sessions in Amazon Bedrock AgentCore~\cite{aws2026agentcore}, AWS
+Lambda MicroVMs~\cite{aws2026lambdamicrovms}, E2B~\cite{e2b2026infra} and Vercel
+Sandbox~\cite{vercel2026sandbox}, and serverless agent systems run their tools as
+Lambda functions~\cite{tokal2025agentx,kollorath2026fame}. We therefore run a
+representative serverless workload and a representative agentic workload in the
+same Firecracker microVM, so any difference comes from the workload, not the
+sandbox. The serverless workload is \NumFn{} functions invoked as
 in the Azure Functions trace~\cite{shahrad2020serverless}. The agentic workload
 is coding agents solving SWE-bench Verified tasks~\cite{jimenez2024swebench},
 run live with a local model and replayed from the published trajectories of
@@ -66,7 +73,7 @@ memory of its typical one.
 prefix-cache hits fall from \HitFour\% to \HitEight\% as concurrent sessions
 grow from four to eight.
 \textbf{C5, one owner:} the model server, the harness and the sandbox each keep
-their own idle timer for the same session.
+their own idle timer.
 
 We argue that serverless is a \textbf{misfit} for Agentic AI, and while we
 acknowledge the similarity~\cite{dougherty2026agentic}, we urge rethinking
