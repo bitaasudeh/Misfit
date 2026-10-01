@@ -2,7 +2,7 @@
 """Figure 2: the same sandbox, a different call. (a) time per component of a function invocation and of
 an agent step (median, p10-p90); (b) how long one call runs; (c) memory peak over the typical call, per
 function and per agent session; (d) published tool calls broken by a fixed per-call memory size.
-Print-first (paper_style): serverless is black and filled, agents gray and open or dashed."""
+Colours follow paper_style: serverless blue and solid, agents orange and dashed, the model purple."""
 import matplotlib.pyplot as plt
 from matplotlib.transforms import blended_transform_factory
 
@@ -12,7 +12,7 @@ from paper_style import (FULL, SIZE, INK, MID, LIGHT, DASH, SV, AG, GPU, EDGE, R
 
 S, L, P, POL = D.serverless(), D.live(), D.published(), D.policies()
 fig = plt.figure(figsize=(FULL, 1.62))
-gs = fig.add_gridspec(1, 4, width_ratios=[1.6, 1, 1, 0.9], wspace=0.55, left=0.0, right=1.0, bottom=0.0, top=1.0)
+gs = fig.add_gridspec(1, 4, width_ratios=[1.5, 1, 1, 1.12], wspace=0.55, left=0.0, right=1.0, bottom=0.0, top=1.0)
 
 # (a) where one call's time goes ------------------------------------------------------------------
 ax = fig.add_subplot(gs[0])
@@ -30,13 +30,13 @@ for head, filled, rows in groups:
         ax.plot([s["p10"], s["p90"]], [y, y], color=c, alpha=0.38, lw=3.4, solid_capstyle="butt", zorder=3)
         ax.plot(s["p50"], y, "o" if filled else "s", ms=3.6, mfc=c, mec=EDGE, mew=0.6, zorder=4)
         ys.append(y); labels.append(lab); y += 1.0
-    y += 0.25
+    y += 0.7
 ax.set_yticks(ys); ax.set_yticklabels(labels)
 ax.set_ylim(y - 0.6, -0.7)
 ax.set_xscale("log"); ax.set_xlim(1e-4, 60)
 chart_axes(ax, grid="x")
 ax.tick_params(axis="y", length=0, pad=3)
-log_ticks(ax, "x", [1e-3, 1e-2, 1e-1, 1, 10], seconds)
+log_ticks(ax, "x", [1e-3, 1e-1, 10], seconds)
 tr = blended_transform_factory(ax.transAxes, ax.transData)
 for (yy, head), hc in zip(heads, (SV, AG)):
     ax.text(-0.03, yy, head, transform=tr, fontproperties=SB, fontsize=SIZE["note"], color=hc, ha="right", va="center")
@@ -64,8 +64,8 @@ chart_axes(ax, grid="y"); log_ticks(ax, "x", [1, 10, 100, 1000], lambda v: f"{v:
 ax.set_yticks([0, 0.5, 1])
 ax.plot([S["peak_over_mean"]["p50"]], [0.5], "o", ms=3.4, mfc=SV, mec=EDGE, mew=0.6, zorder=5)
 ax.plot([P["peak_over_typical"]["p50"]], [0.5], "s", ms=3.4, mfc=AG, mec=EDGE, mew=0.6, zorder=5)
-note(ax, 1.55, 0.67, f"functions\n{D.rnd(S['peak_over_mean']['p50'], 1)}×", SV, fp=SB, bg=True)
-note(ax, 45, 0.25, f"agents\n{D.rnd(P['peak_over_typical']['p50'])}×", AG, fp=SB, bg=True)
+note(ax, 1.35, 0.4, f"{D.rnd(S['peak_over_mean']['p50'], 1)}×", SV, fp=SB)
+note(ax, 70, 0.4, f"{D.rnd(P['peak_over_typical']['p50'])}×", AG, fp=SB)
 titles(ax, x="memory peak ÷ typical (×)", y="CDF")
 panel(ax, "c", "memory peak", x=-0.3)
 
@@ -73,14 +73,14 @@ panel(ax, "c", "memory peak", x=-0.3)
 ax = fig.add_subplot(gs[3])
 caps = [128, 256, 512, 1024]
 br = [100 * POL["rate"][f"memcap:{c}"] for c in caps]
-bar(ax, range(len(caps)), br, 0.62, AG, "///")
+bar(ax, range(len(caps)), br, 0.58, AG, "///")
 for i, b in enumerate(br):
-    note(ax, i, b + 0.12, f"{D.rnd(b, 1)}%" if b else "0", ha="center", va="bottom", fp=SB)
+    note(ax, i, b + 0.1, f"{D.rnd(b, 1)}%" if b else "0", ha="center", va="bottom", fp=SB)
 ax.set_xticks(range(len(caps))); ax.set_xticklabels([str(c) for c in caps])
-ax.set_ylim(0, 3.6); ax.set_yticks([0, 1, 2, 3])
+ax.set_xlim(-0.7, 3.6); ax.set_ylim(0, 3.4); ax.set_yticks([0, 1, 2, 3])
 chart_axes(ax, grid="y")
-note(ax, 3.45, 2.1, f"typical call\n{D.rnd(P['mem_peak_mb']['p50'], 1)} MB\nlargest\n{D.rnd(P['mem_peak_mb']['max'] / 1024, 1)} GiB",
-     ha="right", va="center", color=MID)
+note(ax, 2.5, 2.3, f"typical {D.rnd(P['mem_peak_mb']['p50'], 1)} MB\nlargest {D.rnd(P['mem_peak_mb']['max'] / 1024, 1)} GiB",
+     ha="center", va="center", color=MID, bg=True)
 titles(ax, x="per-call limit (MB)", y="calls broken (%)")
 panel(ax, "d", "fixed memory size", x=-0.35)
 
