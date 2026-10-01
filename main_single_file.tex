@@ -1874,21 +1874,23 @@ and \cref{sec:practice} finds the same isolation across \NumSurvey{} serverless
 and agent systems. A recent paper goes further and argues that agentic workflows are
 serverless applications and should be deployed as such~\cite{dougherty2026agentic}.
 
-This papers does actually quantitatively and qualitatively investigate if that
-holds in practice. Serverless platforms\footnote{In this paper we focus on
-Function as a Service (FaaS), we will refer to FaaS as Serverless throught the
-paper as common in related works.} rest on a contract of five clauses:
-\textbf{(C1)} a call is short and stands alone;
-\textbf{(C2)} no state survives it (if not explicitly managed);
-\textbf{(C3)} one memory (and CPU) size fits every call of a function -- it is
-preconfigured and static;
+We test this claim, quantitatively and qualitatively. Serverless
+platforms\footnote{We focus on Function-as-a-Service (FaaS) and, as related work
+does, call it serverless throughout the paper.} promise the code they run a
+contract with five clauses:
+\textbf{(C1)} a call is short and independent of other calls;
+\textbf{(C2)} no state survives a call, unless the application stores it
+elsewhere;
+\textbf{(C3)} every call of a function gets the same memory and CPU, fixed when
+the function is deployed;
 \textbf{(C4)} the only cold start is booting the sandbox; and
 \textbf{(C5)} one platform owns the whole
-call~\cite{jonas2019cloud,shahrad2020serverless}. Each clause lets the OS and/or
-runtime simplifying an implementation aspect (isolation by forgetting,
-keep-alive by a timer, sizing by configuration, cold starts by snapshots, and
-scheduling by one owner). If agents keep such contract, existing serverless OS and runtime
-techniques carry over; if not, new OS (and runtime) abstractions are needed.
+call~\cite{jonas2019cloud,shahrad2020serverless}.
+Each clause lets the OS and the runtime take a shortcut. Sandboxes isolate calls
+by forgetting them, a timer decides how long to keep a sandbox warm, sizing is a
+configuration setting, snapshots hide cold starts, and one owner schedules
+everything. If agents honor this contract, these techniques carry over to them.
+If they do not, the OS and the runtime need new abstractions.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/anatomy.pdf}
@@ -1898,14 +1900,15 @@ same microVM (measured medians).}
 \label{fig:anatomy}
 \end{figure*}
 
-We focus on OS-level techniques\footnote{We don't address Webassembly-like FaaS
-runtime herein.}, and we test the contract clause by clause on a single
-platform, with the same Firecracker microVM for representative Serverless and
-Agentic workloads, namely \NumFn{} functions driven by the Azure Functions
-trace~\cite{shahrad2020serverless}, and coding agents on SWE-bench
-Verified~\cite{jimenez2024swebench} which run live and replayed the published
-trajectories of three frontier models under serverless state and memory
-policies.
+We study the question at the OS level\footnote{Language runtimes such as
+WebAssembly are out of scope.}, on a single platform. A representative
+serverless workload and a representative agentic workload run in the same
+Firecracker microVM. The serverless workload is \NumFn{} functions invoked as
+in the Azure Functions trace~\cite{shahrad2020serverless}. The agentic workload
+is coding agents solving SWE-bench Verified tasks~\cite{jimenez2024swebench},
+run live with a local model and replayed from the published trajectories of
+three frontier models. We apply serverless state and memory policies to both
+and check, clause by clause, whether the contract holds.
 
 The sandbox seems to do its job in both cases (\cref{fig:anatomy}). The microVM
 boots in \AgBoot{}\,s on both sides, and a tool call runs as briefly as a
