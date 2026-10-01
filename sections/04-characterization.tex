@@ -1,6 +1,12 @@
 \section{Same Sandbox, Different Contract}
 \label{sec:char}
 
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figures/characterization.pdf}
+\caption{Time and memory of functions and agent tool calls.}
+\label{fig:char}
+\end{figure*}
+
 \paragraph{Setup.} One host (two AMD EPYC 9255, 629\,GB DRAM, an RTX~3070 with
 8\,GB, Linux 6.8) runs every workload in a Firecracker v1.16.1 microVM with two
 vCPUs and 4\,GiB, booted from a Docker image; an init agent runs each command in
@@ -30,12 +36,6 @@ does between requests~\cite{alzayat2023groundhog}; and a fixed per-call memory
 limit. A call counts as \emph{broken} only when the control reproduces its
 recorded output (digits masked) and the policy does not, which leaves
 \NumPubComparable{} comparable calls.
-
-\begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{figures/characterization.pdf}
-\caption{Time and memory of functions and agent tool calls.}
-\label{fig:char}
-\end{figure*}
 
 \subsection{A short call inside a long session}
 \label{sec:time}
@@ -162,8 +162,8 @@ cache and the median prefill takes \LatFour\,s; at six and eight, whose combined
 context is \CtxCapSix{} and \CtxCapEight$\times$ the \KVCapTok-token KV cache,
 hits fall to \HitSix\% and \HitEight\% and the median prefill, printed above each
 bar in \cref{fig:lifecycle}b, rises to \LatSix\,s and \LatEight\,s. On
-datacenter GPUs, Yuan et al.\ measure the same collapse, to 16--26\% hits under
-thrashing~\cite{yuan2026agentic}.
+datacenter GPUs, Yuan et al.\ measure hits collapsing to
+16--26\%~\cite{yuan2026agentic}.
 
 \insight{4}{An agent session starts cold twice, in the sandbox and on the GPU.}
 

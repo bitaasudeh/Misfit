@@ -7,10 +7,10 @@
 
 Function-as-a-Service (FaaS) runs short, stateless functions on demand
 (\cref{fig:anatomy}a). A client sends a request~\step{1}, the provider's front
-end places it on a microVM~\step{2} that runs the function, warm or after a cold
-boot~\step{3}, the function keeps its state in external storage~\step{4}, and
-the reply returns to the client~\step{5}. The provider keeps the microVM warm
-for minutes afterwards and bills per invocation~\cite{jonas2019cloud,shahrad2020serverless}.
+end places it into a sandbox -- such as a microVM~\step{2} -- that runs the
+function, warm or after a cold boot~\step{3}, the function keeps state in external storage~\step{4}, and
+the client gets the reply~\step{5}. The provider keeps the sandbox warm
+for minutes and bills per invocation~\cite{jonas2019cloud,shahrad2020serverless}.
 
 %% ------------------------------------------------------------------
 \subsection{Agentic AI}
@@ -42,17 +42,19 @@ that runs it against the task's repository~\step{4} and appends its output to
 the conversation~\step{5}~\cite{yang2024sweagent,wang2025openhands,miniswe2026docs};
 SWE-bench Verified scores whether the final patch fixes a real
 issue~\cite{jimenez2024swebench,openai2024swebenchverified}. Claude Code and
-Codex run the same loop on a developer's machine and confine each command with
-an OS sandbox~\cite{anthropic2026claudecodesandbox,openai2026codexsecurity}.
+Codex run the same loop on a developer's machine and confine each command within
+an OS sandbox, such as a container, macOS Seatbelt or Linux
+bubblewrap~\cite{anthropic2026claudecodesandbox,openai2026codexsecurity}.
 
-\paragraph{Model serving.} The model runs on a server such as vLLM or
+\paragraph{Model serving.} The model runs on its own GPU server, separate from
+the sandbox and often run by another provider, with an engine such as vLLM or
 SGLang~\cite{kwon2023efficient,zheng2024sglang}. Each step re-sends the whole
-conversation, and the server reuses the key--value (KV) cache of its prefix
-instead of recomputing it; hosted APIs expire this prompt cache minutes after
-its last use~\cite{anthropic2026caching}.
+conversation. Indeed, the server reuses the key--value (KV) cache of its prefix
+instead of recomputing it; hosted APIs expire this prompt cache after
+minutes~\cite{anthropic2026caching}.
 
 \paragraph{Execution characteristics.} Unlike traditional request\slash response
-services, agentic workloads are long-running and multi-step, alternate
+services, such as web servers, key--value stores and serverless functions, agentic workloads are long-running and multi-step, alternate
 between LLM inference and tool execution, spend much of their time
 waiting on external calls, carry state between steps, and have
 unpredictable, input-dependent control flow and resource demands.
