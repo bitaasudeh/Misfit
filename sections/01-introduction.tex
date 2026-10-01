@@ -7,11 +7,12 @@ it in a sandbox, and the output returns to the model's
 context~\cite{yao2023react,wang2024survey,wang2025openhands}. Cloud providers
 build these sandboxes from serverless machinery: Amazon runs each AgentCore session in
 its own microVM~\cite{aws2026agentcore}, and E2B and Lambda's new microVMs use
-Firecracker~\cite{e2b2026infra,aws2026lambdamicrovms}, the hypervisor built for
+Firecracker~\cite{e2b2026infra,aws2026lambdamicrovms}\st{,}\hl{--} the hypervisor built for
 Lambda~\cite{agache2020firecracker}. A recent position paper concludes that
 agentic workflows are serverless applications~\cite{dougherty2026agentic}.
 
-We ask whether this holds where it matters to an operating system (OS).
+\st{We ask whether this holds where it matters to an operating system (OS).}
+\hl{This paper challanges that statement via }
 Serverless platforms rest on a contract: a call is short and stands alone,
 no state survives it, one memory size fits every call of a function, the only
 cold start is booting the sandbox, and one platform owns the whole
