@@ -5,14 +5,14 @@
 untrusted files, so permissions must differ per call, yet today's defenses
 act above the OS~\cite{debenedetti2025defeating,shi2025progent,wu2025isolategpt}.
 The mechanisms need one party that sees all three owners, like one provider~\cite{aws2026agentcore} or tool-protocol
-hints~\cite{mcp2024}.
+hints~\cite{mcp2024}.\hl{NOTE: first, what files? I am lost! Second, ok three owners you need what you have discussed before, harness, GPU, and sandbox. Why do you need a controller? I don't get it really, the sandbox should be able to work you out the accountability}
 
 \paragraph{Limitations.} We measure one host, one 8\,GB GPU and one small
 model, whose slow decoding dominates live timing; faster models shorten the gaps
-M3 exploits. Replayed trajectories show where a broken call diverges, not
+M3 exploits. Replayed \st{trajectories}\hl{NOTE: planets follows trajectories, here we don't talk about planets -- please fix also in other parts of the paper with "traces"} \hl{traces} show where a broken call diverges, not
 what the agent would do next. Our functions run behind one HTTP handler, the
 Azure trace has one-minute resolution, and \cref{sec:potential} assumes an
-oracle and no contention.
+oracle and no contention.\hl{NOTE: I am totally lost, why do we talk about Azure now? You said we run stuff on a single server that we own!}
 
 \paragraph{Related work.} Prior work characterizes agent
 workloads~\cite{yuan2026agentic,chang2026llm,kondrashov2026rethinking}, controls
@@ -20,4 +20,4 @@ tool-call resources~\cite{zheng2026agentcgroup}, overlaps tools with
 thinking~\cite{sui2026parallelizing,zhang2026specbox}, keeps KV caches between
 calls~\cite{abhyankar2024infercept,li2025continuum,kang2026thunderagent} and
 calls for an agent OS~\cite{steinder2026agent}; each covers one piece of the
-session; we make the session the OS's unit.
+session; we make the session the OS's unit.\hl{NOTE: I don't understand why we focus on OS in general ...}

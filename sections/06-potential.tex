@@ -1,32 +1,32 @@
 \section{Potential}
 \label{sec:potential}
-
+\hl{NOTE: change the title of this section, such as "Proposed Solution"}
 We replay our traces through a model of each mechanism with measured costs
-(\cref{fig:potential}); the estimates are upper bounds.
+(\cref{fig:potential}); the estimates are upper bounds.\hl{NOTE: I don't understand what you did! Did you create a model and run a simulation? This is not clear from what you wrote}
 
 \paragraph{M1, versioned state.} Keeping the whole environment removes the
-breakage of \cref{sec:state}, and versions make undo cheap. Without them, undo
-re-runs every earlier command in a new sandbox, \RBReplay\,s at the median;
+breakage of \cref{sec:state}\hl{NOTE: what breakage? could you remember the issue here?}, and versions make undo cheap.\hl{NOTE: I don't understand what undo is!} Without them, undo
+re-runs every earlier command in a new sandbox,\hl{NOTE: what does this mean? "undo re-runs"? is undo a person?} \RBReplay\,s at the median;
 restoring a
 snapshot and a copy-on-write disk clone takes \RBSnapMs\,ms, \RBRatio$\times$
 less (\cref{fig:potential}d).
 
-\paragraph{M2, elastic memory.} A fixed size that never breaks a call must cover
-the session's peak for its life, \WMFixedPeakGiB\,GiB on average. An envelope
-that holds the guest's idle floor (\GuestFloorMB\,MB, the live median) and adds
-each call's peak only while it runs reserves \WMElasticGiB\,GiB
+\paragraph{M2, elastic memory.} A fixed \hl{memory} size that never breaks a call must cover
+the session's peak for its life, \WMFixedPeakGiB\,GiB on average. \hl{NOTE: what about cost?} An envelope
+that holds the guest's idle floor \hl{NOTE: what the fuck is the guest's idle floor? A part of an house?} (\GuestFloorMB\,MB, the live median) and adds
+each call's peak only while it runs reserves \WMElasticGiB\,\st{GiB}\hl{GB}
 (\cref{fig:potential}a), fitting \WMDensityPeak$\times$ more sessions per gigabyte than
-the fixed peak and \WMDensityVM$\times$ more than 4\,GiB microVMs.
+the fixed peak and \WMDensityVM$\times$ more than 4\,\st{GiB}\hl{GB} \hl{NOTE: let's not use the GiB notation, which is useless, let's use GB and MB all over the paper to avoid reader confusion} microVMs.
 
-\paragraph{M3, suspension while the model thinks.} Snapshot the sandbox after an
-idle threshold; the save (\SnapSave\,s) is off the critical path but holds the
-memory until done. With a 5\,s threshold, memory is free \SusFreeFive\%
+\paragraph{M3, suspension while the model thinks.} Snapshot the sandbox after a\st{n} \hl{configurable}
+idle \st{threshold}\hl{period}; the \st{save}\hl{snapshot} (\SnapSave\,s) is off the critical path but holds the
+memory until done. With a 5\,s \st{threshold}\hl{configurable period}, memory is free \SusFreeFive\%
 of the time, and \SusResumeFive\% of steps wait for a \SnapRestoreMs\,ms
 restore, adding \SusAddFive\,ms per step on average against the \AgGap\,s each waits
 for the model. With 1\,s, it is free \SusFreeOne\% of the time at
 \SusAddOne\,ms per step (\cref{fig:potential}b).
 
-\paragraph{M4, joint residency.} At eight sessions, the replay of \cref{sec:gpu}
+\paragraph{M4, joint residency.} At eight sessions, the replay of \cref{sec:gpu}\hl{NOTE: could you name what you are actually taking about what is the replay of section ... ???}
 recomputes evicted context at \PrefillRate{} tokens/s,
 \KVRecompTurn\,s per turn at the median. Copying the KV back from host DRAM at
 \HtoD\,GB/s takes \KVReloadTurnMs\,ms (\cref{fig:potential}c),
