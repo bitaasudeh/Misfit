@@ -1,9 +1,8 @@
 \section{Agents Are Not Functions, and What the OS Should Manage}
 \label{sec:contract}
 
-\Cref{tab:contract} puts the findings side by side: every clause of the contract
-breaks for an agent, and each break names something the OS must manage per
-session rather than per call.
+\Cref{tab:contract} sets each clause against our findings: every clause breaks
+for an agent, and each break names something the OS must manage per session.
 
 \begin{table*}[t]\centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -21,8 +20,8 @@ one memory size & peak \SvPeakTyp$\times$ mean & peak \AgPeakTyp$\times$ the
   typical call (up to \AgPeakTypMax$\times$); 128\,MB breaks \CapABroken\% &
   elastic envelope (M2) \\
 one cold start: boot the box & \SvColdCost\,s, nothing lost & save \SnapSave\,s
-  + restore \SnapRestoreMs\,ms; evicted GPU context: prefill \LatFour\,s
-  $\rightarrow$ \LatEight\,s & joint residency (M4) \\
+  + restore \SnapRestoreMs\,ms; evicted GPU context: prefill
+  \LatFour$\rightarrow$\LatEight\,s & joint residency (M4) \\
 one owner, trusted code & the platform & model server, harness and sandbox,
   three timers; commands written by a model & a session object;
   per-call privilege \\
@@ -33,6 +32,16 @@ tool call on the same microVM (measured).}
 \label{tab:contract}
 \end{table*}
 
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figures/potential.pdf}
+\caption{Estimated potential on our traces. (a) Mean memory reserved per session
+(M2). (b) Suspending an idle sandbox (M3), one point per idle threshold. (c)
+Evicted GPU context at eight sessions: recompute or reload from host DRAM (M4).
+(d) Undo by re-running or by snapshot (M1); resume with the session lost, or with
+sandbox and context restored serially or jointly (M4).}
+\label{fig:potential}
+\end{figure*}
+
 \paragraph{Why today's fixes fall short.} Each fix repairs one clause for one
 owner. Serverless agent systems keep state in external
 storage~\cite{tokal2025agentx,kollorath2026fame}, which misses the environment
@@ -40,8 +49,7 @@ storage~\cite{tokal2025agentx,kollorath2026fame}, which misses the environment
 work; one shared sandbox~\cite{akkus2018sand} trusts every command. Agent
 sandboxes pause with their memory~\cite{e2b2026infra,aws2026lambdamicrovms} and
 research systems checkpoint every step~\cite{dong2026deltabox,wu2026crab}, but
-idle timers still ignore the model (AgentCore stops a session after 15 idle
-minutes~\cite{aws2026agentcore}). Serving systems keep or offload KV caches
+idle timers still ignore the model. Serving systems keep or offload KV caches
 across tool calls~\cite{abhyankar2024infercept,li2025continuum} without seeing
 the sandbox, and ThunderAgent schedules agent programs for
 throughput~\cite{kang2026thunderagent}. No layer sees the whole session.
@@ -49,26 +57,26 @@ throughput~\cite{kang2026thunderagent}. No layer sees the whole session.
 \paragraph{The session as the unit.} We propose that the platform's OS manage an
 \emph{agent session} as an OS manages a process: one object bundling the
 sandbox (memory, disk, processes), the session's context on the model server,
-and the harness's view of where the session is in its loop. The session, not
-the call, is scheduled, sized, versioned and torn down:
+and its place in the harness's loop. The session, not the call, is scheduled,
+sized, versioned and torn down:
 
-\emph{M1, versioned state.} Take a copy-on-write snapshot of the session's
-memory and disk at each call boundary. Undo, retry and forks restore a version
-instead of resetting or re-running the session, and a crash loses one call. DeltaBox shows that such checkpoints of a
-Firecracker sandbox can hide under the model's decoding~\cite{dong2026deltabox};
-M1 makes them the session's default state model.
+\emph{M1, versioned state.} Snapshot the session's memory and disk,
+copy-on-write, at each call boundary. Undo, retry and forks restore a version
+instead of resetting or re-running the session, and a crash loses one call.
+DeltaBox hides such checkpoints of a Firecracker sandbox under the model's
+decoding~\cite{dong2026deltabox}; M1 makes them the default.
 
 \emph{M2, elastic memory.} Give each session a memory envelope: a small floor
 between calls, grown for the call that needs it (ballooning, hot-plug or a
-per-call cgroup limit) and shrunk after. Admit sessions by envelope, not peak. Sharing memory templates across sandboxes, as
-TrEnv-X does~\cite{huang2025trenvx}, lowers the floor further.
+cgroup limit) and shrunk after. Admit sessions by envelope, not peak. TrEnv-X's
+shared memory templates~\cite{huang2025trenvx} lower the floor further.
 
 \emph{M3, suspension while the model thinks.} Replace the three timers with one
 that knows the session's phase (model decoding, command running, waiting for
-the user). When the model's turn runs long, suspend the sandbox to a snapshot
-and free its memory; resume it when the next command arrives. SpecBox works in the
-other direction, warming a sandbox while the model decodes~\cite{zhang2026specbox};
-both need the phase that only the session knows.
+the user). When the model's turn runs long, snapshot the sandbox and free its
+memory; restore it when the next command arrives. SpecBox, conversely, warms a
+sandbox while the model decodes~\cite{zhang2026specbox}; both need the session's
+phase.
 
 \emph{M4, joint residency.} Move the sandbox and the GPU context together: a
 suspended session's KV cache goes to host DRAM instead of being dropped, and a

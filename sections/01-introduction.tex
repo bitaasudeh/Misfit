@@ -10,9 +10,8 @@ providers build these sandboxes from serverless machinery: Amazon runs each
 AgentCore session in its own Firecracker microVM~\cite{aws2026agentcore}, E2B and
 Lambda's new microVMs use Firecracker as well~\cite{e2b2026infra,aws2026lambdamicrovms},
 and \cref{sec:practice} finds the same isolation across \NumSurvey{} serverless
-and agent systems. A recent paper draws the conclusion explicitly: agentic
-workflows are serverless applications, so they should be deployed as
-such~\cite{dougherty2026agentic}.
+and agent systems. A recent paper goes further: agentic workflows are serverless
+applications and should be deployed as such~\cite{dougherty2026agentic}.
 
 We ask whether this holds where it matters to an operating system (OS).
 Serverless platforms rest on a contract of five clauses: \textbf{(C1)} a call is
@@ -20,10 +19,10 @@ short and stands alone; \textbf{(C2)} no state survives it; \textbf{(C3)} one
 memory size fits every call of a function; \textbf{(C4)} the only cold start is
 booting the sandbox; and \textbf{(C5)} one platform owns the whole
 call~\cite{jonas2019cloud,shahrad2020serverless}. Each clause lets the OS
-simplify something: isolation by forgetting, keep-alive by a timer, sizing by
+simplify: isolation by forgetting, keep-alive by a timer, sizing by
 configuration, cold starts by snapshots, and scheduling by one owner. If agents
-keep the contract, serverless OS techniques carry over; if not, the OS needs a
-new abstraction.
+keep it, serverless OS techniques carry over; if not, the OS needs a new
+abstraction.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/anatomy.pdf}
@@ -50,8 +49,7 @@ sandbox idles \AgIdle\% of a session while the model writes the next command.
 \textbf{C3:} a session's largest call needs \AgPeakTyp$\times$ the memory of its
 typical one. \textbf{C4:} a second cold start appears on the GPU, where cache
 hits fall from \HitFour\% to \HitEight\% as sessions grow from four to eight.
-\textbf{C5:} three owners, the model server, the harness and the sandbox, keep
-three timers for one session.
+\textbf{C5:} three owners keep three timers for one session.
 
 We argue that the unit an OS manages must move from the function to the
 session, much as the process once bundled a program's memory, files and CPU
@@ -70,6 +68,6 @@ lifecycle contracts;
 tool calls measured side by side on one sandbox, clause by clause, in five
 insights;
 \item \textbf{Direction} (\cref{sec:contract,sec:potential}): the session as the
-OS's unit, four mechanisms, and trace-driven estimates of their potential.
+OS's unit, four mechanisms, and their estimated potential.
 \end{itemize}
 We will release the harness, the data and the analysis scripts.

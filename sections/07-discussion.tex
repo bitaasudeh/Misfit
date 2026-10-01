@@ -8,12 +8,12 @@ session object would let the OS derive them from M1's versions. The mechanisms
 need one party that sees all three owners: a provider that runs them
 all~\cite{aws2026agentcore}, or hints in the tool protocol~\cite{mcp2024}.
 
-\paragraph{Limitations.} We measure one host, one 8\,GB GPU and one small local
+\paragraph{Limitations.} We measure one host, one 8\,GB GPU and one small
 model, whose slow decoding dominates live timing; faster models shorten the gaps
-that M3 exploits. Published trajectories are replayed without the model, so a
-broken call shows a divergence, not what the agent would do next. Our functions
-run behind one HTTP handler, the Azure trace has one-minute resolution, and the
-estimates of \cref{sec:potential} assume oracle knowledge and ignore contention.
+M3 exploits. Replayed trajectories show where a broken call diverges, not
+what the agent would do next. Our functions run behind one HTTP handler, the
+Azure trace has one-minute resolution, and \cref{sec:potential} assumes an
+oracle and no contention.
 
 \paragraph{Related work.} Prior work characterizes agent
 workloads~\cite{yuan2026agentic,chang2026llm,kondrashov2026rethinking}, controls
