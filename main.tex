@@ -23,7 +23,8 @@
 %% Never type a measured number into the text; add it to gen_macros.py.
 %%
 %% BEFORE YOU SUBMIT (double-blind rules from the CFP):
-%%   [ ] Set \showcommentsfalse below: the author notes print your NAMES.
+%%   [ ] Set \showcommentsfalse below: the author notes print your NAMES
+%%       (it also turns blue-marked text back to black).
 %%   [ ] No names or affiliations anywhere. The "anonymous" option already
 %%       removes them from the title block, running heads, and PDF metadata.
 %%   [ ] No acknowledgments and no funding sources (add them at camera-ready).
@@ -93,6 +94,10 @@
   \newcommand{\antonio}[1]{}
   \newcommand{\todo}[1]{}
 \fi
+%% Text marked blue for co-authors to review: wrap it in \begin{marked} ...
+%% \end{marked} (whole paragraphs or a few words). \showcommentsfalse prints it
+%% in black again, so the submitted PDF has no colored text.
+\newenvironment{marked}{\ifshowcomments\color{blue}\fi}{}
 
 \begin{document}
 
@@ -126,7 +131,9 @@
 \renewcommand{\shortauthors}{Asoodeh et al.}
 
 \begin{abstract}
+\begin{marked}
 \input{sections/00-abstract}
+\end{marked}
 \end{abstract}
 
 %% Generate CCS concepts at https://dl.acm.org/ccs and paste here
