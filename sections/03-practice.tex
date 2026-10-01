@@ -1,4 +1,4 @@
-\section{One Sandbox, Two Contracts in Practice}
+\section{Analysis: One Sandbox, Two Contracts}
 \label{sec:practice}
 
 \Cref{tab:practice} lists the isolation that \NumSurvey{} serverless and agent
@@ -23,6 +23,7 @@ stops a session after 15 idle minutes or 8 hours~\cite{aws2026agentcore}, Lambda
 MicroVMs suspend it with memory and disk~\cite{aws2026lambdamicrovms}, E2B
 pauses and resumes it~\cite{e2b2026infra}, Daytona stops it after 15 idle
 minutes and drops its memory~\cite{daytona2026sandboxes}, and Azure deletes it
-after a 5--60 minute cooldown~\cite{microsoft2026dynamicsessions}. Each bolts
-session semantics and timers onto function machinery; \cref{sec:char} shows
-why they are needed.
+after a 5--60 minute cooldown~\cite{microsoft2026dynamicsessions}. All of them keep
+the sandbox built for short functions and add a session that a fixed timer
+ends. \Cref{sec:char} shows why agents need the session and why a timer
+manages it poorly.
