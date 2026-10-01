@@ -149,7 +149,7 @@ A function's memory barely moves: its peak is \SvPeakTyp$\times$ its mean at the
 median, so one configured size fits every call (\cref{fig:char}c). An agent
 session's largest call needs \AgPeakTyp$\times$ the memory of its typical call
 (median over sessions), and up to \AgPeakTypMax$\times$. The typical published
-command peaks at \AgCallMemMB\,MB; the largest at \AgCallMemMaxGiB\,GiB. A
+command peaks at \AgCallMemMB\,MB; \hl{the largest at \AgCallMemMaxGiB\,GiB. A
 serverless-style fixed limit must therefore be sized for the rare peak:
 128\,MB breaks \CapABroken\% of the calls and 256\,MB breaks \CapBBroken\%, with
 \CapAOOM{} and \CapBOOM{} calls killed by the OOM killer (\cref{fig:char}d).
