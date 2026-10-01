@@ -1827,28 +1827,31 @@
 %% Ignored while "anonymous" is on (the running head shows "Anon.")
 \renewcommand{\shortauthors}{Asoodeh et al.}
 
+%% The abstract is still TBD; sections/00-abstract.tex keeps a commented draft
+%% (HotCRP's form also asks for the abstract text).
 \begin{abstract}
-\begin{marked}
 %% ================= sections/00-abstract =================
-Serverless platforms and AI-agent sandboxes run on the same isolation
-technology, and a recent paper argues that agentic workflows are serverless
-applications. We test that claim from an operating-systems view on one host and
-one Firecracker microVM: \NumFn{} functions with the Azure Functions trace, and
-coding agents on SWE-bench Verified, live and replayed from the published
-trajectories of three frontier models. The sandbox carries over: it boots in
-\AgBoot{}\,s on both sides, and a tool call runs as briefly as a function. The
-serverless contract does not. A tool call
-sits in a session whose sandbox idles \AgIdle\% of the time while the model
-thinks; running calls statelessly breaks \BrokenFresh\% of them, and saving the
-workspace between calls still breaks \BrokenWs\%; memory peaks at
-\AgPeakTyp$\times$ the typical call; and the GPU holds a second context whose
-cache hits fall from \HitFour\% to \HitEight\% as sessions grow from four to
-eight. We argue that the unit an OS manages must move from the function to the
-session, and estimate from our traces what four session mechanisms could gain:
-no broken calls, \WMDensityPeak$\times$ less reserved memory, memory freed for
-\SusFreeFive\% of session time, and \CSRatio$\times$ faster resumption.
+TBD
+%% Draft, kept for later (and for the HotCRP abstract field). Uncomment and
+%% replace "TBD" when the abstract is written:
+%% Serverless platforms and AI-agent sandboxes run on the same isolation
+%% technology, and a recent paper argues that agentic workflows are serverless
+%% applications. We test that claim from an operating-systems view on one host and
+%% one Firecracker microVM: \NumFn{} functions with the Azure Functions trace, and
+%% coding agents on SWE-bench Verified, live and replayed from the published
+%% trajectories of three frontier models. The sandbox carries over: it boots in
+%% \AgBoot{}\,s on both sides, and a tool call runs as briefly as a function. The
+%% serverless contract does not. A tool call sits in a session whose sandbox idles
+%% \AgIdle\% of the time while the model thinks; running calls statelessly breaks
+%% \BrokenFresh\% of them, and saving the workspace between calls still breaks
+%% \BrokenWs\%; memory peaks at \AgPeakTyp$\times$ the typical call; and the GPU
+%% holds a second context whose cache hits fall from \HitFour\% to \HitEight\% as
+%% sessions grow from four to eight. We argue that the unit an OS manages must move
+%% from the function to the session, and estimate from our traces what four session
+%% mechanisms could gain: no broken calls, \WMDensityPeak$\times$ less reserved
+%% memory, memory freed for \SusFreeFive\% of session time, and \CSRatio$\times$
+%% faster resumption.
 
-\end{marked}
 \end{abstract}
 
 %% Generate CCS concepts at https://dl.acm.org/ccs and paste here
@@ -1864,24 +1867,29 @@ no broken calls, \WMDensityPeak$\times$ less reserved memory, memory freed for
 \section{Introduction}
 \label{sec:intro}
 
-AI agents act through tools: in a coding agent such as Claude Code, Codex or
+AI agents act through tools. In a coding agent such as Claude Code, Codex or
 OpenHands, a large language model (LLM) writes a shell command, a harness runs
-it in a sandbox, and the output returns to the model's
-context~\cite{yao2023react,wang2024survey,wang2025openhands}. Cloud providers
-build these sandboxes from serverless machinery: Amazon runs each AgentCore session in
-its own microVM~\cite{aws2026agentcore}, and E2B and Lambda's new microVMs use
-Firecracker~\cite{e2b2026infra,aws2026lambdamicrovms}, the hypervisor built for
-Lambda~\cite{agache2020firecracker}. A recent position paper concludes that
-agentic workflows are serverless applications~\cite{dougherty2026agentic}.
+it in a sandbox, and the output returns to the model's context for its next
+decision~\cite{yao2023react,wang2024survey,wang2025openhands}. Because the model,
+not a developer, writes each command, the sandbox must isolate it, and cloud
+providers build these sandboxes from serverless machinery: Amazon runs each
+AgentCore session in its own Firecracker microVM~\cite{aws2026agentcore}, E2B and
+Lambda's new microVMs use Firecracker as well~\cite{e2b2026infra,aws2026lambdamicrovms},
+and \cref{sec:practice} finds the same isolation across \NumSurvey{} serverless
+and agent systems. A recent paper draws the conclusion explicitly: agentic
+workflows are serverless applications, so they should be deployed as
+such~\cite{dougherty2026agentic}.
 
 We ask whether this holds where it matters to an operating system (OS).
-Serverless platforms rest on a contract: a call is short and stands alone,
-no state survives it, one memory size fits every call of a function, the only
-cold start is booting the sandbox, and one platform owns the whole
+Serverless platforms rest on a contract of five clauses: \textbf{(C1)} a call is
+short and stands alone; \textbf{(C2)} no state survives it; \textbf{(C3)} one
+memory size fits every call of a function; \textbf{(C4)} the only cold start is
+booting the sandbox; and \textbf{(C5)} one platform owns the whole
 call~\cite{jonas2019cloud,shahrad2020serverless}. Each clause lets the OS
 simplify something: isolation by forgetting, keep-alive by a timer, sizing by
-configuration. If agents keep the contract, serverless OS techniques carry over;
-if not, the OS needs a new abstraction.
+configuration, cold starts by snapshots, and scheduling by one owner. If agents
+keep the contract, serverless OS techniques carry over; if not, the OS needs a
+new abstraction.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/anatomy.pdf}
@@ -1891,34 +1899,42 @@ a loop through three owners.}
 \label{fig:anatomy}
 \end{figure*}
 
-We answer with measurements on one host, with the same Firecracker microVM for
-both workloads: \NumFn{} functions driven by the Azure Functions
+We test the contract clause by clause on one host, with the same Firecracker
+microVM for both workloads: \NumFn{} functions driven by the Azure Functions
 trace~\cite{shahrad2020serverless}, and coding agents on SWE-bench
 Verified~\cite{jimenez2024swebench}, run live and replayed from the published
-trajectories of three frontier models under serverless policies. This sandbox is
-what both sides use in practice (\cref{sec:practice}).
+trajectories of three frontier models under serverless state and memory
+policies.
 
-The sandbox carries over and the contract does not (\cref{fig:anatomy}). The
-microVM boots in \AgBoot{}\,s on both sides, and a tool call is as short as a
-function call, but every clause breaks. Calls chain, and the sandbox idles
-\AgIdle\% of a session while the model writes the next command. State lives
-outside any one directory: stateless calls break \BrokenFresh\% of the time,
-and \BrokenWs\% even with the workspace restored. A session's largest call
-needs \AgPeakTyp$\times$ the memory of its typical one. A second cold start
-appears on the GPU, and three owners keep separate timers for one session.
+The sandbox carries over (\cref{fig:anatomy}): the microVM boots in
+\AgBoot{}\,s on both sides, and a tool call runs as briefly as a function call
+(\AgExecMs\,ms against \SvExecMs\,ms). The contract does not; every clause
+breaks. \textbf{C1:} calls chain into sessions of \AgStepsPub{} steps, and the
+sandbox idles \AgIdle\% of a session while the model writes the next command.
+\textbf{C2:} state lives outside any one directory, so stateless calls break
+\BrokenFresh\% of the time, and \BrokenWs\% even with the workspace restored.
+\textbf{C3:} a session's largest call needs \AgPeakTyp$\times$ the memory of its
+typical one. \textbf{C4:} a second cold start appears on the GPU, where cache
+hits fall from \HitFour\% to \HitEight\% as sessions grow from four to eight.
+\textbf{C5:} three owners, the model server, the harness and the sandbox, keep
+three timers for one session.
 
 We argue that the unit an OS manages must move from the function to the
 session, much as the process once bundled a program's memory, files and CPU
 state into one object. We outline four session mechanisms (versioned state,
 elastic memory, suspension while the model thinks, and joint residency of the
-sandbox and the GPU context) and estimate from our traces what each could gain.
+sandbox and the GPU context) and estimate from our traces what they could gain:
+no broken calls and \RBRatio$\times$ faster undo, \WMDensityPeak$\times$ more
+sessions per gigabyte, memory freed for \SusFreeFive\% of session time at
+\SusAddFive\,ms per step, and \CSRatio$\times$ faster resumption.
 Our contributions are:
 \begin{itemize}\itemsep1pt
 \item \textbf{Practice} (\cref{sec:practice}): a survey of \NumSurvey{}
 serverless and agent systems, which use the same isolation under different
 lifecycle contracts;
 \item \textbf{Characterization} (\cref{sec:char}): serverless calls and agent
-tool calls measured side by side on one sandbox, in five insights;
+tool calls measured side by side on one sandbox, clause by clause, in five
+insights;
 \item \textbf{Direction} (\cref{sec:contract,sec:potential}): the session as the
 OS's unit, four mechanisms, and trace-driven estimates of their potential.
 \end{itemize}
@@ -1932,12 +1948,9 @@ We will release the harness, the data and the analysis scripts.
 \subsection{Serverless Computing}
 \label{sec:bg-serverless}
 
-Serverless computing, and in particular Function-as-a-Service (FaaS),
-lets developers deploy code as short-lived, stateless functions that
-the cloud provider runs on demand, scales automatically, and bills per
-invocation~\cite{jonas2019cloud}. The provider manages servers,
-provisioning, and scaling, while functions are triggered by events such
-as HTTP requests or queue messages~\cite{shahrad2020serverless}.
+Function-as-a-Service (FaaS) runs short, stateless functions on demand: the
+provider runs each call in a sandbox it manages, keeps the sandbox warm for a
+while afterwards, and bills per invocation~\cite{jonas2019cloud,shahrad2020serverless}.
 
 %% ------------------------------------------------------------------
 \subsection{Agentic AI}
@@ -1960,6 +1973,27 @@ long-term state across tasks~\cite{park2023generative}; and
 (iv)~an \emph{orchestrator} that drives the loop and handles failures.
 Multiple agents can also cooperate, each with its own role, to solve
 larger tasks~\cite{wu2023autogen}.
+
+\paragraph{Coding agents and their sandboxes.} The agents we study act through
+a shell. In SWE-agent, OpenHands and mini-SWE-agent, the model writes one command
+per step, the harness runs it in a sandbox that holds the task's repository, and
+the command's output is appended to the
+conversation~\cite{yang2024sweagent,wang2025openhands,miniswe2026docs};
+SWE-bench Verified scores whether the final patch fixes a real
+issue~\cite{jimenez2024swebench,openai2024swebenchverified}. Claude Code and
+Codex run the same loop on a developer's machine and confine each command with
+an OS sandbox~\cite{anthropic2026claudecodesandbox,openai2026codexsecurity},
+while cloud services give each session its own container or
+microVM~\cite{e2b2026infra,aws2026agentcore,modal2026sandboxes}.
+
+\paragraph{Model serving.} The model runs on a server such as vLLM or
+SGLang~\cite{kwon2023efficient,zheng2024sglang}. Each step re-sends the whole
+conversation, and the server reuses the key--value (KV) cache it computed for
+the conversation's prefix at the previous step instead of recomputing it;
+hosted APIs offer the same reuse as a prompt cache that expires minutes after
+its last use~\cite{anthropic2026caching}. Whether to keep, move or drop a
+session's KV cache while its tool runs is an open serving
+question~\cite{abhyankar2024infercept,li2025continuum}.
 
 \paragraph{Execution characteristics.} Unlike traditional request\slash response
 services, agentic workloads are long-running and multi-step, alternate
@@ -2096,11 +2130,9 @@ runs \TLCalls{} short commands but keeps the memory it touched for the whole ses
 \label{fig:timeline}
 \end{figure}
 
-Others see the same idleness: Aries finds tool sandboxes' CPUs idle more than
-80\% of the time~\cite{kondrashov2026rethinking}, and production sessions sit idle for
-minutes to hours~\cite{chang2026llm}. AgentCgroup instead attributes 55--60\% of
-task time to the OS~\cite{zheng2026agentcgroup}, largely to starting multi-GB
-containers, a cost that a microVM booted from a prepared image avoids.
+Others report the same idleness~\cite{kondrashov2026rethinking,chang2026llm};
+AgentCgroup's larger OS share, 55--60\% of task time~\cite{zheng2026agentcgroup},
+comes mostly from starting multi-GB containers, which a prepared microVM avoids.
 
 \insight{1}{The sandbox and the call carry over, but a tool call is a turn in a
 dependent loop, and the sandbox idles \AgIdle\% of the session holding its
@@ -2131,9 +2163,8 @@ model thinks.
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/lifecycle.pdf}
 \caption{Lifecycle. (a) Calls that find no warm sandbox under the same
-keep-alive policies. (b) GPU prefix-cache hits (bars) and median prefill latency
-(line) as agent sessions share one GPU; the numbers above the bars are the
-sessions' combined context over the GPU's KV capacity.}
+keep-alive policies. (b) GPU prefix-cache hits as agent sessions share one GPU;
+the number above each bar is the median prefill time in seconds.}
 \label{fig:lifecycle}
 \end{figure}
 
@@ -2163,9 +2194,11 @@ commands from a model that may have read a malicious file earn no such trust.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/state.pdf}
-\caption{State. (a) Published tool calls broken under serverless state
-policies. (b) Files that each session changes outside its workspace when all its
-calls share one sandbox.}
+\caption{State. (a) Published tool calls broken by a fresh microVM per call,
+the same with the workspace's files restored (+ files), and a reset after each
+call; bars cover all sessions, whiskers the range across the three models.
+(b) Files that each session changes outside its workspace when all its calls
+share one sandbox.}
 \label{fig:state}
 \end{figure}
 
@@ -2261,22 +2294,18 @@ tool call on the same microVM (measured).}
 \label{tab:contract}
 \end{table*}
 
-\paragraph{Why today's fixes fall short.} Each existing fix repairs one clause,
-from the point of view of one owner. Serverless agent systems keep the agent's
-state in external storage between stateless
-calls~\cite{tokal2025agentx,kollorath2026fame}, which misses the environment
-(\cref{sec:state}); rolling back after each call~\cite{alzayat2023groundhog}
-discards the work; sharing one sandbox~\cite{akkus2018sand} keeps it but trusts
-every command. Agent sandboxes now pause and resume with their
-memory~\cite{e2b2026infra,aws2026lambdamicrovms}, and research systems checkpoint
-them at every step~\cite{dong2026deltabox,wu2026crab}, but platforms still stop
-them on idle timers that know nothing of the model: AgentCore stops a session
-after 15 idle minutes~\cite{aws2026agentcore}. On the model side, serving systems
-keep or offload a session's KV cache across tool
-calls~\cite{abhyankar2024infercept,li2025continuum} without knowing what the
-sandbox does, and ThunderAgent schedules whole agent programs across GPUs and
-sandboxes for throughput~\cite{kang2026thunderagent}. No layer sees the session
-whole, so none can trade one owner's resources against another's.
+\paragraph{Why today's fixes fall short.} Each fix repairs one clause for one
+owner. Serverless agent systems keep state in external
+storage~\cite{tokal2025agentx,kollorath2026fame}, which misses the environment
+(\cref{sec:state}); per-call rollback~\cite{alzayat2023groundhog} discards the
+work; one shared sandbox~\cite{akkus2018sand} trusts every command. Agent
+sandboxes pause with their memory~\cite{e2b2026infra,aws2026lambdamicrovms} and
+research systems checkpoint every step~\cite{dong2026deltabox,wu2026crab}, but
+idle timers still ignore the model (AgentCore stops a session after 15 idle
+minutes~\cite{aws2026agentcore}). Serving systems keep or offload KV caches
+across tool calls~\cite{abhyankar2024infercept,li2025continuum} without seeing
+the sandbox, and ThunderAgent schedules agent programs for
+throughput~\cite{kang2026thunderagent}. No layer sees the whole session.
 
 \paragraph{The session as the unit.} We propose that the platform's OS manage an
 \emph{agent session} as an OS manages a process: one object bundling the
@@ -2318,7 +2347,8 @@ and recorded timing, but assumes the mechanism knows what it needs in time.
 \includegraphics[width=\textwidth]{figures/potential.pdf}
 \caption{Estimated potential on our traces. (a) Mean memory reserved per session:
 fixed 4\,GiB VM, fixed at the session's peak, elastic envelope (M2). (b)
-Suspending an idle sandbox (M3). (c) Evicted GPU context at eight sessions:
+Suspending an idle sandbox (M3): memory freed against latency added per step, one
+point per idle threshold. (c) Evicted GPU context at eight sessions:
 recompute vs.\ reload from host DRAM (M4). (d) Undo by re-running or by snapshot
 (M1); resume with state lost, or sandbox and context restored in sequence
 (serial) or together (joint, M4).}
@@ -2364,13 +2394,12 @@ context streams back during the restore (\CSRatio$\times$ faster), and
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Trust and ownership.} An agent's commands come from a model that may
-have read a malicious file, so the right permissions differ per call. Today's
-defenses act above the OS~\cite{debenedetti2025defeating,shi2025progent,wu2025isolategpt};
-a session object would let the OS enforce per-call privilege too, deriving what
-a call may touch from M1's versions. The mechanisms need one party that sees all
-three owners: a provider that runs them all~\cite{aws2026agentcore}, or hints in
-the tool protocol~\cite{mcp2024} that mark when the model thinks.
+\paragraph{Trust and ownership.} A model that may have read a malicious file
+writes each command, so permissions should differ per call. Today's defenses act
+above the OS~\cite{debenedetti2025defeating,shi2025progent,wu2025isolategpt}; a
+session object would let the OS derive them from M1's versions. The mechanisms
+need one party that sees all three owners: a provider that runs them
+all~\cite{aws2026agentcore}, or hints in the tool protocol~\cite{mcp2024}.
 
 \paragraph{Limitations.} We measure one host, one 8\,GB GPU and one small local
 model, whose slow decoding dominates live timing; faster models shorten the gaps
@@ -2391,11 +2420,10 @@ on one sandbox and name the session as the unit these address in part.
 \section{Conclusion}
 \label{sec:conclusion}
 
-The sandbox serves agents as well as functions; the contract around it fails,
-because a tool call is one step of a long, stateful, bursty session that no one
-owns. Making that session the OS's unit could remove broken calls, reserve
-\WMDensityPeak$\times$ less memory and resume sessions \CSRatio$\times$ faster.
-Agents are not serverless functions; they are the next workload to host.
+The sandbox serves agents as well as functions; the contract around it does
+not. Making the session, not the call, the OS's unit could remove broken calls,
+reserve \WMDensityPeak$\times$ less memory and resume sessions \CSRatio$\times$
+faster. Agents are not functions.
 
 
 \bibliographystyle{ACM-Reference-Format}

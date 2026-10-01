@@ -1,17 +1,20 @@
-Serverless platforms and AI-agent sandboxes run on the same isolation
-technology, and a recent paper argues that agentic workflows are serverless
-applications. We test that claim from an operating-systems view on one host and
-one Firecracker microVM: \NumFn{} functions with the Azure Functions trace, and
-coding agents on SWE-bench Verified, live and replayed from the published
-trajectories of three frontier models. The sandbox carries over: it boots in
-\AgBoot{}\,s on both sides, and a tool call runs as briefly as a function. The
-serverless contract does not. A tool call
-sits in a session whose sandbox idles \AgIdle\% of the time while the model
-thinks; running calls statelessly breaks \BrokenFresh\% of them, and saving the
-workspace between calls still breaks \BrokenWs\%; memory peaks at
-\AgPeakTyp$\times$ the typical call; and the GPU holds a second context whose
-cache hits fall from \HitFour\% to \HitEight\% as sessions grow from four to
-eight. We argue that the unit an OS manages must move from the function to the
-session, and estimate from our traces what four session mechanisms could gain:
-no broken calls, \WMDensityPeak$\times$ less reserved memory, memory freed for
-\SusFreeFive\% of session time, and \CSRatio$\times$ faster resumption.
+TBD
+%% Draft, kept for later (and for the HotCRP abstract field). Uncomment and
+%% replace "TBD" when the abstract is written:
+%% Serverless platforms and AI-agent sandboxes run on the same isolation
+%% technology, and a recent paper argues that agentic workflows are serverless
+%% applications. We test that claim from an operating-systems view on one host and
+%% one Firecracker microVM: \NumFn{} functions with the Azure Functions trace, and
+%% coding agents on SWE-bench Verified, live and replayed from the published
+%% trajectories of three frontier models. The sandbox carries over: it boots in
+%% \AgBoot{}\,s on both sides, and a tool call runs as briefly as a function. The
+%% serverless contract does not. A tool call sits in a session whose sandbox idles
+%% \AgIdle\% of the time while the model thinks; running calls statelessly breaks
+%% \BrokenFresh\% of them, and saving the workspace between calls still breaks
+%% \BrokenWs\%; memory peaks at \AgPeakTyp$\times$ the typical call; and the GPU
+%% holds a second context whose cache hits fall from \HitFour\% to \HitEight\% as
+%% sessions grow from four to eight. We argue that the unit an OS manages must move
+%% from the function to the session, and estimate from our traces what four session
+%% mechanisms could gain: no broken calls, \WMDensityPeak$\times$ less reserved
+%% memory, memory freed for \SusFreeFive\% of session time, and \CSRatio$\times$
+%% faster resumption.

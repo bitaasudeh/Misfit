@@ -1,13 +1,12 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Trust and ownership.} An agent's commands come from a model that may
-have read a malicious file, so the right permissions differ per call. Today's
-defenses act above the OS~\cite{debenedetti2025defeating,shi2025progent,wu2025isolategpt};
-a session object would let the OS enforce per-call privilege too, deriving what
-a call may touch from M1's versions. The mechanisms need one party that sees all
-three owners: a provider that runs them all~\cite{aws2026agentcore}, or hints in
-the tool protocol~\cite{mcp2024} that mark when the model thinks.
+\paragraph{Trust and ownership.} A model that may have read a malicious file
+writes each command, so permissions should differ per call. Today's defenses act
+above the OS~\cite{debenedetti2025defeating,shi2025progent,wu2025isolategpt}; a
+session object would let the OS derive them from M1's versions. The mechanisms
+need one party that sees all three owners: a provider that runs them
+all~\cite{aws2026agentcore}, or hints in the tool protocol~\cite{mcp2024}.
 
 \paragraph{Limitations.} We measure one host, one 8\,GB GPU and one small local
 model, whose slow decoding dominates live timing; faster models shorten the gaps

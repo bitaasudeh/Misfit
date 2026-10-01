@@ -9,7 +9,8 @@ and recorded timing, but assumes the mechanism knows what it needs in time.
 \includegraphics[width=\textwidth]{figures/potential.pdf}
 \caption{Estimated potential on our traces. (a) Mean memory reserved per session:
 fixed 4\,GiB VM, fixed at the session's peak, elastic envelope (M2). (b)
-Suspending an idle sandbox (M3). (c) Evicted GPU context at eight sessions:
+Suspending an idle sandbox (M3): memory freed against latency added per step, one
+point per idle threshold. (c) Evicted GPU context at eight sessions:
 recompute vs.\ reload from host DRAM (M4). (d) Undo by re-running or by snapshot
 (M1); resume with state lost, or sandbox and context restored in sequence
 (serial) or together (joint, M4).}

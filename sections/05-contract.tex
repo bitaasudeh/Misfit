@@ -33,22 +33,18 @@ tool call on the same microVM (measured).}
 \label{tab:contract}
 \end{table*}
 
-\paragraph{Why today's fixes fall short.} Each existing fix repairs one clause,
-from the point of view of one owner. Serverless agent systems keep the agent's
-state in external storage between stateless
-calls~\cite{tokal2025agentx,kollorath2026fame}, which misses the environment
-(\cref{sec:state}); rolling back after each call~\cite{alzayat2023groundhog}
-discards the work; sharing one sandbox~\cite{akkus2018sand} keeps it but trusts
-every command. Agent sandboxes now pause and resume with their
-memory~\cite{e2b2026infra,aws2026lambdamicrovms}, and research systems checkpoint
-them at every step~\cite{dong2026deltabox,wu2026crab}, but platforms still stop
-them on idle timers that know nothing of the model: AgentCore stops a session
-after 15 idle minutes~\cite{aws2026agentcore}. On the model side, serving systems
-keep or offload a session's KV cache across tool
-calls~\cite{abhyankar2024infercept,li2025continuum} without knowing what the
-sandbox does, and ThunderAgent schedules whole agent programs across GPUs and
-sandboxes for throughput~\cite{kang2026thunderagent}. No layer sees the session
-whole, so none can trade one owner's resources against another's.
+\paragraph{Why today's fixes fall short.} Each fix repairs one clause for one
+owner. Serverless agent systems keep state in external
+storage~\cite{tokal2025agentx,kollorath2026fame}, which misses the environment
+(\cref{sec:state}); per-call rollback~\cite{alzayat2023groundhog} discards the
+work; one shared sandbox~\cite{akkus2018sand} trusts every command. Agent
+sandboxes pause with their memory~\cite{e2b2026infra,aws2026lambdamicrovms} and
+research systems checkpoint every step~\cite{dong2026deltabox,wu2026crab}, but
+idle timers still ignore the model (AgentCore stops a session after 15 idle
+minutes~\cite{aws2026agentcore}). Serving systems keep or offload KV caches
+across tool calls~\cite{abhyankar2024infercept,li2025continuum} without seeing
+the sandbox, and ThunderAgent schedules agent programs for
+throughput~\cite{kang2026thunderagent}. No layer sees the whole session.
 
 \paragraph{The session as the unit.} We propose that the platform's OS manage an
 \emph{agent session} as an OS manages a process: one object bundling the
