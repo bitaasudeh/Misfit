@@ -6,7 +6,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 import paper_data as D
-from paper_style import COL, SIZE, INK, MID, LIGHT, R, SB, chart_axes, titles, panel, note, bar, log_ticks, fit, save
+from paper_style import COL, SIZE, INK, MID, LIGHT, AG, BAD, GPU, EDGE, R, SB, chart_axes, titles, panel, note, bar, log_ticks, fit, save
 
 POL, C, P = D.policies(), D.census(), D.published()
 fig = plt.figure(figsize=(COL, 1.6))
@@ -15,13 +15,14 @@ gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.0], wspace=0.6, left=0.0, right
 # (a) broken calls per policy ------------------------------------------------------------------------
 ax = fig.add_subplot(gs[0])
 pols = [("fresh", "fresh"), ("fresh_extstate", "+ files"), ("reset", "reset")]
+STYLE = {"fresh": (BAD, "///"), "fresh_extstate": (AG, "..."), "reset": (GPU, "xxx")}
 for i, (p, _) in enumerate(pols):
     v = 100 * POL["rate"][p]
     per_model = [100 * POL["rate_model"][(p, m)] for m in P["models"]]
-    bar(ax, i, v, 0.6, LIGHT)
-    ax.plot([i, i], [min(per_model), max(per_model)], color=INK, lw=0.9, zorder=5)
+    bar(ax, i, v, 0.6, *STYLE[p])
+    ax.plot([i, i], [min(per_model), max(per_model)], color=EDGE, lw=0.9, zorder=5)
     for yv in (min(per_model), max(per_model)):
-        ax.plot([i - 0.12, i + 0.12], [yv, yv], color=INK, lw=0.9, zorder=5)
+        ax.plot([i - 0.12, i + 0.12], [yv, yv], color=EDGE, lw=0.9, zorder=5)
     note(ax, i, max(per_model) + 2, f"{D.rnd(v)}%", ha="center", va="bottom", fp=SB)
 ax.set_xticks(range(len(pols))); ax.set_xticklabels([lab for _, lab in pols])
 ax.set_ylim(0, 56); ax.set_yticks([0, 20, 40])
@@ -32,15 +33,15 @@ panel(ax, "a", "state policies", x=-0.45)
 # (b) files changed outside the workspace --------------------------------------------------------------
 ax = fig.add_subplot(gs[1])
 rows = sorted(C["rows"], key=lambda r: r["outside"])
-bar(ax, np.arange(len(rows)), [max(r["outside"], 0.8) for r in rows], 0.8, LIGHT, lw=0.3)
+bar(ax, np.arange(len(rows)), [max(r["outside"], 0.8) for r in rows], 0.8, AG, lw=0.3)
 for xi, r in enumerate(rows):
     if r["tmp"] > 0:
-        ax.plot(xi, 2.2e4, "v", ms=2.4, mfc=INK, mec="none", zorder=5)
+        ax.plot(xi, 2.2e4, "v", ms=2.4, mfc=BAD, mec="none", zorder=5)
 ax.set_yscale("log"); ax.set_ylim(0.8, 8e4); ax.set_xlim(-0.8, len(rows) - 0.2)
 log_ticks(ax, "y", [1, 10, 100, 1000, 10000], lambda v: f"{v:,.0f}")
 chart_axes(ax, grid="y"); ax.set_xticks([])
 note(ax, 0.3, 3.0e3, f"median {C['outside']['p50']:.0f}\nmax {C['outside']['max']:,.0f}", fp=SB)
-ax.plot([0.8], [5.2e4], "v", ms=2.4, mfc=INK, mec="none", zorder=5)
+ax.plot([0.8], [5.2e4], "v", ms=2.4, mfc=BAD, mec="none", zorder=5)
 note(ax, 1.8, 5.2e4, f"files left in /tmp ({C['n_tmp']} sessions)", ha="left", va="center")
 titles(ax, x=f"{C['sessions']} sessions, sorted", y="files changed")
 panel(ax, "b", "one shared sandbox", x=-0.3)

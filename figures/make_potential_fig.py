@@ -4,12 +4,12 @@ paper_data.whatif_*). (a) memory reserved per session under three sizing rules (
 idle sandbox: memory freed against latency added, one point per idle threshold (M3); (c) bringing back
 evicted GPU context at eight sessions: recompute vs reload from host DRAM (M4); (d) undoing a call and
 resuming a session, today vs with session snapshots (M1, M4).
-Print-first (paper_style): what exists today is light gray and hatched, what we propose solid black."""
+Colours follow paper_style: a fixed baseline gray, today's best orange, broken or lost red, ours teal."""
 import statistics as st
 import matplotlib.pyplot as plt
 
 import paper_data as D
-from paper_style import (FULL, SIZE, INK, MID, LIGHT, DASH, R, SB, chart_axes, titles, panel, note, bar, cdf,
+from paper_style import (FULL, SIZE, INK, MID, LIGHT, DASH, AG, OURS, BAD, BASE, EDGE, R, SB, chart_axes, titles, panel, note, bar, cdf,
                          log_ticks, seconds, fit, save)
 
 WM, WS, WK, WR, WC = D.whatif_memory(), D.whatif_suspend(), D.whatif_kv(), D.whatif_rollback(), D.whatif_coldstart()
@@ -26,7 +26,7 @@ def value(v):
 ax = fig.add_subplot(gs[0])
 span = sum(r["span"] for r in WM["rows"])
 avg = {k: sum(r[k] for r in WM["rows"]) / span / 1024 for k in ("fixed_vm", "fixed_peak", "elastic")}
-items = [("fixed_vm", "VM\n4 GiB", LIGHT, "///"), ("fixed_peak", "fixed\npeak", LIGHT, "..."), ("elastic", "elastic", INK, "")]
+items = [("fixed_vm", "VM\n4 GiB", BASE, "///"), ("fixed_peak", "fixed\npeak", AG, "..."), ("elastic", "elastic", OURS, "")]
 for i, (k, _, fc, h) in enumerate(items):
     bar(ax, i, avg[k], 0.62, fc, h)
     note(ax, i, avg[k] * 1.15, D.rnd(avg[k], 2) if avg[k] < 1 else D.rnd(avg[k], 1), ha="center", va="bottom", fp=SB)
@@ -42,7 +42,7 @@ ax = fig.add_subplot(gs[1])
 rows = WS["rows"]
 xs = [1e3 * r["added_per_step_s"] for r in rows]
 ys = [100 * r["released_frac"] for r in rows]
-ax.plot(xs, ys, color=INK, lw=1.2, marker="o", ms=3.4, mfc="white", mec=INK, mew=0.9, zorder=4)
+ax.plot(xs, ys, color=OURS, lw=1.2, marker="o", ms=3.4, mfc=OURS, mec=EDGE, mew=0.5, zorder=4)
 for r, x_, y_ in zip(rows, xs, ys):
     if r["T"] in (1, 5, 10):
         note(ax, x_ + 0.5, y_ - 2.5, f"{r['T']:g} s", ha="left", va="top", color=MID, fp=SB)
@@ -58,24 +58,25 @@ ax = fig.add_subplot(gs[2])
 N = 8
 rec = [u / WK["rate"] for u in D.e6b()[N]["uncached"] if u > 0]
 rel = [u * H["kv_bytes_per_token"] / (H["h2d_gbps"] * 1e9) for u in D.e6b()[N]["uncached"] if u > 0]
-cdf(ax, rec, MID, ls=DASH)
-cdf(ax, rel, INK)
+cdf(ax, rec, BAD, ls=DASH)
+cdf(ax, rel, OURS)
 ax.set_xscale("log"); ax.set_xlim(1e-4, 10); ax.set_ylim(0, 1.38)
 log_ticks(ax, "x", [1e-3, 1e-1, 10], seconds)
 ax.set_yticks([0, 0.5, 1])
 chart_axes(ax, grid="y")
-note(ax, 0.008, 1.2, f"reload\n{value(st.median(rel))}", INK, ha="center", fp=SB)
-note(ax, 1.6, 1.2, f"recompute\n{value(st.median(rec))}", MID, ha="center", fp=SB)
+note(ax, 0.008, 1.2, f"reload\n{value(st.median(rel))}", OURS, ha="center", fp=SB)
+note(ax, 1.6, 1.2, f"recompute\n{value(st.median(rec))}", BAD, ha="center", fp=SB)
 titles(ax, x=f"time to recover a turn ({N} sessions)", y="CDF")
 panel(ax, "c", "GPU context", x=-0.3)
 
 # (d) undo and resume ----------------------------------------------------------------------------------
 ax = fig.add_subplot(gs[3])
-items = [("re-run", WR["replay_s"]["p50"], False), ("snap-\nshot", WR["snapshot_s"], True),
-         ("lost", WC["lost_s"], False), ("serial", WC["separate_s"], False), ("joint", WC["coordinated_s"], True)]
+items = [("re-run", WR["replay_s"]["p50"], (BAD, "///")), ("snap-\nshot", WR["snapshot_s"], (OURS, "")),
+         ("lost", WC["lost_s"], (BAD, "///")), ("serial", WC["separate_s"], (AG, "...")),
+         ("joint", WC["coordinated_s"], (OURS, ""))]
 xs = [0, 1.3, 2.9, 4.2, 5.5]
-for x_, (lab, v, ours) in zip(xs, items):
-    bar(ax, x_, v, 0.66, INK if ours else LIGHT, "" if ours else "///")
+for x_, (lab, v, style) in zip(xs, items):
+    bar(ax, x_, v, 0.66, *style)
     note(ax, x_, v * 1.3, value(v), ha="center", va="bottom", fp=SB)
 ax.set_yscale("log"); ax.set_ylim(5e-3, 200)
 log_ticks(ax, "y", [0.01, 0.1, 1, 10], seconds)

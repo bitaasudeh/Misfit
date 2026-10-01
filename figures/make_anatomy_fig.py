@@ -8,8 +8,8 @@
     GPU server (LLM and KV cache), the harness on the agent host, and the sandbox service's microVM.
 
 Numbered steps are explained in the text (Section 2), so the figure carries names only. Colour is
-restrained: one soft tint per owner, the same blue for the microVM in both lanes, one orange accent
-for the steps. Tints are light enough to print as distinct grays; every label is at least 6.4 pt."""
+paper_style's palette: one tint per owner (serverless blue, model purple, agent orange), the same
+blue for the microVM in both lanes, and dark slate step markers. Tints are light enough to print as distinct grays; every label is at least 6.4 pt."""
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 
@@ -22,11 +22,12 @@ FS = {"title": 7.4, "region": 6.4, "name": 7.0, "item": 6.6, "num": 6.4}
 LH = 9.6
 
 # one tint per owner (fill, edge); the microVM is the same blue in both lanes
-CLOUD = ("#EEF3F9", "#5B7FA6")
-MODEL = ("#F4EFF8", "#7F67A3")
-HOST = ("#EFF6F0", "#5E8F67")
-VM = ("#D5E3F1", "#2F5D8C")
-STEP = "#C8641E"                                      # step markers, the only saturated colour
+# paper_style's palette: serverless blue, agent orange, model and GPU purple (tints for areas)
+CLOUD = ("#EAF3FC", "#2383E2")
+MODEL = ("#F1EAF7", "#9065B0")
+HOST = ("#FDF1E4", "#D9822B")
+VM = ("#CFE3F8", "#1D63B0")
+STEP = "#1F2937"                                      # step markers, dark slate on every tint
 
 fig = plt.figure(figsize=(FULL, FULL * (H - Y0) / W))
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(Y0, H)

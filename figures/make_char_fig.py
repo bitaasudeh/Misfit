@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.transforms import blended_transform_factory
 
 import paper_data as D
-from paper_style import (FULL, SIZE, INK, MID, LIGHT, DASH, R, SB, chart_axes, titles, panel, note, bar, cdf,
+from paper_style import (FULL, SIZE, INK, MID, LIGHT, DASH, SV, AG, GPU, EDGE, R, SB, chart_axes, titles, panel, note, bar, cdf,
                          log_ticks, seconds, fit, save)
 
 S, L, P, POL = D.serverless(), D.live(), D.published(), D.policies()
@@ -26,8 +26,9 @@ ys, labels, heads, y = [], [], [], 0.0
 for head, filled, rows in groups:
     heads.append((y, head)); y += 1.0
     for lab, s in rows:
-        ax.plot([s["p10"], s["p90"]], [y, y], color=LIGHT, lw=3.4, solid_capstyle="butt", zorder=3)
-        ax.plot(s["p50"], y, "o", ms=3.6, mfc=INK if filled else "white", mec=INK, mew=0.9, zorder=4)
+        c = SV if filled else (GPU if lab.startswith("model") else AG)
+        ax.plot([s["p10"], s["p90"]], [y, y], color=c, alpha=0.38, lw=3.4, solid_capstyle="butt", zorder=3)
+        ax.plot(s["p50"], y, "o" if filled else "s", ms=3.6, mfc=c, mec=EDGE, mew=0.6, zorder=4)
         ys.append(y); labels.append(lab); y += 1.0
     y += 0.25
 ax.set_yticks(ys); ax.set_yticklabels(labels)
@@ -37,34 +38,34 @@ chart_axes(ax, grid="x")
 ax.tick_params(axis="y", length=0, pad=3)
 log_ticks(ax, "x", [1e-3, 1e-2, 1e-1, 1, 10], seconds)
 tr = blended_transform_factory(ax.transAxes, ax.transData)
-for yy, head in heads:
-    ax.text(-0.03, yy, head, transform=tr, fontproperties=SB, fontsize=SIZE["note"], color=INK, ha="right", va="center")
+for (yy, head), hc in zip(heads, (SV, AG)):
+    ax.text(-0.03, yy, head, transform=tr, fontproperties=SB, fontsize=SIZE["note"], color=hc, ha="right", va="center")
 titles(ax, x="median and p10–p90")
 panel(ax, "a", "time per step", x=-0.7)
 
 # (b) how long a call runs ------------------------------------------------------------------------
 ax = fig.add_subplot(gs[1])
-cdf(ax, S["warm_exec"], INK)
-cdf(ax, P["exec"], MID, ls=DASH)
+cdf(ax, S["warm_exec"], SV)
+cdf(ax, P["exec"], AG, ls=DASH)
 ax.set_xscale("log"); ax.set_xlim(3e-4, 40); ax.set_ylim(0, 1.0)
 chart_axes(ax, grid="y"); log_ticks(ax, "x", [1e-3, 1e-1, 10], seconds)
 ax.set_yticks([0, 0.5, 1])
-note(ax, 8e-3, 0.8, "tool calls", MID, ha="right", fp=SB, bg=True)
-note(ax, 1.0, 0.45, "functions", INK, ha="left", fp=SB, bg=True)
+note(ax, 8e-3, 0.8, "tool calls", AG, ha="right", fp=SB, bg=True)
+note(ax, 1.0, 0.45, "functions", SV, ha="left", fp=SB, bg=True)
 titles(ax, x="execution time", y="CDF")
 panel(ax, "b", "call duration", x=-0.3)
 
 # (c) memory peak over the typical call -------------------------------------------------------------
 ax = fig.add_subplot(gs[2])
-cdf(ax, S["peak_over_mean_list"], INK)
-cdf(ax, P["ratio"], MID, ls=DASH)
+cdf(ax, S["peak_over_mean_list"], SV)
+cdf(ax, P["ratio"], AG, ls=DASH)
 ax.set_xscale("log"); ax.set_xlim(0.8, 3000); ax.set_ylim(0, 1.0)
 chart_axes(ax, grid="y"); log_ticks(ax, "x", [1, 10, 100, 1000], lambda v: f"{v:.0f}")
 ax.set_yticks([0, 0.5, 1])
-ax.plot([S["peak_over_mean"]["p50"]], [0.5], "o", ms=3.4, mfc=INK, mec=INK, zorder=5)
-ax.plot([P["peak_over_typical"]["p50"]], [0.5], "o", ms=3.4, mfc="white", mec=INK, mew=0.9, zorder=5)
-note(ax, 1.55, 0.67, f"functions\n{D.rnd(S['peak_over_mean']['p50'], 1)}×", INK, fp=SB, bg=True)
-note(ax, 45, 0.25, f"agents\n{D.rnd(P['peak_over_typical']['p50'])}×", MID, fp=SB, bg=True)
+ax.plot([S["peak_over_mean"]["p50"]], [0.5], "o", ms=3.4, mfc=SV, mec=EDGE, mew=0.6, zorder=5)
+ax.plot([P["peak_over_typical"]["p50"]], [0.5], "s", ms=3.4, mfc=AG, mec=EDGE, mew=0.6, zorder=5)
+note(ax, 1.55, 0.67, f"functions\n{D.rnd(S['peak_over_mean']['p50'], 1)}×", SV, fp=SB, bg=True)
+note(ax, 45, 0.25, f"agents\n{D.rnd(P['peak_over_typical']['p50'])}×", AG, fp=SB, bg=True)
 titles(ax, x="memory peak ÷ typical (×)", y="CDF")
 panel(ax, "c", "memory peak", x=-0.3)
 
@@ -72,7 +73,7 @@ panel(ax, "c", "memory peak", x=-0.3)
 ax = fig.add_subplot(gs[3])
 caps = [128, 256, 512, 1024]
 br = [100 * POL["rate"][f"memcap:{c}"] for c in caps]
-bar(ax, range(len(caps)), br, 0.62, LIGHT)
+bar(ax, range(len(caps)), br, 0.62, AG, "///")
 for i, b in enumerate(br):
     note(ax, i, b + 0.12, f"{D.rnd(b, 1)}%" if b else "0", ha="center", va="bottom", fp=SB)
 ax.set_xticks(range(len(caps))); ax.set_xticklabels([str(c) for c in caps])

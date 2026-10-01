@@ -7,7 +7,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 import paper_data as D
-from paper_style import COL, SIZE, INK, MID, LIGHT, DASH, R, SB, chart_axes, titles, note, save
+from paper_style import COL, SIZE, INK, MID, LIGHT, DASH, AG, GPU, EDGE, R, SB, chart_axes, titles, note, save
 
 SESSION = "sympy__sympy-19346.r0"
 t = json.load(open(D.RES / "agent" / "baseline" / f"{SESSION}.json"))
@@ -23,9 +23,9 @@ gl = fig.add_axes([0.17, 0.66, 0.80, 0.17])        # lanes
 gm = fig.add_axes([0.17, 0.24, 0.80, 0.36], sharex=gl)
 
 for c in mc:
-    gl.barh(1, c["t_end"] - c["t_start"], left=c["t_start"] - t0, height=0.62, color=LIGHT, edgecolor="none")
+    gl.barh(1, c["t_end"] - c["t_start"], left=c["t_start"] - t0, height=0.62, color=GPU, alpha=0.55, edgecolor="none")
 for c in tc:                                       # at least 1.8 s wide so a 20 ms command is visible
-    gl.barh(0, max(c["t_end"] - c["t_start"], 1.8), left=c["t_start"] - t0, height=0.62, color=INK, edgecolor="none")
+    gl.barh(0, max(c["t_end"] - c["t_start"], 1.8), left=c["t_start"] - t0, height=0.62, color=AG, edgecolor="none")
 gl.set_yticks([0, 1]); gl.set_yticklabels(["sandbox", "model"])
 gl.set_ylim(-0.55, 1.55)
 for s in ("left", "bottom", "top", "right"):
@@ -40,13 +40,13 @@ note(gl, 0.0, 1.32, f"sandbox busy {D.rnd(100 * busy / span, 1)}% of the session
 ts = np.array([s["t"] - t0 for s in t["samples"]])
 gu = np.array([s["guest_used_kb"] / 1024 for s in t["samples"]])
 rss = np.array([s["vmm_rss_kb"] / 1024 for s in t["samples"]])
-gm.plot(ts, rss, color=INK, lw=1.2, zorder=4)
-gm.plot(ts, gu, color=MID, lw=1.2, ls=DASH, zorder=4)
+gm.plot(ts, rss, color=AG, lw=1.2, zorder=4)
+gm.plot(ts, gu, color=EDGE, lw=1.0, ls=DASH, zorder=4)
 gm.set_xlim(0, end); gm.set_ylim(0, 420)
 gm.set_xticks(list(range(0, int(end) + 1, 100))); gm.set_yticks([0, 200, 400])
 chart_axes(gm, grid="y")
-note(gm, end * 0.98, rss[-1] + 18, "host memory held by the microVM", ha="right", va="bottom", fp=SB)
-note(gm, end * 0.98, gu[-1] - 22, "memory in use in the guest", MID, ha="right", va="top", fp=SB, bg=True)
+note(gm, end * 0.98, rss[-1] + 18, "host memory held by the microVM", AG, ha="right", va="bottom", fp=SB)
+note(gm, end * 0.98, gu[-1] - 22, "memory in use in the guest", EDGE, ha="right", va="top", fp=SB, bg=True)
 titles(gm, x="time in session (s)", y="memory (MB)")
 save(fig, D.ROOT / "figures" / "timeline.pdf")
 print("wrote timeline.pdf", f"busy={100 * busy / span:.2f}%")
