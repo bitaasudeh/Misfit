@@ -49,7 +49,7 @@ for r, x_, y_ in zip(rows, xs, ys):
 ax.set_xlim(-0.6, 14); ax.set_ylim(0, 80)
 ax.set_xticks([0, 5, 10]); ax.set_yticks([0, 40, 80])
 chart_axes(ax, grid="both")
-note(ax, 13.6, 4, "labels: idle\nthreshold", ha="right", va="bottom", color=MID)
+note(ax, 13.6, 4, "idle\nthreshold", ha="right", va="bottom", color=MID)
 titles(ax, x="latency added per step (ms)", y="memory freed (%)")
 panel(ax, "b", "suspend when idle", x=-0.25)
 

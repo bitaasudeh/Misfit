@@ -13,17 +13,17 @@ snapshot and a copy-on-write disk clone takes \RBSnapMs\,ms, \RBRatio$\times$
 less (\cref{fig:potential}d).
 
 \paragraph{M2, elastic memory.} A fixed size that never breaks a call must cover
-the session's peak for its life: \WMFixedPeakGiB\,GiB on average. An envelope
+the session's peak for its life, \WMFixedPeakGiB\,GiB on average. An envelope
 that holds the guest's idle floor (\GuestFloorMB\,MB, the live median) and adds
 each call's peak only while it runs reserves \WMElasticGiB\,GiB
-(\cref{fig:potential}a): \WMDensityPeak$\times$ more sessions per gigabyte than
-the fixed peak, and \WMDensityVM$\times$ more than 4\,GiB microVMs.
+(\cref{fig:potential}a), fitting \WMDensityPeak$\times$ more sessions per gigabyte than
+the fixed peak and \WMDensityVM$\times$ more than 4\,GiB microVMs.
 
 \paragraph{M3, suspension while the model thinks.} Snapshot the sandbox after an
 idle threshold; the save (\SnapSave\,s) is off the critical path but holds the
 memory until done. With a five-second threshold, memory is free \SusFreeFive\%
 of the time, and \SusResumeFive\% of steps wait for a \SnapRestoreMs\,ms
-restore: \SusAddFive\,ms per step on average, against the \AgGap\,s each waits
+restore, adding \SusAddFive\,ms per step on average against the \AgGap\,s each waits
 for the model. With one second, it is free \SusFreeOne\% of the time at
 \SusAddOne\,ms per step (\cref{fig:potential}b).
 

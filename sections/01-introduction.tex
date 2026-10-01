@@ -7,12 +7,12 @@ OpenHands, a large language model (LLM) writes a shell command, the agent's
 sandbox, and the output returns to the model's context for its next
 decision~\cite{yao2023react,wang2024survey,wang2025openhands}. Because the model,
 not a developer, writes each command, the sandbox must isolate it, and cloud
-providers build these sandboxes from serverless machinery: Amazon runs each
+providers build these sandboxes from serverless machinery. Amazon runs each
 AgentCore session in its own Firecracker microVM~\cite{aws2026agentcore}, E2B and
 Lambda's new microVMs use Firecracker as well~\cite{e2b2026infra,aws2026lambdamicrovms},
 and \cref{sec:practice} finds the same isolation across \NumSurvey{} serverless
-and agent systems. A recent paper goes further: agentic workflows are serverless
-applications and should be deployed as such~\cite{dougherty2026agentic}.
+and agent systems. A recent paper goes further and argues that agentic workflows are
+serverless applications and should be deployed as such~\cite{dougherty2026agentic}.
 
 This papers does actually quantitatively and qualitatively investigate if that
 holds in practice. Serverless platforms\footnote{In this paper we focus on
@@ -25,32 +25,32 @@ preconfigured and static;
 \textbf{(C4)} the only cold start is booting the sandbox; and
 \textbf{(C5)} one platform owns the whole
 call~\cite{jonas2019cloud,shahrad2020serverless}. Each clause lets the OS and/or
-runtime simplifying an implementation aspect: isolation by forgetting, keep-alive
-by a timer, sizing by configuration, cold starts by snapshots, and scheduling by
-one owner. If agents keep such contract, existing serverless OS and runtime
+runtime simplifying an implementation aspect (isolation by forgetting,
+keep-alive by a timer, sizing by configuration, cold starts by snapshots, and
+scheduling by one owner). If agents keep such contract, existing serverless OS and runtime
 techniques carry over; if not, new OS (and runtime) abstractions are needed.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/anatomy.pdf}
-\caption{A serverless invocation and an agent tool call on the same microVM
-(measured medians): a straight line that one platform owns, against one turn of
-a loop through three owners.}
+\caption{A serverless invocation, a straight line that one platform owns,
+against an agent tool call, one turn of a loop through three owners, on the
+same microVM (measured medians).}
 \label{fig:anatomy}
 \end{figure*}
 
 We focus on OS-level techniques\footnote{We don't address Webassembly-like FaaS
 runtime herein.}, and we test the contract clause by clause on a single
 platform, with the same Firecracker microVM for representative Serverless and
-Agentic workloads: \NumFn{} functions driven by the Azure Functions
+Agentic workloads, namely \NumFn{} functions driven by the Azure Functions
 trace~\cite{shahrad2020serverless}, and coding agents on SWE-bench
 Verified~\cite{jimenez2024swebench} which run live and replayed the published
 trajectories of three frontier models under serverless state and memory
 policies.
 
-The sandbox seems to do its job in both cases (\cref{fig:anatomy}): the microVM
+The sandbox seems to do its job in both cases (\cref{fig:anatomy}). The microVM
 boots in \AgBoot{}\,s on both sides, and a tool call runs as briefly as a
 function call (\AgExecMs\,ms against \SvExecMs\,ms). Unfortunately, the contract
-does not: every clause breaks.
+does not, and every clause breaks.
 \textbf{C1, short and standalone:} a tool call is one of \AgStepsPub{} dependent
 steps in a session, and the sandbox idles \AgIdle\% of the session while the
 model writes the next command.
@@ -67,23 +67,23 @@ their own idle timer for the same session.
 
 We argue that serverless is a \textbf{misfit} for Agentic AI, and while we
 acknowledge the similarity~\cite{dougherty2026agentic}, we urge rethinking
-serverless for Agentic AI: a move from the function abstraction to the inference
-session abstraction. We outline four session mechanisms (versioned state,
+serverless for Agentic AI by moving from the function abstraction to the
+inference session abstraction. We outline four session mechanisms (versioned state,
 elastic memory, suspension while the model thinks, and joint residency of the
-sandbox and the GPU context) and estimate from our traces what they could gain:
+sandbox and the GPU context) and estimate from our traces that they could yield
 no broken Agentic calls and \RBRatio$\times$ faster undo, \WMDensityPeak$\times$
 more sessions per gigabyte, memory freed for \SusFreeFive\% of session time at
 \SusAddFive\,ms per step, and \CSRatio$\times$ faster resumption.
 Our contributions are:
 \begin{itemize}\itemsep1pt
-\item \textbf{Analysis} (\cref{sec:practice}): a survey of \NumSurvey{}
+\item \textbf{Analysis} (\cref{sec:practice}) surveys \NumSurvey{}
 serverless and agent systems, which use the same isolation mechanism under
 different lifecycle contracts;
-\item \textbf{Characterization} (\cref{sec:char}): serverless functions and
-agent tool calls measured side by side in the same microVM, showing how and by
+\item \textbf{Characterization} (\cref{sec:char}) measures serverless
+functions and agent tool calls side by side in the same microVM, showing how and by
 how much each of the five clauses breaks for agents;
-\item \textbf{Direction} (\cref{sec:contract,sec:potential}): the session, not
-the function, as the unit the OS and runtime manage; four mechanisms that
+\item \textbf{Direction} (\cref{sec:contract,sec:potential}) proposes the
+session, not the function, as the unit the OS and runtime manage; four mechanisms that
 realize it; and trace-driven estimates of what each could gain.
 \end{itemize}
 We will release our measurement framework (the scripts that drive both

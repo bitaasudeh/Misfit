@@ -1,4 +1,4 @@
-\section{Common Practice: One Sandbox, Two Contracts}
+\section{One Sandbox, Two Contracts in Practice}
 \label{sec:practice}
 
 \Cref{tab:practice} lists the isolation that \NumSurvey{} serverless and agent
@@ -6,10 +6,10 @@ systems report using in their papers and documentation. The technologies are
 the same on both sides. Firecracker isolates Lambda~\cite{aws2022security} and
 the agent sandboxes of AgentCore, E2B and Vercel; gVisor isolates Cloud Run's
 first-generation instances~\cite{google2026execution} and Modal and GKE's Agent
-Sandbox; light VMs, Hyper-V and containers serve both. Research follows suit:
+Sandbox; light VMs, Hyper-V and containers serve both. Research follows suit, as
 \NumSvResearchDocker{} of \NumSvResearch{} serverless prototypes and
 \NumAgResearchDocker{} of \NumAgResearch{} agent frameworks, benchmarks and
-research systems run in containers. Only the extremes differ: in-process
+research systems run in containers. Only the extremes differ. In-process
 isolation (V8 isolates, WebAssembly) suits single-language functions rather
 than shell commands, and the OS-level sandboxes (bubblewrap, Seatbelt) that
 coding agents apply on a developer's machine have no serverless counterpart.
@@ -25,7 +25,7 @@ run tools as Lambda functions.}
 
 What differs is the lifecycle around the sandbox. A Lambda function runs for at
 most 15 minutes with one memory size from 128\,MB to 10\,GB~\cite{aws2022security}. Agent
-platforms add the session that serverless lacks, each its own way: AgentCore
+platforms add the session that serverless lacks, each its own way. AgentCore
 stops a session after 15 idle minutes or 8 hours~\cite{aws2026agentcore}, Lambda
 MicroVMs suspend it with memory and disk~\cite{aws2026lambdamicrovms}, E2B
 pauses and resumes it~\cite{e2b2026infra}, Daytona stops it after 15 idle
