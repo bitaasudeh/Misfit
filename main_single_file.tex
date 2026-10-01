@@ -2089,18 +2089,18 @@ why they are needed.
 \paragraph{Setup.} One host (two AMD EPYC 9255, 629\,GB DRAM, an RTX~3070 with
 8\,GB, Linux 6.8) runs every workload in a Firecracker v1.16.1 microVM with two
 vCPUs and 4\,GiB, booted from a Docker image; an init agent runs each command in
-a fresh cgroup and reports its time and memory peak. \emph{Serverless.}
+a fresh cgroup and reports its time and memory peak. The serverless workload is
 \NumFn{} Python functions from FunctionBench and
-vSwarm~\cite{kim2019functionbench,vswarm2026github}, bodies unchanged, storage calls
-redirected to local files, each behind a warm HTTP handler (\NumInv{}
-invocations); arrivals from the Azure Functions trace, \NumApps{}
-applications~\cite{shahrad2020serverless}. \emph{Agents, live.}
+vSwarm~\cite{kim2019functionbench,vswarm2026github}, with bodies unchanged and
+storage calls redirected to local files, each behind a warm HTTP handler
+(\NumInv{} invocations); arrivals follow the Azure Functions trace of \NumApps{}
+applications~\cite{shahrad2020serverless}. In the live agent workload,
 mini-SWE-agent~\cite{miniswe2026docs} with Qwen3-4B (AWQ) on
 vLLM~\cite{kwon2023efficient}, whose KV cache holds \KVCapTok{} tokens, solves
 \NumTasks{} SWE-bench Verified tasks~\cite{openai2024swebenchverified} from
 \NumRepos{} repositories twice (\NumLiveSess{} sessions, \NumLiveSteps{} steps).
-\emph{Agents, published.} The official trajectories of Claude 4.5 Sonnet, GPT-5
-mini and GLM-5 on the same tasks (\NumPubSess{} sessions, \NumPubCalls{}
+The published agent workload replays the official trajectories of Claude 4.5
+Sonnet, GPT-5 mini and GLM-5 on the same tasks (\NumPubSess{} sessions, \NumPubCalls{}
 commands), re-executed in order in the same microVM without the model. The
 small local model rarely changes its environment, so state and memory data come
 from the published runs, and timing and GPU data from the live ones.
