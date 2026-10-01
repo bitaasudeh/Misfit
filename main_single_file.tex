@@ -1772,7 +1772,7 @@
 %% A numbered step of Figure 1, drawn like the figure's step markers.
 \definecolor{stepcolor}{HTML}{1F2937}
 \newcommand{\step}[1]{\tikz[baseline=(s.base)]\node[circle,fill=stepcolor,text=white,
-  inner sep=0pt,minimum size=7.4pt,font=\sffamily\bfseries\fontsize{5.6}{5.6}\selectfont](s){#1};}
+  inner sep=0pt,minimum size=8.6pt,font=\sffamily\bfseries\fontsize{6.4}{6.4}\selectfont](s){#1};}
 \newcommand{\insight}[2]{\vspace{2pt}\noindent\textbf{Insight #1.} \textit{#2}\vspace{2pt}}
 %% Let a line with a long unbreakable name stretch instead of overflowing
 \setlength{\emergencystretch}{1.5em}
@@ -1898,11 +1898,7 @@ If they do not, the OS and the runtime need new abstractions.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/anatomy.pdf}
-\caption{How a serverless function and an agent tool call are served today.
-(a) One owner, the cloud provider, runs the whole call and keeps all state in
-external storage. (b) Each agent step crosses three owners, each with its own
-timer, and the microVM keeps the session's repository between steps. Numbered
-steps are described in \cref{sec:background}.}
+\caption{Serving a serverless function (a) and an agent tool call (b).}
 \label{fig:anatomy}
 \end{figure*}
 
@@ -2049,9 +2045,7 @@ other / pluggable & Trapeze~\cite{alpernas2018secure} & Aries~\cite{kondrashov20
 \bottomrule
 \end{tabular}
 
-\caption{Isolation that serverless and agent systems report using. Products are
-named; research systems, frameworks and benchmarks are cited. AgentX and FAME
-run tools as Lambda functions.}
+\caption{Isolation that serverless and agent systems report using.}
 \label{tab:practice}
 \end{table*}
 
@@ -2060,7 +2054,8 @@ run tools as Lambda functions.}
 \label{sec:practice}
 
 \Cref{tab:practice} lists the isolation that \NumSurvey{} serverless and agent
-systems report using in their papers and documentation. The technologies are
+systems report using in their papers and documentation; products are named,
+and research systems, frameworks and benchmarks cited. The technologies are
 the same on both sides. Besides Firecracker (\cref{sec:intro}), gVisor isolates Cloud Run's
 first-generation instances~\cite{google2026execution} and Modal and GKE's Agent
 Sandbox; light VMs, Hyper-V and containers serve both. Research follows suit, as
@@ -2118,10 +2113,7 @@ recorded output (digits masked) and the policy does not, which leaves
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/characterization.pdf}
-\caption{(a) Time per component of a function call and an agent step (median,
-p10--p90). (b) Execution time of warm function calls and agent tool calls. (c)
-Memory peak over the typical call, per function and per session. (d) Published
-tool calls broken by a fixed per-call memory limit.}
+\caption{Time and memory of functions and agent tool calls.}
 \label{fig:char}
 \end{figure*}
 
@@ -2147,25 +2139,19 @@ the sandbox runs \TLCalls{} commands but is busy for \TLBusy\% of the
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/timeline.pdf}
-\caption{One live session. The sandbox runs \TLCalls{} short commands and is busy \TLBusy\% of the time, yet keeps the memory it touched for the whole session.}
+\caption{One live agent session.}
 \label{fig:timeline}
 \end{figure}
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/lifecycle.pdf}
-\caption{Lifecycle. (a) Calls that find no warm sandbox under the same
-keep-alive policies. (b) GPU prefix-cache hits as agent sessions share one GPU;
-the number above each bar is the median prefill time in seconds.}
+\caption{Cold starts (a) and GPU cache hits (b).}
 \label{fig:lifecycle}
 \end{figure}
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/state.pdf}
-\caption{State. (a) Published tool calls broken by a fresh microVM per call,
-the same with the workspace's files restored (+ files), and a reset after each
-call; bars cover all sessions, whiskers the range across the three models.
-(b) Files that each session changes outside its workspace when all its calls
-share one sandbox.}
+\caption{Broken calls (a) and one shared sandbox (b).}
 \label{fig:state}
 \end{figure}
 
@@ -2202,8 +2188,8 @@ model thinks.
 
 Serverless isolates calls by forgetting. Running each published command in a
 fresh microVM breaks \BrokenFresh\% of the calls, in all \SessFresh{} sessions
-(\cref{fig:state}a). Keeping the agent's files outside and restoring them around
-each call~\cite{tokal2025agentx,kollorath2026fame} still breaks \BrokenWs\%, in
+(\cref{fig:state}a, whiskers span the three models). Keeping the agent's files
+outside and restoring them around each call (+ files)~\cite{tokal2025agentx,kollorath2026fame} still breaks \BrokenWs\%, in
 \SessWs{} sessions, because agents change the environment, not only files. In one Claude~4.5
 Sonnet session, the agent runs \texttt{pip install -e .}, which installs a
 \texttt{pytest} entry point into the image's Python installation under
@@ -2254,8 +2240,8 @@ concurrent sessions with their recorded gaps, generating one token per step to
 isolate prefill. Up to four sessions, \HitFour\% or more of the prompt hits the
 cache and the median prefill takes \LatFour\,s; at six and eight, whose combined
 context is \CtxCapSix{} and \CtxCapEight$\times$ the \KVCapTok-token KV cache,
-hits fall to \HitSix\% and \HitEight\% and the prefill rises to \LatSix\,s and
-\LatEight\,s (\cref{fig:lifecycle}b). On
+hits fall to \HitSix\% and \HitEight\% and the median prefill, printed above each
+bar in \cref{fig:lifecycle}b, rises to \LatSix\,s and \LatEight\,s. On
 datacenter GPUs, Yuan et al.\ measure the same collapse, to 16--26\% hits under
 thrashing~\cite{yuan2026agentic}.
 
@@ -2302,16 +2288,13 @@ one owner, trusted code & the platform & model server, harness and sandbox,
   per-call privilege \\
 \bottomrule
 \end{tabular}
-\caption{The serverless contract, clause by clause, for a function and an agent
-tool call on the same microVM (measured).}
+\caption{The serverless contract, clause by clause, on the same microVM.}
 \label{tab:contract}
 \end{table*}
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/potential.pdf}
-\caption{Estimated potential. (a) Memory reserved per session (M2). (b)
-Suspending idle sandboxes (M3), one point per threshold. (c) Recovering evicted
-GPU context at eight sessions (M4). (d) Undo (M1) and resume (M4).}
+\caption{Estimated potential of the four session mechanisms.}
 \label{fig:potential}
 \end{figure*}
 

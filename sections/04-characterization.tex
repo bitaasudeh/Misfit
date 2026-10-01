@@ -33,10 +33,7 @@ recorded output (digits masked) and the policy does not, which leaves
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/characterization.pdf}
-\caption{(a) Time per component of a function call and an agent step (median,
-p10--p90). (b) Execution time of warm function calls and agent tool calls. (c)
-Memory peak over the typical call, per function and per session. (d) Published
-tool calls broken by a fixed per-call memory limit.}
+\caption{Time and memory of functions and agent tool calls.}
 \label{fig:char}
 \end{figure*}
 
@@ -62,25 +59,19 @@ the sandbox runs \TLCalls{} commands but is busy for \TLBusy\% of the
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/timeline.pdf}
-\caption{One live session. The sandbox runs \TLCalls{} short commands and is busy \TLBusy\% of the time, yet keeps the memory it touched for the whole session.}
+\caption{One live agent session.}
 \label{fig:timeline}
 \end{figure}
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/lifecycle.pdf}
-\caption{Lifecycle. (a) Calls that find no warm sandbox under the same
-keep-alive policies. (b) GPU prefix-cache hits as agent sessions share one GPU;
-the number above each bar is the median prefill time in seconds.}
+\caption{Cold starts (a) and GPU cache hits (b).}
 \label{fig:lifecycle}
 \end{figure}
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/state.pdf}
-\caption{State. (a) Published tool calls broken by a fresh microVM per call,
-the same with the workspace's files restored (+ files), and a reset after each
-call; bars cover all sessions, whiskers the range across the three models.
-(b) Files that each session changes outside its workspace when all its calls
-share one sandbox.}
+\caption{Broken calls (a) and one shared sandbox (b).}
 \label{fig:state}
 \end{figure}
 
@@ -117,8 +108,8 @@ model thinks.
 
 Serverless isolates calls by forgetting. Running each published command in a
 fresh microVM breaks \BrokenFresh\% of the calls, in all \SessFresh{} sessions
-(\cref{fig:state}a). Keeping the agent's files outside and restoring them around
-each call~\cite{tokal2025agentx,kollorath2026fame} still breaks \BrokenWs\%, in
+(\cref{fig:state}a, whiskers span the three models). Keeping the agent's files
+outside and restoring them around each call (+ files)~\cite{tokal2025agentx,kollorath2026fame} still breaks \BrokenWs\%, in
 \SessWs{} sessions, because agents change the environment, not only files. In one Claude~4.5
 Sonnet session, the agent runs \texttt{pip install -e .}, which installs a
 \texttt{pytest} entry point into the image's Python installation under
@@ -169,8 +160,8 @@ concurrent sessions with their recorded gaps, generating one token per step to
 isolate prefill. Up to four sessions, \HitFour\% or more of the prompt hits the
 cache and the median prefill takes \LatFour\,s; at six and eight, whose combined
 context is \CtxCapSix{} and \CtxCapEight$\times$ the \KVCapTok-token KV cache,
-hits fall to \HitSix\% and \HitEight\% and the prefill rises to \LatSix\,s and
-\LatEight\,s (\cref{fig:lifecycle}b). On
+hits fall to \HitSix\% and \HitEight\% and the median prefill, printed above each
+bar in \cref{fig:lifecycle}b, rises to \LatSix\,s and \LatEight\,s. On
 datacenter GPUs, Yuan et al.\ measure the same collapse, to 16--26\% hits under
 thrashing~\cite{yuan2026agentic}.
 

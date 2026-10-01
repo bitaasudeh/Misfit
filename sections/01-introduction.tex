@@ -32,11 +32,7 @@ If they do not, the OS and the runtime need new abstractions.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/anatomy.pdf}
-\caption{How a serverless function and an agent tool call are served today.
-(a) One owner, the cloud provider, runs the whole call and keeps all state in
-external storage. (b) Each agent step crosses three owners, each with its own
-timer, and the microVM keeps the session's repository between steps. Numbered
-steps are described in \cref{sec:background}.}
+\caption{Serving a serverless function (a) and an agent tool call (b).}
 \label{fig:anatomy}
 \end{figure*}
 
