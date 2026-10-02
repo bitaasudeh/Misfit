@@ -8,20 +8,25 @@
 \label{fig:char}
 \end{figure*}
 
-\paragraph{Setup.} One host (dual AMD EPYC 9255, 512\,GB DDR5 DRAM, an RTX~3070 with
-8\,GB, Linux 6.8) runs every workload in a Firecracker v1.16.1 microVM with two
-vCPUs and 4.3\,GB of memory, booted from a Docker image; an init agent runs each command in
-a fresh cgroup and reports its time and memory peak (cgroup \texttt{memory.peak},
-which includes the page cache). The serverless workload is
-\NumFn{} Python functions from FunctionBench and
+\subsection{Methodology}
+\label{sec:method}
+
+\paragraph{Host.} One host (dual AMD EPYC 9255, 512\,GB DDR5 DRAM, an RTX~3070
+with 8\,GB, Linux 6.8) runs every workload in a Firecracker v1.16.1 microVM with
+two vCPUs and 4.3\,GB of memory, booted from a Docker image; an init agent runs
+each command in a fresh cgroup and reports its time and memory peak (cgroup
+\texttt{memory.peak}, which includes the page cache).
+
+\paragraph{Serverless workload.} \NumFn{} Python functions from FunctionBench and
 vSwarm~\cite{kim2019functionbench,vswarm2026github}, with code unchanged and
 storage calls redirected to local files, each behind an HTTP handler. Each
 function boots cold \NumSvColdPer{} times, serves \NumSvWarmPer{} warm calls and
-is restored once from a snapshot (\NumInv{} invocations). The agent workload has
-two parts.
-\emph{Live sessions} run mini-SWE-agent~\cite{miniswe2026docs} with Qwen3-4B
-(AWQ) on vLLM~\cite{kwon2023efficient}, whose KV cache holds \KVCapTok{} tokens,
-on \NumTasks{} SWE-bench Verified tasks~\cite{openai2024swebenchverified} from
+is restored once from a snapshot (\NumInv{} invocations).
+
+\paragraph{Agent workload.} \emph{Live sessions} run
+mini-SWE-agent~\cite{miniswe2026docs} with Qwen3-4B (AWQ) on
+vLLM~\cite{kwon2023efficient}, whose KV cache holds \KVCapTok{} tokens, on
+\NumTasks{} SWE-bench Verified tasks~\cite{openai2024swebenchverified} from
 \NumRepos{} repositories, twice each (\NumLiveSess{} sessions, \NumLiveSteps{}
 steps). \emph{Replayed sessions} re-execute, in order and without any model, the
 shell commands that Claude 4.5 Sonnet, GPT-5 mini and GLM-5 issued on the same
@@ -32,9 +37,8 @@ sessions break only \LocalBrokenFresh\% of their commands in a fresh microVM and
 from the frontier models' replayed sessions and GPU results from the live ones;
 for timing, we name the source of each result.
 
-\paragraph{Serverless policies.} To test whether agent state survives
-serverless execution, we run each replayed session once as a control and once under each
-policy below. The
+\paragraph{Policies.} To test the serverless contract on agent commands, we run
+each replayed session once as a control and once under each policy below. The
 \emph{control} run executes the session's commands in order in one microVM, as
 the agent did. Three policies then apply serverless practice to every command.
 \emph{Fresh} runs each command in a new microVM, as a stateless function runs.
@@ -44,11 +48,12 @@ systems do~\cite{tokal2025agentx,kollorath2026fame}. \emph{Reset} keeps one
 microVM but rolls it back to its initial snapshot after each command, as
 Groundhog does between requests~\cite{alzayat2023groundhog}. A fourth policy
 gives each command a fixed memory limit of 128, 256, 512 or 1,024\,MiB, as a
-function has. A command is
-\emph{broken} when its output under a policy differs from its output in the
-control run. We count only the \NumPubComparable{} commands whose control
-output matches the output in the published run (ignoring digits such as
-timings), so that every difference comes from the policy and none from replay.
+function has. A command is \emph{broken} when its output under a policy differs
+from its output in the control run. We count only the \NumPubComparable{}
+commands whose control output matches the output in the published run (ignoring
+digits such as timings), so that every difference comes from the policy and
+none from replay. \Cref{sec:time,sec:state,sec:memory,sec:lifecycle,sec:owners}
+test clauses C1 to C5 in order.
 
 \vspace{-2mm}
 \subsection{A tool call is one step of a dependent loop}
@@ -80,6 +85,12 @@ until the session ends.
 \end{figure}
 
 \begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/state.pdf}
+\caption{Broken calls (a) and one shared sandbox (b).}
+\label{fig:state}
+\end{figure}
+
+\begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/lifecycle.pdf}
 \caption{GPU cache hits as live sessions share one GPU, with the median
 prefill time above each bar.}
@@ -87,38 +98,10 @@ prefill time above each bar.}
 \vspace{-3mm}
 \end{figure}
 
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{figures/state.pdf}
-\caption{Broken calls (a) and one shared sandbox (b).}
-\label{fig:state}
-\end{figure}
-
 Other agent characterizations report the same idleness~\cite{kondrashov2026rethinking,chang2026llm}.
 
 \insight{1}{A tool call is one turn of a dependent loop, and the sandbox idles
 \AgIdle\% of the session while holding its memory.}
-
-\vspace{-2mm}
-\subsection{One cold start per session, which saves or loses it}
-\label{sec:lifecycle}
-
-Serverless platforms keep a sandbox warm after each call, for a fixed
-time-to-live (TTL) or for a time learned from each application's idle
-times~\cite{shahrad2020serverless}. Inside an agent session such a timer need not
-expire: in the frontier models' runs, \AgGapUnderMin\% of the gaps between
-commands are under a minute and the longest is \AgGapMax\,s, so with any TTL
-above \AgGapMax\,s only a session's first command starts cold.
-
-The cost of a cold start is what differs. A function loses nothing, as it boots
-and starts its runtime in \SvColdCost\,s. An agent's sandbox holds the session,
-so tearing it down means saving its memory or losing the session. Saving the
-memory of a \SnapMemGB\,GB function microVM, the size of our agent sandboxes,
-took \SnapSave\,s and resuming from it \SnapRestoreMs\,ms (medians over the
-\NumFn{} functions), after which its pages load on first access. Aries finds that
-tearing sandboxes down after each call, with snapshots, raises total cost
-4.9-fold~\cite{kondrashov2026rethinking}.
-Yet a TTL that never expires holds the microVM through every pause in which the
-model thinks.
 
 \vspace{-2mm}
 \subsection{Agent state is the whole sandbox}
@@ -152,7 +135,7 @@ that reads untrusted input earn no such trust, so a sandbox can serve only one
 session.
 
 \insight{2}{Agent state is the whole sandbox, so one sandbox per session is the
-only safe unit, and a cold start must save the session or lose it.}
+only safe unit.}
 
 \vspace{-2mm}
 \subsection{One memory size fits no session}
@@ -178,8 +161,26 @@ fixed size either fails calls or reserves \SafeOverTyp$\times$ the median call's
 memory.}
 
 \vspace{-2mm}
-\subsection{GPU context is a second cold start}
-\label{sec:gpu}
+\subsection{Cold starts in the sandbox and on the GPU}
+\label{sec:lifecycle}\label{sec:gpu}
+
+Serverless platforms keep a sandbox warm after each call, for a fixed
+time-to-live (TTL) or for a time learned from each application's idle
+times~\cite{shahrad2020serverless}. Inside an agent session such a timer need not
+expire: in the frontier models' runs, \AgGapUnderMin\% of the gaps between
+commands are under a minute and the longest is \AgGapMax\,s, so with any TTL
+above \AgGapMax\,s only a session's first command starts cold.
+
+The cost of a cold start is what differs. A function loses nothing, as it boots
+and starts its runtime in \SvColdCost\,s. An agent's sandbox holds the session,
+so tearing it down means saving its memory or losing the session. Saving the
+memory of a \SnapMemGB\,GB function microVM, the size of our agent sandboxes,
+took \SnapSave\,s and resuming from it \SnapRestoreMs\,ms (medians over the
+\NumFn{} functions), after which its pages load on first access. Aries finds that
+tearing sandboxes down after each call, with snapshots, raises total cost
+4.9-fold~\cite{kondrashov2026rethinking}.
+Yet a TTL that never expires holds the microVM through every pause in which the
+model thinks.
 
 An agent session holds a second piece of state, its context in the model
 server, for which serverless has no word. Each step re-sends the conversation,
