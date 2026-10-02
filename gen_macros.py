@@ -41,7 +41,8 @@ M.update(SvBoot=r(S["vm_boot_s"]["p50"], 2), AgBoot=r(L["vm_boot_s"]["p50"], 2),
          SvBootMs=ms(S["vm_boot_s"]["p50"]), AgBootMs=ms(L["vm_boot_s"]["p50"]),
          SvRuntimeMs=ms(S["runtime_ready_s"]["p50"]), SvOverheadMs=ms(S["overhead_s"]["p50"], 1),
          SvExecMs=ms(S["warm_exec_s"]["p50"]), SvExecPnn=r(S["warm_exec_s"]["p99"], 1),
-         SvColdCost=r(S["cold_start_s"]["p50"], 2),
+         SvColdCost=r(S["cold_start_s"]["p50"], 2), SvColdTotal=r(S["cold_total_s"]["p50"], 2),
+         SvColdExecMs=ms(S["cold_exec_s"]["p50"]),
          AgDecode=r(L["step_llm_s"]["p50"], 1), AgDecodePnn=r(L["step_llm_s"]["p90"], 1),
          AgHarnessMs=ms(L["step_harness_s"]["p50"], 1), AgTransportMs=ms(L["tool_transport_s"]["p50"], 1),
          AgToolLiveMs=ms(L["tool_guest_s"]["p50"]), AgExecMs=ms(P["exec_s"]["p50"]), AgExecPnn=r(P["exec_s"]["p99"], 1),
@@ -49,6 +50,7 @@ M.update(SvBoot=r(S["vm_boot_s"]["p50"], 2), AgBoot=r(L["vm_boot_s"]["p50"], 2),
          AgGapUnderMin=pct(sum(x < 60 for x in P["gaps"]) / len(P["gaps"])), AgGapMax=r(P["gap_s"]["max"]),
          AgShareLLM=pct(L["share_llm"]["p50"]), AgShareTool=pct(L["share_tool"]["p50"]),
          AgShareHarness=pct(L["share_harness"]["p50"], 2), AgIdle=pct(L["sandbox_idle"]["p50"]),
+         AgBusy=pct(1 - L["sandbox_idle"]["p50"]),
          AgStepsPub=r(P["steps"]["p50"]), AgStepsPubMax=r(P["steps"]["max"]), AgStepsLive=r(L["steps_per_session"]["p50"]),
          AgSessMin=r(P["span_s"]["p50"] / 60, 1), AgSessMaxMin=r(P["span_s"]["max"] / 60),
          AgSessLiveMin=r(L["session_s"]["p50"] / 60, 1),
@@ -58,6 +60,8 @@ M.update(SvBoot=r(S["vm_boot_s"]["p50"], 2), AgBoot=r(L["vm_boot_s"]["p50"], 2),
 M.update(SvPeakTyp=r(S["peak_over_mean"]["p50"], 1), SvPeakTypMax=r(S["peak_over_mean"]["max"], 1),
          AgPeakTyp=r(P["peak_over_typical"]["p50"]), AgPeakTypMax=r(P["peak_over_typical"]["max"]),
          AgCallMemMB=r(P["mem_peak_mb"]["p50"] * MB, 1), SafeOverTyp=r(1024 / P["mem_peak_mb"]["p50"]),
+         SafeOverFloor=r(1024 / L["guest_floor_mb"]["p50"], 1),   # 1 GiB over the guest's idle floor
+         AgGapUnderSave=pct(sum(g < S["snapshot_s"]["p50"] for g in P["gaps"]) / len(P["gaps"])),
          AgSessPeakMB=r(P["session_peak_mb"]["p50"]), SvMemMaxMB=r(S["mem_peak_mb"]["max"]),
          SvMemMedMB=r(S["mem_peak_mb"]["p50"]), GuestFloorMB=r(L["guest_floor_mb"]["p50"] * MB),
          LiveRSSMax=r(max(max(s["vmm_rss_kb"] for s in t["samples"]) for t in D.live_sessions()) / 1024))
@@ -65,6 +69,8 @@ for c, tag in ((128, "A"), (256, "B"), (512, "C"), (1024, "D")):     # fixed mem
     M[f"Cap{tag}Fail"] = pct(MC[c]["fail_frac"])
     M[f"Cap{tag}FailN"] = r(MC[c]["fail"])
 M.update(CapCalls=r(MC[128]["calls"]))
+assert MC[1024]["fail"] == 0                              # rerun() relies on the 1 GiB replay failing nothing
+M.update(RerunS=r(D.rerun()["p50"], 1))
 # the timeline session (figures/make_timeline_fig.py)
 import json                                                # noqa: E402
 _t = json.load(open(D.RES / "agent" / "baseline" / "sympy__sympy-19346.r0.json"))

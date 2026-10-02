@@ -278,6 +278,14 @@ def local_policies():
 
 
 @functools.lru_cache(None)
+def rerun():
+    """Measured time to rebuild a session's state without snapshots: boot a fresh microVM and re-run every
+    command of the session in order. This is the wall time of the 1 GiB memory-limit replay (memcap:1024),
+    in which no command failed (see memcap())."""
+    return summ(d["memcap:1024"]["policy_total_s"] for d in replays().values())
+
+
+@functools.lru_cache(None)
 def memcap():
     """E4: every replayed command re-run in one VM under a fixed cgroup memory.max of <cap> MiB. A command
     fails when the OOM killer killed one of its processes (any of the commands) or, for a comparable
@@ -306,8 +314,9 @@ def census():
             cs = [c["census"] for c in r["calls"] if c.get("census")]
             if not cs:
                 continue
+            # minus /etc/resolv.conf, which bench/replay.py writes before every session's first command
             rows.append({"model": _run_of(r["source"]), "instance": r["instance_id"],
-                         "outside": max(c.get("changed_outside_no_pyc", c["changed_outside_testbed"]) for c in cs),
+                         "outside": max(0, max(c.get("changed_outside_no_pyc", c["changed_outside_testbed"]) for c in cs) - 1),
                          "tmp": max(c["tmp_entries"] for c in cs),
                          "home_growth": cs[-1]["home_entries"] - cs[0]["home_entries"],
                          "procs": max(c["leftover_procs"] for c in cs)})

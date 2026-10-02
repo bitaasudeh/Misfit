@@ -28,6 +28,17 @@ one owner & the platform & model server, harness, sandbox, three timers &
 \label{tab:contract}
 \end{table*}
 
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/gaps.pdf}
+\caption{What each mechanism would replace (gray) and the operation it would use
+(teal), measured on our host. M1: re-running a session in a fresh microVM, and
+restoring a snapshot; M3: a step's model decoding, while the sandbox idles, and
+resuming a snapshot; M4: the median prefill with the context evicted (8
+sessions) and cached (4 sessions); M2: the smallest tested limit that fails no
+command, and the guest's memory between commands.}
+\label{fig:gaps}
+\end{figure}
+
 \paragraph{Why today's fixes fall short.} Each fix repairs one clause for one
 owner. Serverless agent systems keep only the
 repository~\cite{tokal2025agentx,kollorath2026fame}, per-call
@@ -46,7 +57,8 @@ as one object that bundles the sandbox, the session's context on the model
 server and its place in the harness's loop. The session, not the call, is then
 scheduled, sized, versioned and torn down, through the four mechanisms below.
 We have not built them yet, so for each we give the measured costs that
-motivate it.
+motivate it; \cref{fig:gaps} sets the operation each would use against what it
+would replace.
 
 \emph{M1, versioned state.} Snapshot the session's memory and disk,
 copy-on-write, after each command. The session then keeps its whole environment,
@@ -54,13 +66,17 @@ which stateless execution lost in \cref{sec:state}, and can return to any earlie
 command to retry a failed step or try another path~\cite{dong2026deltabox}. Our
 reset policy measured the cost of such a return: restoring a microVM snapshot
 took \ResetRestoreMs\,ms and reverting its copy-on-write disk \ResetRevertMs\,ms.
+Without versions, rebuilding the session means re-running its commands in a fresh
+microVM, which took \RerunS\,s at the median in our 1\,GiB replays
+(\cref{fig:gaps}a).
 
 \emph{M2, elastic memory.} Give each session a memory envelope, a floor
 between commands that grows for the command that needs it (ballooning,
 hot-plug or a cgroup limit) and shrinks after. Of the fixed sizes we tested,
 only 1\,GiB fails no command (\cref{sec:memory}), and the provider pays for it
 whether it is used or not, while the guest OS uses only
-\GuestFloorMB\,MB between commands (median over live sessions).
+\GuestFloorMB\,MB between commands (median over live sessions,
+\cref{fig:gaps}b).
 
 \emph{M3, suspension while the model thinks.} Replace the three timers with one
 that knows the session's phase (model decoding, command running, waiting for
@@ -68,11 +84,11 @@ the user). Snapshot the sandbox once the model has decoded for an idle period th
 the platform sets, and restore it when the next command arrives. On our host, saving a microVM's memory took
 \SnapSave\,s and resuming from it \SnapRestoreMs\,ms, while the live model
 decoded for \AgDecode\,s before each command and the frontier models' commands
-were \AgGap\,s apart.
+were \AgGap\,s apart (\cref{fig:gaps}a).
 
 \emph{M4, joint residency.} Move the sandbox and the GPU context together, so a
 suspended session's KV cache goes to host DRAM instead of being dropped and
 streams back while the sandbox restores, as serving systems already keep or
 offload KV caches across a tool call~\cite{abhyankar2024infercept,li2025continuum}.
 With context evicted, the median prefill rose from \LatFour\,s to \LatEight\,s
-at eight sessions (\cref{sec:gpu}).
+at eight sessions (\cref{sec:gpu}, \cref{fig:gaps}a).
