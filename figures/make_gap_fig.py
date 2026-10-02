@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Figure 6: what each session mechanism would replace, all measured on our host (no model, no simulation).
+"""Figure 5: what each session mechanism would replace, built or estimated from operations measured on our host
+(no model, no simulation).
 (a) time: M1 undo by re-running the session (memcap:1024 replay wall time) vs restoring a snapshot (reset
-policy); M3 the sandbox idles while the model decodes a step (live) vs saving and then resuming a snapshot
-(function microVMs); M4 (built, KV half) median prefill of the 8-session replay without and with vLLM's CPU KV
-offloading (results/e6b_reset.jsonl, results/m4_offload.jsonl).
+policy); M3 how long the sandbox holds its memory per step: while the model decodes the step (live) vs while
+saving and then resuming a snapshot (function microVMs); M4 (built, KV half) median prefill of the 8-session
+replay without and with vLLM's CPU KV offloading (results/e6b_reset.jsonl, results/m4_offload.jsonl).
 (b) memory: M2 the fixed limit that fails no command (1 GiB) vs the guest's memory between commands.
-Gray hatched = today; teal = with the mechanism, solid where we built it (M1, M4's KV half) and dotted where
-it is not built (M2, M3) and the bar is the measured cost of the operation it would use."""
+Gray hatched = today; teal = with the mechanism, solid where we built it (M1, M4's KV half) and dotted
+("estimated") where it is not built (M2, M3) and the bar is the measured cost of the operation it would use."""
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from matplotlib.transforms import blended_transform_factory
@@ -31,9 +32,9 @@ def bars(ax, xs, vals, styles, floor):
 ax = fig.add_subplot(gs[0])
 M1, M4 = D.m1_versioned(), D.m4_offload()
 groups = [("M1\nversions", M1["rerun_s"]["p50"], M1["restore_s"]["p50"], BUILT),          # re-run vs restore
-          ("M3\nsuspension", L["step_llm_s"]["p50"],                                       # decode vs save + resume
+          ("M3\nmemory held", L["step_llm_s"]["p50"],                                      # decode vs save + resume
            S["snapshot_s"]["p50"] + S["restore_s"]["p50"], NOT_BUILT),
-          ("M4\nKV in DRAM", M4["base"]["lat_s"]["p50"],                                   # 8-session prefill without
+          ("M4\nKV half", M4["base"]["lat_s"]["p50"],                                      # 8-session prefill without
            M4["offload"]["lat_s"]["p50"], BUILT)]                                          # vs with vLLM CPU KV offloading
 FLOOR, DX = 4e-3, 1.15                       # DX: today bar to mechanism bar, room for the label of a short bar
 tr = blended_transform_factory(ax.transData, ax.transAxes)
@@ -52,7 +53,7 @@ chart_axes(ax, grid="y")
 ax.tick_params(axis="x", length=0, pad=2)
 log_ticks(ax, "y", [1e-2, 1e-1, 1, 10], seconds)
 key = lambda st_, lab: Patch(facecolor=st_["fc"], hatch=st_["hatch"], edgecolor=EDGE, lw=0.6, alpha=ALPHA, label=lab)
-ax.legend(handles=[key(TODAY, "today"), key(BUILT, "built"), key(NOT_BUILT, "not built")],
+ax.legend(handles=[key(TODAY, "today"), key(BUILT, "built"), key(NOT_BUILT, "estimated")],
           ncol=3, loc="lower right", bbox_to_anchor=(1.0, 1.06), frameon=False, borderaxespad=0.0, borderpad=0.0,
           handlelength=1.4, handleheight=1.0, handletextpad=0.35, columnspacing=0.8,
           prop=R.copy().__class__(fname=R.get_file(), size=SIZE["note"]))

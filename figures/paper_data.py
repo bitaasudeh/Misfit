@@ -263,7 +263,7 @@ def local_policies():
     same definition of a broken call as policies()."""
     by = collections.defaultdict(dict)
     for r in jsonl(RES / "replay.jsonl"):
-        if r.get("source") == "local-qwen3-4b":
+        if r.get("source") in ("local-qwen3-4b", None):     # astropy-8707's record predates the source field
             by[r["instance_id"]][r["policy"]] = r
     rate = {}
     for p in ("fresh", "fresh_extstate", "reset"):

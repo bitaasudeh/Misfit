@@ -46,7 +46,8 @@ in-process isolation (V8 isolates, WebAssembly), which suits single-language
 functions rather than shell commands; \cref{sec:practice} still surveys it.},
 because each clause is a promise about what the
 OS and its sandbox manage for a call, namely its lifetime, state, memory,
-start-up and owner. We study it on the sandbox both worlds already share.
+start-up and owner. By the OS we mean every layer below the harness, from the
+host kernel to the sandbox service and the model server. We study it on the sandbox both worlds already share.
 Firecracker microVMs~\cite{agache2020firecracker} isolate AWS Lambda
 functions~\cite{aws2022security,aws2026snapstart} and Fly.io
 machines~\cite{flyio2026architecture}. The same microVMs
@@ -54,7 +55,7 @@ isolate agent sessions in Amazon Bedrock AgentCore~\cite{aws2026agentcore}, AWS
 Lambda MicroVMs~\cite{aws2026lambdamicrovms}, E2B~\cite{e2b2026infra} and Vercel
 Sandbox~\cite{vercel2026sandbox}, and serverless agent systems run their tools as
 Lambda functions~\cite{tokal2025agentx,kollorath2026fame}. We therefore run a
-representative serverless workload and a representative agentic workload in the
+serverless workload and an agentic workload in the
 same Firecracker microVM, so any difference comes from the workload, not the
 sandbox. The serverless workload is \NumFn{} functions from FunctionBench and
 vSwarm~\cite{kim2019functionbench,vswarm2026github}. The agentic workload
@@ -66,9 +67,10 @@ clause by clause, whether the contract holds.
 
 The sandbox fits agents as well as it fits functions. The same microVM boots in
 \AgBoot{}\,s for both, and a tool call is even shorter than a function call
-(\AgExecMs\,ms against \SvExecMs\,ms at the median, \cref{fig:char}a). The
-serverless contract, however, does not hold for agents. Each of its five clauses
-breaks.
+(\AgExecMs\,ms against \SvExecMs\,ms for a warm function call at the median,
+\cref{fig:char}a). The serverless contract, however, does not fit agents. C1
+and C2 break agents' commands, and C3 to C5 hold only at a cost in memory, GPU
+cache hits or coordination.
 \textbf{C1, short and standalone.} A tool call is one of \AgStepsPub{} dependent
 steps in a session (median), and the sandbox idles \AgIdle\% of the session while the
 model writes the next command.
@@ -76,11 +78,13 @@ model writes the next command.
 repository, so stateless execution breaks \BrokenFreshLo--\BrokenFreshHi\% of a
 frontier model's tool calls, and \BrokenWsLo--\BrokenWsHi\% even with the
 repository and \texttt{/tmp} restored.
-\textbf{C3, one size.} A session's commands are different programs, and its
-largest command peaks at \AgPeakTyp$\times$ the memory of its median one.
-\textbf{C4, one cold start.} The GPU adds a second cold start. On our 8\,GB GPU,
-cache hits fall from \HitTwo\% to \HitEight\% of prompt tokens as concurrent
-sessions grow from two to eight and their contexts outgrow the GPU's KV cache.
+\textbf{C3, one size.} A session's commands are different programs, so the one
+size that fails none of them, \CapDMB\,MB, reserves \SafeOverFloor$\times$ what
+the guest OS holds between commands.
+\textbf{C4, one cold start.} The GPU adds a second cold start, as other sessions
+evict a session's context between steps. On our 8\,GB GPU, cache hits fall from
+\HitTwo\% to \HitEight\% of prompt tokens as concurrent sessions grow from two to
+eight and their contexts outgrow the GPU's key--value (KV) cache.
 \textbf{C5, one owner.} The model server, the harness and the sandbox each keep
 their own idle timer.
 
@@ -90,7 +94,8 @@ similarity~\cite{dougherty2026agentic}, we urge rethinking serverless for agenti
 AI by moving from the function abstraction to the \emph{agent session}
 abstraction. We outline four session mechanisms (versioned state,
 elastic memory, suspension while the model thinks, and joint residency of the
-sandbox and the GPU context), each motivated by a cost we measured.
+sandbox and the GPU context), each motivated by a time or memory cost we
+measured.
 Our contributions are:
 \begin{itemize}\itemsep1pt
 \item \textbf{Analysis} (\cref{sec:practice}) surveys \NumSurvey{}
@@ -98,9 +103,10 @@ serverless and agent systems, which use the same isolation technologies under
 different lifecycle contracts;
 \item \textbf{Characterization} (\cref{sec:char}) measures serverless
 functions and agent tool calls side by side in the same microVM, showing how each
-of the five clauses breaks for agents and measuring four of the breaks;
+of the five clauses fails agents and measuring four of the failures;
 \item \textbf{Direction} (\cref{sec:contract}) proposes the
 session, not the function, as the unit the OS and runtime manage, four
-mechanisms that realize it, and a build of the first and half of the fourth.
+mechanisms that realize it, and prototypes of versioned state and of the
+KV-cache half of joint residency.
 \end{itemize}
 We will release our framework, data and scripts.

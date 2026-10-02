@@ -53,6 +53,7 @@ M.update(SvBoot=r(S["vm_boot_s"]["p50"], 2), AgBoot=r(L["vm_boot_s"]["p50"], 2),
          AgBusy=pct(1 - L["sandbox_idle"]["p50"]),
          AgStepsPub=r(P["steps"]["p50"]), AgStepsPubMax=r(P["steps"]["max"]), AgStepsLive=r(L["steps_per_session"]["p50"]),
          AgSessMin=r(P["span_s"]["p50"] / 60, 1), AgSessMaxMin=r(P["span_s"]["max"] / 60),
+         AgSessOverLimit=r(sum(s["ts"][-1] - s["ts"][0] > 900 for s in P["per_session"])),   # past Lambda's 15 min
          AgSessLiveMin=r(L["session_s"]["p50"] / 60, 1),
          AgPromptTok=r(L["prompt_tokens"]["p50"]), AgPromptTokMax=r(L["prompt_tokens"]["max"]),
          AgCacheHit=pct(L["cache_hit"]["p50"]))
@@ -129,7 +130,8 @@ if _m4["base"] and _m4["offload"]:
              MFourBaseHit=pct(_m4["base"]["hit"]), MFourOffHit=pct(_m4["offload"]["hit"]),
              MFourSpeedup=r(_m4["base"]["lat_s"]["p50"] / _m4["offload"]["lat_s"]["p50"]),
              MFourBaseKV=_kv_tokens("vllm_e6b_reset.log"), MFourOffKV=_kv_tokens("vllm_offload.log"),
-             MFourTurns=r(_m4["offload"]["turns"]), MFourOffGiB="32", MFourOffGB=r(32 * 2**30 / 1e9, 1))
+             MFourTurns=r(_m4["offload"]["turns"]), MFourOffGiB="32", MFourOffGB=r(32 * 2**30 / 1e9, 1),
+             MFourOffPerSessGB=r(32 * 2**30 / 1e9 / 8, 1))                                   # per session of 8
 # ------------------------------------------------------------------ M1 measured: versions after every command
 _m1 = D.m1_versioned()
 if _m1 and _m1["undo_n"]:

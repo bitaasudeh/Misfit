@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Figure 4: GPU prefix-cache hits as more live agent sessions share one GPU (E6b, measured on vLLM),
-with the median prefill time printed above each bar.
+"""Figure 4: the share of prompt tokens that hit the GPU prefix cache as more live agent sessions share one GPU
+(E6b, measured on vLLM), with the median time to first token (including waiting for the GPU) printed above each bar.
 Print-first (paper_style): one y-axis, bars hatched so print keeps them apart."""
 import matplotlib.pyplot as plt
 
@@ -20,7 +20,9 @@ for i, n in enumerate(ns):
 ax.set_xticks(range(len(ns))); ax.set_xticklabels([str(n) for n in ns])
 ax.set_ylim(0, 128); ax.set_yticks([0, 50, 100])
 chart_axes(ax, grid="y")
-titles(ax, x="sessions sharing one GPU", y="cache hits (%)")
+# two lines: on one line (70 pt) the label outruns the 54 pt axis and leaves the canvas, and fit() cannot see it,
+# since matplotlib ignores a y label's height when it lays out the figure
+titles(ax, x="sessions sharing one GPU", y="prompt tokens\nhit (%)")
 
 fit(fig, gs)
 save(fig, D.ROOT / "figures" / "lifecycle.pdf")
