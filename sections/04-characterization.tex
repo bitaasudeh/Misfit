@@ -1,3 +1,4 @@
+\vspace{-2mm}
 \section{Same Sandbox, Different Contract}
 \label{sec:char}
 
@@ -44,6 +45,7 @@ control run. We count only the \NumPubComparable{} commands whose control
 output matches the output in the published run (ignoring digits such as
 timings), so that every difference comes from the policy and none from replay.
 
+\vspace{-2mm}
 \subsection{A short call inside a long session}
 \label{sec:time}
 
@@ -75,6 +77,7 @@ for \TLBusy\% of the \TLMin{} minutes, and the microVM's host memory grows to
 \includegraphics[width=\columnwidth]{figures/lifecycle.pdf}
 \caption{Cold starts (a) and GPU cache hits (b).}
 \label{fig:lifecycle}
+\vspace{-3mm}
 \end{figure}
 
 \begin{figure}[t]\centering
@@ -88,6 +91,7 @@ Other agent characterizations report the same idleness~\cite{kondrashov2026rethi
 \insight{1}{A tool call is one turn of a dependent loop, and the sandbox idles
 \AgIdle\% of the session while holding its memory.}
 
+\vspace{-2mm}
 \subsection{Same cold-start rate, different cold start}
 \label{sec:lifecycle}
 
@@ -110,6 +114,7 @@ tearing sandboxes down after each call, with snapshots, raises total cost
 Yet a TTL that never expires holds the microVM through every pause in which the
 model thinks.
 
+\vspace{-2mm}
 \subsection{Agent state is the whole sandbox}
 \label{sec:state}
 
@@ -143,6 +148,7 @@ session.
 \insight{2}{Agent state is the whole sandbox, so one sandbox per session is the
 only safe unit, and a cold start loses the session.}
 
+\vspace{-2mm}
 \subsection{One memory size fits no session}
 \label{sec:memory}
 
@@ -162,6 +168,7 @@ its average~\cite{zheng2026agentcgroup} and one session's sandbox reaching
 \insight{3}{Agent memory is bursty, so a fixed size either breaks calls or
 reserves memory that sits idle outside rare peak calls.}
 
+\vspace{-2mm}
 \subsection{GPU context is a second cold start}
 \label{sec:gpu}
 
@@ -181,6 +188,7 @@ datacenter GPUs, Yuan et al.\ measure hits collapsing to
 
 \insight{4}{An agent session starts cold twice, in the sandbox and on the GPU.}
 
+\vspace{-2mm}
 \subsection{Three owners, three timers}
 \label{sec:owners}
 

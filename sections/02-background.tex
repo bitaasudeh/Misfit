@@ -1,3 +1,4 @@
+\vspace{-2mm}
 \section{Background}
 \label{sec:background}
 
@@ -13,6 +14,7 @@ the client gets the reply~\step{5}. The provider keeps the sandbox warm
 for minutes and bills per invocation~\cite{jonas2019cloud,shahrad2020serverless}.
 
 %% ------------------------------------------------------------------
+\vspace{-2mm}
 \subsection{Agentic AI}
 \label{sec:bg-agentic}
 
@@ -55,13 +57,10 @@ conversation. Indeed, the server reuses the key--value (KV) cache of its prefix
 instead of recomputing it; hosted APIs expire this prompt cache after
 minutes~\cite{anthropic2026caching}.
 
-\paragraph{Execution characteristics.} Unlike traditional request\slash response
-services, such as web servers, key--value stores and serverless functions, agentic workloads are long-running and multi-step, alternate
-between LLM inference and tool execution, spend much of their time
-waiting on external calls, carry state between steps, and have
-unpredictable, input-dependent control flow and resource demands.
-\Cref{sec:char} measures each of these traits against the serverless
-contract, on the same sandbox.
+\paragraph{Execution characteristics.} Unlike request\slash response services
+such as web servers, agentic workloads have unpredictable, input-dependent
+control flow; \cref{sec:char} measures their other traits against the
+serverless contract.
 
 \begin{table*}[t]\centering\scriptsize
 \setlength{\tabcolsep}{4pt}

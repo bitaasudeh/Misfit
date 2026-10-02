@@ -18,9 +18,12 @@ busy = sum(c["t_end"] - c["t_start"] for c in tc)
 span = tc[-1]["t_end"] - tc[0]["t_start"]
 end = t["t_end"] - t0
 
-fig = plt.figure(figsize=(COL, 1.5))
-gl = fig.add_axes([0.17, 0.66, 0.80, 0.17])        # lanes
-gm = fig.add_axes([0.17, 0.24, 0.80, 0.36], sharex=gl)
+# margins in inches, so the labels keep their size; only the memory panel is shorter
+BOT, MEM, GAP, LANE, TOP = 0.36, 0.40, 0.09, 0.255, 0.255
+FH = BOT + MEM + GAP + LANE + TOP
+fig = plt.figure(figsize=(COL, FH))
+gl = fig.add_axes([0.17, (BOT + MEM + GAP) / FH, 0.80, LANE / FH])        # lanes
+gm = fig.add_axes([0.17, BOT / FH, 0.80, MEM / FH], sharex=gl)
 
 for c in mc:
     gl.barh(1, c["t_end"] - c["t_start"], left=c["t_start"] - t0, height=0.62, color=GPU, alpha=0.55, edgecolor="none")
@@ -45,7 +48,7 @@ gm.plot(ts, gu, color=EDGE, lw=1.0, ls=DASH, zorder=4)
 gm.set_xlim(0, end); gm.set_ylim(0, 420)
 gm.set_xticks(list(range(0, int(end) + 1, 100))); gm.set_yticks([0, 200, 400])
 chart_axes(gm, grid="y")
-note(gm, end * 0.98, rss[-1] + 18, "host memory held by the microVM", AG, ha="right", va="bottom", fp=SB)
+note(gm, end * 0.98, rss[-1] + 18, "host memory held by the microVM", AG, ha="right", va="bottom", fp=SB, bg=True)
 note(gm, end * 0.98, gu[-1] - 22, "memory in use in the guest", EDGE, ha="right", va="top", fp=SB, bg=True)
 titles(gm, x="time in session (s)", y="memory (MB)")
 save(fig, D.ROOT / "figures" / "timeline.pdf")

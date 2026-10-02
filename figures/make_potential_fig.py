@@ -14,7 +14,7 @@ from paper_style import (FULL, SIZE, INK, MID, LIGHT, DASH, AG, OURS, BAD, BASE,
 
 WM, WS, WK, WR, WC = D.whatif_memory(), D.whatif_suspend(), D.whatif_kv(), D.whatif_rollback(), D.whatif_coldstart()
 H = D.host()
-fig = plt.figure(figsize=(FULL, 1.48))
+fig = plt.figure(figsize=(FULL, 1.30))
 gs = fig.add_gridspec(1, 4, width_ratios=[0.85, 1.0, 1.0, 1.3], wspace=0.55, left=0.0, right=1.0, bottom=0.0, top=1.0)
 
 

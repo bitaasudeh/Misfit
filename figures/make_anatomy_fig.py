@@ -17,7 +17,7 @@ import paper_data as D
 from paper_style import FULL, R, M, SB, INK, DARK
 
 L = D.live()
-W, H, Y0 = 700.0, 172.0, 0.0                          # one unit is 0.01 in
+W, H, Y0 = 700.0, 166.0, 0.0                          # one unit is 0.01 in
 FS = {"title": 7.4, "region": 6.4, "name": 7.0, "item": 6.6, "num": 6.4}
 LH = 9.6
 
@@ -87,17 +87,17 @@ def arrow(p0, p1, both=False):
 
 
 # ---------------------------------------------------------------- (a) serverless function
-t(0, 165, "(a) Serverless function, one owner", FS["title"], SB, ha="left")
-comp(0, 104, 66, 140, "Client")
-region(82, 94, 700, 156, "cloud provider", "keep-alive timer", CLOUD)
-comp(98, 104, 196, 140, "Front end", ec=CLOUD[1])
-microvm(232, 100, 580, 144, "Firecracker microVM", ["guest kernel", "language runtime", "function code"])
-comp(616, 104, 692, 140, "Storage", ec=CLOUD[1])
-arrow((66, 130), (98, 130)); num(90, 138.5, 1)
-arrow((196, 122), (240, 122)); num(214, 131, 2)
-num(572, 126, 3)
-arrow((580, 122), (616, 122), both=True); num(598, 131, 4)
-arrow((98, 112), (66, 112)); num(90, 103.5, 5)
+t(0, 159, "(a) Serverless function, one owner", FS["title"], SB, ha="left")
+comp(0, 98, 66, 134, "Client")
+region(82, 88, 700, 150, "cloud provider", "keep-alive timer", CLOUD)
+comp(98, 98, 196, 134, "Front end", ec=CLOUD[1])
+microvm(232, 94, 580, 138, "Firecracker microVM", ["guest kernel", "language runtime", "function code"])
+comp(616, 98, 692, 134, "Storage", ec=CLOUD[1])
+arrow((66, 124), (98, 124)); num(90, 132.5, 1)
+arrow((196, 116), (240, 116)); num(214, 125, 2)
+num(572, 120, 3)
+arrow((580, 116), (616, 116), both=True); num(598, 125, 4)
+arrow((98, 106), (66, 106)); num(90, 97.5, 5)
 
 # ---------------------------------------------------------------- (b) agent tool call
 t(0, 79, f"(b) Agent tool call, three owners, one of {D.rnd(D.published()['steps']['p50'])} steps per session",
