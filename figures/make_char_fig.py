@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Figure 2: the same sandbox, a different call. (a) time per component of a function invocation and of
-an agent step (median, p10-p90); (b) how long one call runs; (c) memory peak over the typical call, per
+"""Figure 2: the same sandbox, a different call. (a) time per component, a function and an agent side
+by side on each row (median marker, p10-p90 bar); (b) how long one call runs; (c) memory peak over the typical call, per
 function and per agent session; (d) published tool calls broken by a fixed per-call memory size.
 Colours follow paper_style: serverless blue and solid, agents orange and dashed, the model purple."""
 import matplotlib.pyplot as plt
-from matplotlib.transforms import blended_transform_factory
+from matplotlib.lines import Line2D
 
 import paper_data as D
 from paper_style import (FULL, SIZE, INK, MID, LIGHT, DASH, SV, AG, GPU, EDGE, R, SB, chart_axes, titles, panel, note, bar, cdf,
@@ -14,34 +14,34 @@ S, L, P, POL = D.serverless(), D.live(), D.published(), D.policies()
 fig = plt.figure(figsize=(FULL, 1.58))
 gs = fig.add_gridspec(1, 4, width_ratios=[1.5, 1, 1, 1.12], wspace=0.55, left=0.0, right=1.0, bottom=0.0, top=1.0)
 
-# (a) where one call's time goes ------------------------------------------------------------------
+# (a) where the time goes: one row per component, function and agent side by side ------------------
 ax = fig.add_subplot(gs[0])
-groups = [("serverless function", True, [("platform overhead", S["overhead_s"]),
-                                         ("function runs (warm)", S["warm_exec_s"]),
-                                         ("microVM boot (cold)", S["vm_boot_s"])]),
-          ("agent step", False, [("harness", L["step_harness_s"]), ("tool runs", P["exec_s"]),
-                                 ("microVM boot", L["vm_boot_s"]), ("time between calls", P["gap_s"]),
-                                 ("model decodes a step", L["step_llm_s"])])]
-ys, labels, heads, y = [], [], [], 0.0
-for head, filled, rows in groups:
-    heads.append((y, head)); y += 1.0
-    for lab, s in rows:
-        c = SV if filled else (GPU if lab.startswith("model") else AG)
-        ax.plot([s["p10"], s["p90"]], [y, y], color=c, alpha=0.38, lw=3.4, solid_capstyle="butt", zorder=3)
-        ax.plot(s["p50"], y, "o" if filled else "s", ms=3.6, mfc=c, mec=EDGE, mew=0.6, zorder=4)
-        ys.append(y); labels.append(lab); y += 1.0
-    y += 0.7
-ax.set_yticks(ys); ax.set_yticklabels(labels)
-ax.set_ylim(y - 0.6, -0.7)
-ax.set_xscale("log"); ax.set_xlim(1e-4, 60)
+rows = [("platform or harness", S["overhead_s"], L["step_harness_s"]),      # ordered by the agent median
+        ("call runs", S["warm_exec_s"], P["exec_s"]),
+        ("microVM boot (cold)", S["vm_boot_s"], L["vm_boot_s"]),
+        ("time between calls", None, P["gap_s"]),
+        ("model decodes a step", None, L["step_llm_s"])]
+OFF = 0.19                                           # function above, agent below, when a row has both
+for y, (lab, fn, ag) in enumerate(rows):
+    for s_, c, mk, dy in ((fn, SV, "o", -OFF), (ag, AG, "s", OFF)):
+        if s_ is None:
+            continue
+        yy = y + (dy if fn is not None else 0.0)
+        ax.plot([s_["p10"], s_["p90"]], [yy, yy], color=c, alpha=0.35, lw=3.0, solid_capstyle="butt", zorder=3)
+        ax.plot(s_["p50"], yy, mk, ms=3.8, mfc=c, mec=EDGE, mew=0.6, zorder=4)
+ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[0] for r in rows])
+ax.set_ylim(len(rows) - 0.45, -0.55)
+ax.set_xscale("log"); ax.set_xlim(1.5e-4, 60)
 chart_axes(ax, grid="x")
 ax.tick_params(axis="y", length=0, pad=3)
-log_ticks(ax, "x", [1e-3, 1e-1, 10], seconds)
-tr = blended_transform_factory(ax.transAxes, ax.transData)
-for (yy, head), hc in zip(heads, (SV, AG)):
-    ax.text(-0.03, yy, head, transform=tr, fontproperties=SB, fontsize=SIZE["note"], color=hc, ha="right", va="center")
-titles(ax, x="median and p10–p90")
-panel(ax, "a", "time per step", x=-0.7)
+log_ticks(ax, "x", [1e-3, 1e-2, 1e-1, 1, 10], seconds)
+ax.legend(handles=[Line2D([], [], ls="", marker="o", ms=3.8, mfc=SV, mec=EDGE, mew=0.6, label="function, median"),
+                   Line2D([], [], ls="", marker="s", ms=3.8, mfc=AG, mec=EDGE, mew=0.6, label="agent, median"),
+                   Line2D([], [], color=MID, alpha=0.5, lw=3.0, label="p10\u2013p90")],
+          loc="lower left", bbox_to_anchor=(0.035, 0.01), frameon=False, handlelength=1.2, handletextpad=0.4,
+          borderpad=0.15, borderaxespad=0.0, labelspacing=0.12, handleheight=0.5, prop=R.copy().__class__(fname=R.get_file(), size=SIZE["note"]))
+titles(ax, x="time")
+panel(ax, "a", "time per component", x=-0.62)
 
 # (b) how long a call runs ------------------------------------------------------------------------
 ax = fig.add_subplot(gs[1])
