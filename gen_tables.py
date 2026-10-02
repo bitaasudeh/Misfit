@@ -18,7 +18,7 @@ ORDER = [("firecracker", "Firecracker microVM", "hardware VM"),
          ("hyper-v-or-vm", "Hyper-V, other full VM", "hardware VM"),      # or only "virtual machine"
          ("gvisor", "gVisor", "user-space kernel"),
          ("container", "container", "namespaces, cgroups"),
-         ("os-sandbox", "OS sandbox", "syscall filter"),
+         ("os-sandbox", "OS sandbox", "kernel policy"),   # Seatbelt, bubblewrap, Landlock: not only a syscall filter
          ("process", "process", "none"),
          (("v8-isolate", "wasm"), "V8 isolate, Wasm", "runtime"),
          (("unikernel", "other"), "unikernel, other", "varies")]
@@ -28,8 +28,10 @@ SKIP_KEYS = {"kim2019functionbench", "vswarm2026github", "jonas2019cloud",   # b
              "meng2026talaria",                                              # GPU serving without a sandbox,
              "aws2026microvms", "microsoft2026sessions",                     # products listed on the agent side,
              "google2026functions", "google2026sandboxes",                   # inherit Cloud Run / not named,
-             "vhive2026github", "openai2024swebenchverified"}                # counted once, via their papers
-#   (ustiugov2021benchmarking, jimenez2024swebench). SKIP_KEYS drops table rows only; survey.bib keeps every entry.
+             "vhive2026github", "openai2024swebenchverified",                # counted once, via their papers
+             "openhands2026runtime", "sweagent2026docs"}
+#   (ustiugov2021benchmarking, jimenez2024swebench, wang2025openhands, yang2024sweagent).
+#   SKIP_KEYS drops table rows only; survey.bib keeps every entry.
 SKIP_ISO = {"none-or-unspecified"}                         # e.g. LLM-serving papers that run no tools
 # Rows whose sandbox is another platform's: AgentX and FAME run their tools as AWS Lambda functions,
 # and Lambda runs every function in a Firecracker microVM (Lambda's security overview). They keep their

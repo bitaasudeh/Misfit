@@ -85,7 +85,7 @@ def serverless():
     cur = collections.defaultdict(list)
     for r in warm:
         cur[r["fn"]].append(r["svc_mem_current"])
-    ratio = {fn: peak[fn] / st.mean(v) for fn, v in cur.items() if st.mean(v) > 0}
+    ratio = {fn: peak[fn] / st.median(v) for fn, v in cur.items() if st.median(v) > 0}   # same statistic as agents
     per_fn_exec = collections.defaultdict(list)
     for r in warm:
         per_fn_exec[r["fn"]].append(r["exec_s"])

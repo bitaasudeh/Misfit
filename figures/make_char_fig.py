@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Figure 2: the same sandbox, a different call. (a) time per component, a function and an agent side
-by side on each row (median marker, p10-p90 bar); (b) how long one call runs; (c) memory peak over the typical call, per
+by side on each row (median marker, p10-p90 bar); (b) how long one call runs; (c) memory peak over the median call, per
 function and per agent session; (d) published tool calls broken by a fixed per-call memory size.
 Colours follow paper_style: serverless blue and solid, agents orange and dashed, the model purple."""
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 import paper_data as D
-from paper_style import (FULL, SIZE, INK, MID, LIGHT, DASH, SV, AG, SV_INK, AG_INK, GPU, EDGE, R, SB, chart_axes, titles, panel,
+from paper_style import (FULL, SIZE, INK, LIGHT, DASH, SV, AG, SV_INK, AG_INK, GPU, EDGE, R, SB, chart_axes, titles, panel,
                          note, bar, cdf, log_ticks, seconds, fit, save)
 
 S, L, P, POL = D.serverless(), D.live(), D.published(), D.policies()
@@ -56,7 +56,7 @@ note(ax, 1.0, 0.45, "functions", SV_INK, ha="left", fp=SB, bg=True)
 titles(ax, x="execution time", y="CDF")
 panel(ax, "b", "call duration", x=-0.3)
 
-# (c) memory peak over the typical call -------------------------------------------------------------
+# (c) memory peak over the median call --------------------------------------------------------------
 ax = fig.add_subplot(gs[2])
 cdf(ax, S["peak_over_mean_list"], SV)
 cdf(ax, P["ratio"], AG, ls=DASH)
@@ -67,7 +67,7 @@ ax.plot([S["peak_over_mean"]["p50"]], [0.5], "o", ms=3.4, mfc=SV, mec=EDGE, mew=
 ax.plot([P["peak_over_typical"]["p50"]], [0.5], "s", ms=3.4, mfc=AG, mec=EDGE, mew=0.6, zorder=5)
 note(ax, 1.35, 0.4, f"{D.rnd(S['peak_over_mean']['p50'], 1)}×", SV_INK, fp=SB)
 note(ax, 70, 0.4, f"{D.rnd(P['peak_over_typical']['p50'])}×", AG_INK, fp=SB)
-titles(ax, x="memory peak ÷ typical (×)", y="CDF")
+titles(ax, x="memory peak ÷ median (×)", y="CDF")
 panel(ax, "c", "memory peak", x=-0.3)
 
 # (d) a fixed per-call memory size --------------------------------------------------------------------
@@ -81,8 +81,6 @@ for i, b in enumerate(br):
 ax.set_xticks(range(len(caps))); ax.set_xticklabels([D.rnd(c * 1.048576) for c in caps])   # MiB limits in MB
 ax.set_xlim(-0.7, 3.6); ax.set_ylim(0, 3.9); ax.set_yticks([0, 1, 2, 3])
 chart_axes(ax, grid="y")
-note(ax, 2.5, 2.5, f"median call\n{D.rnd(P['mem_peak_mb']['p50'] * 1.048576, 1)} MB",
-     ha="center", va="center", color=MID, bg=True)
 titles(ax, x="per-call limit (MB)", y="calls failed (%)")
 panel(ax, "d", "fixed memory size", x=-0.35)
 

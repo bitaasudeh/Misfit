@@ -14,7 +14,7 @@ gs = fig.add_gridspec(1, 2, width_ratios=[0.85, 1.15], wspace=0.6, left=0.0, rig
 
 # (a) broken calls per policy ------------------------------------------------------------------------
 ax = fig.add_subplot(gs[0])
-pols = [("fresh", "fresh"), ("fresh_extstate", "+ files"), ("reset", "reset")]
+pols = [("fresh", "fresh"), ("fresh_extstate", "fresh\n+files"), ("reset", "reset")]
 STYLE = {"fresh": (BAD, "///"), "fresh_extstate": (AG, "..."), "reset": (GPU, "xxx")}
 for i, (p, _) in enumerate(pols):
     v = 100 * POL["rate"][p]
@@ -48,7 +48,7 @@ if nz:                                               # ...and one label at the b
 note(ax, XL + 1.1, 3.0e3, f"median {C['outside']['p50']:.0f}\nmax {C['outside']['max']:,.0f}", fp=SB)
 ax.plot([XL + 1.6], [5.2e4], "v", ms=2.4, mfc=BAD, mec="none", zorder=5)
 note(ax, XL + 2.6, 5.2e4, f"files left in /tmp ({C['n_tmp']} sessions)", ha="left", va="center")
-titles(ax, x=f"{C['sessions']} sessions, sorted", y="files changed")
+titles(ax, x=f"{C['sessions']} sessions, sorted", y="files outside repo")
 panel(ax, "b", "one shared sandbox", x=-0.3)
 
 fit(fig, gs)

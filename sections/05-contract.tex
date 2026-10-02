@@ -2,16 +2,12 @@
 \section{Proposed Solution}
 \label{sec:contract}\label{sec:potential}
 
-Keeping one sandbox for the whole session, as our control runs and today's agent
-sandbox services do, repairs only C2. The sandbox still idles, a fixed size still fails commands or reserves unused
-memory, the GPU context still goes cold, and three owners still keep three
-timers.
-
+One sandbox per session, as in our control runs and today's agent sandbox
+services, repairs only C2; the other four clauses still break.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/gaps.pdf}
-\caption{What each session mechanism replaces (gray) and the operation it uses
-(teal), measured on our host.}
+\caption{Cost today and with each session mechanism, measured on our host.}
 \label{fig:gaps}
 \end{figure}
 
@@ -20,8 +16,8 @@ owner. Serverless agent systems keep only the agent's
 files~\cite{tokal2025agentx,kollorath2026fame}, per-call
 rollback~\cite{alzayat2023groundhog} discards the agent's work, and a shared
 sandbox~\cite{akkus2018sand} trusts every command (\cref{sec:state}). Stateful
-serverless keeps the state a developer
-declares~\cite{burckhardt2021durable,cloudflare2026durableobjects,bernstein2014orleans,moritz2018ray,sreekanti2020cloudburst,barcelona2019crucial,zhang2020beldi,jia2021boki,shillaker2020faasm},
+serverless, workflows and durable execution keep the state a developer
+declares~\cite{burckhardt2021durable,cloudflare2026durableobjects,aws2026stepfunctions,temporal2026docs,bernstein2014orleans,moritz2018ray,sreekanti2020cloudburst,barcelona2019crucial,zhang2020beldi,jia2021boki,shillaker2020faasm},
 not the file system that model-written commands change, and snapshots and caches
 restore a function's initial state, not a
 session's~\cite{oakes2018sock,du2020catalyzer,ustiugov2021benchmarking,ao2022faasnap,fuerst2021faascache}.
@@ -29,7 +25,7 @@ Agent sandboxes pause~\cite{e2b2026infra,aws2026lambdamicrovms} and research
 systems checkpoint every step~\cite{dong2026deltabox,wu2026crab}, but idle timers
 ignore the model; serving systems keep, offload or reuse KV
 caches~\cite{abhyankar2024infercept,li2025continuum,kang2026thunderagent,gao2024cachedattention,yu2025pensieve,qin2025mooncake}
-and cut the model's cold start~\cite{fu2024serverlessllm} without seeing the
+and cut the time to load a model~\cite{fu2024serverlessllm} without seeing the
 sandbox, and others call for an agent OS~\cite{steinder2026agent}. No layer
 manages the whole session.
 
@@ -40,7 +36,7 @@ as one object that bundles the sandbox, the session's context on the model
 server and its place in the harness's loop. By the OS we mean the host kernel, the
 virtual machine monitor, the sandbox service and the model server; the session
 object lives with the sandbox service, and the harness reports the session's
-phase to it through the tool protocol~\cite{mcp2024}. The session, not the call, is then
+phase to it through MCP~\cite{mcp2024}. The session, not the call, is then
 scheduled, sized, versioned and torn down, through the four mechanisms below.
 We built M1 and the KV half of M4; for the others we give the measured costs
 that motivate them (\cref{fig:gaps}).
@@ -48,8 +44,9 @@ that motivate them (\cref{fig:gaps}).
 \emph{M1, versioned state.} Snapshot the session's memory and disk,
 copy-on-write, after each command, so the session keeps the whole environment
 that stateless execution lost (\cref{sec:state}) and can return to an earlier
-command to retry a step or try another path~\cite{dong2026deltabox}. We built M1
-with Firecracker diff snapshots and a reflink copy of the disk and replayed all
+command to retry a step or try another path, as DeltaBox and Crab
+do~\cite{dong2026deltabox,wu2026crab}. We built M1 with Firecracker diff
+snapshots and a copy-on-write (reflink) copy of the disk and replayed all
 \MOneSess{} sessions. A version took \MOneVersionMs\,ms after each command at the
 median (\MOneVersionPnn\,ms at the 90th percentile) and wrote \MOneDiffMB\,MB.
 Returning to a session's middle command took \MOneRestoreMs\,ms, against
@@ -59,10 +56,10 @@ the next command reproduced in all \MOneRestoreOk{} sessions.
 \emph{M2, elastic memory.} Give each session a memory envelope, a floor
 between commands that grows for the command that needs it (ballooning,
 hot-plug or a cgroup limit) and shrinks after. Of the fixed sizes we tested,
-only 1,074\,MB fails no command (\cref{sec:memory}), and a platform reserves it
-for the whole session, \SafeOverFloor$\times$ the \GuestFloorMB\,MB the guest OS
-uses between commands (median over live sessions, \cref{fig:gaps}b); platforms
-that bill configured memory, as Lambda does, charge for all of it.
+only \CapDMB\,MB fails no command (\cref{sec:memory}), and a platform that
+reserves it for the whole session holds \SafeOverFloor$\times$ the
+\GuestFloorMB\,MB the guest OS uses between commands (median over live sessions,
+\cref{fig:gaps}b).
 
 \emph{M3, suspension while the model thinks.} Replace the three timers with one
 that knows the session's phase (model decoding, command running, waiting for
@@ -77,9 +74,10 @@ not know the phase~\cite{aws2026lambdamicrovms}. Saving a microVM's memory took
 suspended session's KV cache goes to host DRAM instead of being dropped and
 streams back while the sandbox restores, as serving systems already offload KV
 caches across a tool call~\cite{abhyankar2024infercept,li2025continuum}. We built
-the KV half with vLLM's CPU KV offloading (\MFourOffGB\,GB of host DRAM) and
-reran the eight-session replay of \cref{sec:gpu} from an empty cache. The median
-prefill time fell from \MFourBaseLat\,s to \MFourOffLat\,s, as \MFourOffHit\% of
+the KV half with vLLM's existing CPU KV offloading, configured with a
+\MFourOffGB\,GB host-DRAM buffer shared by the eight sessions, and reran the
+eight-session replay of \cref{sec:gpu} from an empty cache. The median TTFT fell
+from \MFourBaseLat\,s to \MFourOffLat\,s, as \MFourOffHit\% of
 prompt tokens came from the GPU or host DRAM instead of \MFourBaseHit\%
 (\cref{fig:gaps}a), although the offload buffers shrank the GPU's KV cache from
 \MFourBaseKV{} to \MFourOffKV{} tokens. Restoring the sandbox while the KV cache

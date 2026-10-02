@@ -68,6 +68,7 @@ M.update(SvPeakTyp=r(S["peak_over_mean"]["p50"], 1), SvPeakTypMax=r(S["peak_over
 for c, tag in ((128, "A"), (256, "B"), (512, "C"), (1024, "D")):     # fixed memory limits (MiB)
     M[f"Cap{tag}Fail"] = pct(MC[c]["fail_frac"])
     M[f"Cap{tag}FailN"] = r(MC[c]["fail"])
+    M[f"Cap{tag}MB"] = r(c * MB)                                      # the same limit in decimal MB
 M.update(CapCalls=r(MC[128]["calls"]))
 assert MC[1024]["fail"] == 0                              # rerun() relies on the 1 GiB replay failing nothing
 M.update(RerunS=r(D.rerun()["p50"], 1))

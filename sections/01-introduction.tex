@@ -15,20 +15,21 @@ policies that cut idle resources and start-up latency~\cite{dougherty2026agentic
 
 We test this claim, quantitatively and qualitatively. Serverless
 platforms\footnote{We focus on Function-as-a-Service (FaaS) and, as related work
-does, call it serverless throughout the paper.} promise the code they run a
-contract with five clauses:
+does, call it serverless throughout the paper.} run code under a contract with
+five clauses:
 \textbf{(C1)} a call runs for a bounded time (at most 15 minutes on AWS
-Lambda~\cite{aws2022security}) and is independent of other calls;
+Lambda~\cite{aws2026quotas}) and is independent of other calls;
 \textbf{(C2)} no state is guaranteed to survive a call, so the application
 stores what it needs elsewhere;
 \textbf{(C3)} every call of a function gets the same memory and CPU, fixed when
 the function is deployed;
-\textbf{(C4)} the only cold start is booting the sandbox; and
+\textbf{(C4)} the only cold start is booting the sandbox and starting the
+function; and
 \textbf{(C5)} one platform owns the whole
 call~\cite{jonas2019cloud,shahrad2020serverless,castro2019rise,hellerstein2019serverless}.
 Each clause lets the operating system (OS) and the runtime take a shortcut.
 Because no call relies on state, the platform discards or reuses a sandbox at
-will and isolation needs no cleanup, a timer decides how long to keep a sandbox
+will, a timer decides how long to keep a sandbox
 warm, sizing is a configuration setting, snapshots hide cold starts, and one
 owner schedules everything. If agents honor this contract, these techniques
 carry over to them. If they do not, the OS and the runtime need new
@@ -72,8 +73,9 @@ breaks.
 steps in a session (median), and the sandbox idles \AgIdle\% of the session while the
 model writes the next command.
 \textbf{C2, no state.} Agents change the whole environment, not only their
-repository, so stateless execution breaks \BrokenFresh\% of tool calls, and
-\BrokenWs\% even with the repository and \texttt{/tmp} restored.
+repository, so stateless execution breaks \BrokenFreshLo--\BrokenFreshHi\% of a
+frontier model's tool calls, and \BrokenWsLo--\BrokenWsHi\% even with the
+repository and \texttt{/tmp} restored.
 \textbf{C3, one size.} A session's commands are different programs, and its
 largest command peaks at \AgPeakTyp$\times$ the memory of its median one.
 \textbf{C4, one cold start.} The GPU adds a second cold start. On our 8\,GB GPU,
@@ -82,11 +84,11 @@ sessions grow from two to eight and their contexts outgrow the GPU's KV cache.
 \textbf{C5, one owner.} The model server, the harness and the sandbox each keep
 their own idle timer.
 
-We show that serverless is a \textbf{misfit} for Agentic AI, and while we
-acknowledge the similarity~\cite{dougherty2026agentic}, we urge rethinking
-serverless for Agentic AI by moving from the function abstraction to the
-inference session abstraction, which we call the \emph{agent session}. We outline
-four session mechanisms (versioned state,
+We show that the serverless function contract is a \textbf{misfit} for agents
+that act through a shell, and while we acknowledge the
+similarity~\cite{dougherty2026agentic}, we urge rethinking serverless for agentic
+AI by moving from the function abstraction to the \emph{agent session}
+abstraction. We outline four session mechanisms (versioned state,
 elastic memory, suspension while the model thinks, and joint residency of the
 sandbox and the GPU context), each motivated by a cost we measured.
 Our contributions are:
@@ -95,10 +97,10 @@ Our contributions are:
 serverless and agent systems, which use the same isolation technologies under
 different lifecycle contracts;
 \item \textbf{Characterization} (\cref{sec:char}) measures serverless
-functions and agent tool calls side by side in the same microVM, showing how and by
-how much each of the five clauses breaks for agents;
+functions and agent tool calls side by side in the same microVM, showing how each
+of the five clauses breaks for agents and measuring four of the breaks;
 \item \textbf{Direction} (\cref{sec:contract}) proposes the
-session, not the function, as the unit the OS and runtime manage, and four
-mechanisms that realize it.
+session, not the function, as the unit the OS and runtime manage, four
+mechanisms that realize it, and a build of the first and half of the fourth.
 \end{itemize}
 We will release our framework, data and scripts.
