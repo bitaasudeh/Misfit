@@ -8,16 +8,17 @@
 \label{fig:char}
 \end{figure*}
 
-\paragraph{Setup.} One host (dual AMD EPYC 9255, 768\,GB DRAM, an RTX~3070 with
+\paragraph{Setup.} One host (dual AMD EPYC 9255, 512\,GB DDR5 DRAM, an RTX~3070 with
 8\,GB, Linux 6.8) runs every workload in a Firecracker v1.16.1 microVM with two
 vCPUs and 4.3\,GB of memory, booted from a Docker image; an init agent runs each command in
-a fresh cgroup and reports its time and memory peak. The serverless workload is
+a fresh cgroup and reports its time and memory peak (cgroup \texttt{memory.peak},
+which includes the page cache). The serverless workload is
 \NumFn{} Python functions from FunctionBench and
 vSwarm~\cite{kim2019functionbench,vswarm2026github}, with code unchanged and
-storage calls redirected to local files, each behind a warm HTTP handler
-(\NumInv{} invocations). We take their invocation times from the public Azure
-Functions trace~\cite{shahrad2020serverless}, recorded in Azure's production
-service across \NumApps{} applications, and replay them on our host. The agent workload has two parts.
+storage calls redirected to local files, each behind an HTTP handler. Each
+function boots cold \NumSvColdPer{} times, serves \NumSvWarmPer{} warm calls and
+is restored once from a snapshot (\NumInv{} invocations). The agent workload has
+two parts.
 \emph{Live sessions} run mini-SWE-agent~\cite{miniswe2026docs} with Qwen3-4B
 (AWQ) on vLLM~\cite{kwon2023efficient}, whose KV cache holds \KVCapTok{} tokens,
 on \NumTasks{} SWE-bench Verified tasks~\cite{openai2024swebenchverified} from
@@ -26,8 +27,8 @@ steps). \emph{Replayed sessions} re-execute, in order and without any model, the
 shell commands that Claude 4.5 Sonnet, GPT-5 mini and GLM-5 issued on the same
 tasks in their published SWE-bench traces (\NumPubSess{} sessions, \NumPubCalls{}
 commands). The small local model rarely changes its environment, so state and
-memory results come from replayed sessions, timing and GPU results from live
-ones.
+memory results come from the replayed sessions and GPU results from the live
+ones; for timing, we name the source of each result.
 
 \paragraph{Serverless policies.} To test whether agent state survives
 serverless execution, we run each replayed session several times. The
@@ -75,7 +76,8 @@ for \TLBusy\% of the \TLMin{} minutes, and the microVM's host memory grows to
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/lifecycle.pdf}
-\caption{Cold starts (a) and GPU cache hits (b).}
+\caption{GPU cache hits as live sessions share one GPU, with the median
+prefill time above each bar.}
 \label{fig:lifecycle}
 \vspace{-3mm}
 \end{figure}
@@ -92,23 +94,22 @@ Other agent characterizations report the same idleness~\cite{kondrashov2026rethi
 \AgIdle\% of the session while holding its memory.}
 
 \vspace{-2mm}
-\subsection{Same cold-start rate, different cold start}
+\subsection{Cold starts are rare but costly}
 \label{sec:lifecycle}
 
-Serverless platforms keep a sandbox warm after each call, for a
-fixed time-to-live (TTL) or for a time learned from a histogram of each application's idle
-times~\cite{shahrad2020serverless}. We apply the same policies with the same
-code to the Azure trace and to the agent sessions. The cold-start rates are
-alike. With a ten-minute TTL, \KASvTenMin\% of function calls and \KAAgTenMin\%
-of replayed tool calls start cold, and the histogram policy gives \KASvHybrid\%
-and \KAAgHybrid\% (\cref{fig:lifecycle}a). For agents even this is generous, since
-\AgGapUnderMin\% of inter-command gaps are under a minute, so with a TTL of
-5 minutes or more only a session's first call starts cold.
+Serverless platforms keep a sandbox warm after each call, for a fixed
+time-to-live (TTL) or for a time learned from each application's idle
+times~\cite{shahrad2020serverless}. Inside an agent session such a timer rarely
+expires. In the frontier models' runs, \AgGapUnderMin\% of the gaps between
+commands are under a minute and the longest is \AgGapMax\,s, so with a TTL of a
+few minutes only a session's first command starts cold.
 
 The cost of a cold start is what differs. A function loses nothing, as it boots
 and starts its runtime in \SvColdCost\,s. An agent's sandbox holds the session,
-so tearing it down means saving its \SnapMemGB\,GB of memory (\SnapSave\,s)
-and restoring it (\SnapRestoreMs\,ms), or losing the session. Aries finds that
+so tearing it down means saving its memory or losing the session. Saving the
+memory of a \SnapMemGB\,GB function microVM, the size of our agent sandboxes,
+took \SnapSave\,s and resuming from it \SnapRestoreMs\,ms (medians over the
+\NumFn{} functions), after which its pages load on first access. Aries finds that
 tearing sandboxes down after each call, with snapshots, raises total cost
 4.9-fold~\cite{kondrashov2026rethinking}.
 Yet a TTL that never expires holds the microVM through every pause in which the
@@ -146,7 +147,7 @@ that reads untrusted input earn no such trust, so a sandbox can serve only one
 session.
 
 \insight{2}{Agent state is the whole sandbox, so one sandbox per session is the
-only safe unit, and a cold start loses the session.}
+only safe unit, and a cold start must save the session or lose it.}
 
 \vspace{-2mm}
 \subsection{One memory size fits no session}
@@ -155,12 +156,13 @@ only safe unit, and a cold start loses the session.}
 A function's memory barely moves, with a peak \SvPeakTyp$\times$ its mean at the
 median, so one configured size fits every call (\cref{fig:char}c). An agent
 session's largest call needs \AgPeakTyp$\times$ the memory of its typical call
-(median over sessions), and \AgPeakTypMax$\times$ in the most extreme session. A
-serverless-style fixed limit must therefore be sized for the rare peak, making
-such an approach limited. A
-128\,MB limit breaks \CapABroken\% of the calls and 256\,MB breaks \CapBBroken\%, with
-\CapAOOM{} and \CapBOOM{} calls killed by the OOM killer (\cref{fig:char}d).
-Only 512\,MB is safe, \SafeOverTyp$\times$ what the typical call uses. Others
+(median over sessions). A serverless-style fixed limit must therefore be sized
+for the rare peak. We rerun every replayed command under a fixed limit and count
+it as failed when the OOM killer kills one of its processes or, for a comparable
+command, its output changes. A 128\,MiB limit fails \CapAFail\% of the
+\CapCalls{} commands and 256\,MiB \CapBFail\%, and even 512\,MiB fails
+\CapCFailN{} of them (\cref{fig:char}d). Only 1\,GiB fails none,
+\SafeOverTyp$\times$ what the typical call uses. Others
 report the same burstiness, with tool-call memory peaking at up to 15.4$\times$
 its average~\cite{zheng2026agentcgroup} and one session's sandbox reaching
 28\,GB~\cite{chang2026llm}.
@@ -182,7 +184,7 @@ isolate prefill. Up to four sessions, \HitFour\% or more of the prompt hits the
 cache and the median prefill takes \LatFour\,s; at six and eight, whose combined
 context is \CtxCapSix{} and \CtxCapEight$\times$ the \KVCapTok-token KV cache,
 hits fall to \HitSix\% and \HitEight\% and the median prefill, printed above each
-bar in \cref{fig:lifecycle}b, rises to \LatSix\,s and \LatEight\,s. On
+bar in \cref{fig:lifecycle}, rises to \LatSix\,s and \LatEight\,s. On
 datacenter GPUs, Yuan et al.\ measure hits collapsing to
 16--26\%~\cite{yuan2026agentic}.
 

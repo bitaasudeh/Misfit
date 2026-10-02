@@ -49,12 +49,13 @@ Sandbox~\cite{vercel2026sandbox}, and serverless agent systems run their tools a
 Lambda functions~\cite{tokal2025agentx,kollorath2026fame}. We therefore run a
 representative serverless workload and a representative agentic workload in the
 same Firecracker microVM, so any difference comes from the workload, not the
-sandbox. The serverless workload is \NumFn{} functions invoked as
-in the Azure Functions trace~\cite{shahrad2020serverless}. The agentic workload
-is coding agents solving SWE-bench Verified tasks~\cite{jimenez2024swebench},
-run live with a local model and replayed from the published traces of
-three frontier models. We apply serverless state and memory policies to both
-and check, clause by clause, whether the contract holds.
+sandbox. The serverless workload is \NumFn{} functions from FunctionBench and
+vSwarm~\cite{kim2019functionbench,vswarm2026github}. The agentic workload
+is coding agents solving SWE-bench Verified
+tasks~\cite{jimenez2024swebench,openai2024swebenchverified}, run live with a
+local model and replayed from the published traces of three frontier models. We
+run the agents' commands under serverless state and memory policies and check,
+clause by clause, whether the contract holds.
 
 The sandbox fits agents as well as it fits functions (\cref{fig:anatomy}). The
 same microVM boots in \AgBoot{}\,s for both, and a tool call is even shorter
@@ -79,9 +80,7 @@ acknowledge the similarity~\cite{dougherty2026agentic}, we urge rethinking
 serverless for Agentic AI by moving from the function abstraction to the
 inference session abstraction. We outline four session mechanisms (versioned state,
 elastic memory, suspension while the model thinks, and joint residency of the
-sandbox and the GPU context) and show on our traces that they remove broken Agentic calls, fit
-\WMDensityPeak$\times$ more sessions per gigabyte and resume sessions
-\CSRatio$\times$ faster.
+sandbox and the GPU context), each motivated by a cost we measured.
 Our contributions are:
 \begin{itemize}\itemsep1pt
 \item \textbf{Analysis} (\cref{sec:practice}) surveys \NumSurvey{}
@@ -91,7 +90,7 @@ different lifecycle contracts;
 functions and agent tool calls side by side in the same microVM, showing how and by
 how much each of the five clauses breaks for agents;
 \item \textbf{Direction} (\cref{sec:contract}) proposes the
-session, not the function, as the unit the OS and runtime manage; four mechanisms that
-realize it; and trace-driven estimates of each one's gain.
+session, not the function, as the unit the OS and runtime manage, and four
+mechanisms that realize it.
 \end{itemize}
 We will release our framework, data and scripts.

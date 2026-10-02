@@ -95,6 +95,8 @@ def serverless():
         "n_vs": len({r["fn"] for r in R if r["fn"].startswith("vs_")}),
         "vm_boot_s": summ(r["vm_boot_s"] for r in cold),
         "runtime_ready_s": summ(r["runtime_ready_s"] for r in cold),
+        "cold_start_s": summ(r["vm_boot_s"] + r["runtime_ready_s"] for r in cold),   # boot + runtime, per run
+        "cold_runs": len(cold), "warm_runs": len(warm), "restore_runs": len(rest),
         "cold_exec_s": summ(r["exec_s"] for r in cold),
         "cold_total_s": summ(r["cold_total_s"] for r in cold),
         "warm_exec": [r["exec_s"] for r in warm],
@@ -253,6 +255,26 @@ def policies():
     return {"agg": {p: dict(a) for p, a in agg.items()}, "rate": rate, "rate_model": rate_model,
             "per_model": {k: dict(a) for k, a in per_model.items()},
             "cost": {k: summ(v) for k, v in costs.items()}}
+
+
+@functools.lru_cache(None)
+def memcap():
+    """E4: every replayed command re-run in one VM under a fixed cgroup memory.max of <cap> MiB. A command
+    fails when the OOM killer killed one of its processes (any of the commands) or, for a comparable
+    command (the control reproduced the published output), when its output changed."""
+    by = replays()
+    out = {}
+    for cap in (128, 256, 512, 1024):
+        n = fail = oom = 0
+        for (model, inst), d in by.items():
+            ok = {c["idx"]: not c["diverged"] for c in d["stateful_census"]["calls"]}
+            for c in d[f"memcap:{cap}"]["calls"]:
+                n += 1
+                killed = (c.get("oom_kills") or 0) > 0
+                oom += killed
+                fail += killed or (ok.get(c["idx"], False) and bool(c["diverged"]))
+        out[cap] = {"calls": n, "fail": fail, "oom": oom, "fail_frac": fail / n}
+    return out
 
 
 @functools.lru_cache(None)

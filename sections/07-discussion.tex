@@ -17,6 +17,6 @@ protocol~\cite{mcp2024}.
 \paragraph{Limitations.} We measure one host, one 8\,GB GPU and one small
 model, whose slow decoding dominates live timing; faster models shorten the gaps
 M3 exploits. Replayed traces show where a broken call diverges, not
-what the agent would do next. Our functions run behind one HTTP handler, the
-Azure invocation times we replay have one-minute resolution, and our estimates
-assume an oracle and no contention.
+what the agent would do next. Our functions run behind one HTTP handler, and we
+have not yet built M1--M4, so we report the costs that motivate them, not their
+gains.
