@@ -9,14 +9,15 @@ decision~\cite{yao2023react,wang2024survey,wang2025openhands}. Because the model
 not a developer, writes each command, the sandbox must isolate it, and cloud
 providers build these sandboxes from serverless machinery; \cref{sec:practice}
 finds the same isolation technologies across \NumSurvey{} serverless and agent
-systems. A recent paper goes further and argues that agentic workflows are
+systems. Dougherty et al.\ go further and argue that agentic workflows are
 serverless applications and should be deployed as such~\cite{dougherty2026agentic}.
 
 We test this claim, quantitatively and qualitatively. Serverless
 platforms\footnote{We focus on Function-as-a-Service (FaaS) and, as related work
 does, call it serverless throughout the paper.} promise the code they run a
 contract with five clauses:
-\textbf{(C1)} a call is short and independent of other calls;
+\textbf{(C1)} a call runs for a bounded time (at most 15 minutes on AWS
+Lambda~\cite{aws2022security}) and is independent of other calls;
 \textbf{(C2)} no state survives a call, unless the application stores it
 elsewhere;
 \textbf{(C3)} every call of a function gets the same memory and CPU, fixed when
@@ -62,13 +63,13 @@ same microVM boots in \AgBoot{}\,s for both, and a tool call is even shorter
 than a function call (\AgExecMs\,ms against \SvExecMs\,ms). The serverless
 contract, however, does not hold for agents. Each of its five clauses breaks.
 \textbf{C1, short and standalone:} a tool call is one of \AgStepsPub{} dependent
-steps in a session, and the sandbox idles \AgIdle\% of the session while the
+steps in a session (median), and the sandbox idles \AgIdle\% of the session while the
 model writes the next command.
 \textbf{C2, no state:} agents change the whole environment, not only their
 files, so stateless calls break \BrokenFresh\% of the time, and \BrokenWs\% even
 with the repository restored.
 \textbf{C3, one size:} a session's largest call needs \AgPeakTyp$\times$ the
-memory of its typical one.
+memory of its median one.
 \textbf{C4, one cold start:} the GPU adds a second cold start, where
 prefix-cache hits fall from \HitFour\% to \HitEight\% as concurrent sessions
 grow from four to eight.

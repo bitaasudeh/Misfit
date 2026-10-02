@@ -100,7 +100,7 @@ arrow((580, 116), (616, 116), both=True); num(598, 125, 4)
 arrow((98, 106), (66, 106)); num(90, 97.5, 5)
 
 # ---------------------------------------------------------------- (b) agent tool call
-t(0, 79, f"(b) Agent tool call, three owners, one of {D.rnd(D.published()['steps']['p50'])} steps per session",
+t(0, 79, f"(b) Agent tool call, three owners, one of {D.rnd(D.published()['steps']['p50'])} steps per session (median)",
   FS["title"], SB, ha="left")
 region(0, 4, 196, 66, "model provider", "cache TTL", MODEL)
 rect(8, 10, 188, 52, ec=MODEL[1])

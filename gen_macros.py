@@ -72,12 +72,19 @@ _tc = [c for c in _t["tool_calls"] if "t_end" in c]
 M.update(TLBusy=r(100 * sum(c["t_end"] - c["t_start"] for c in _tc) / (_tc[-1]["t_end"] - _tc[0]["t_start"]), 1),
          TLCalls=r(len(_tc)), TLMin=r((_t["t_end"] - _t["t_begin"]) / 60, 1),
          TLHostMB=r(max(s["vmm_rss_kb"] for s in _t["samples"]) / 1024 * MB))
+_rss = [(x["t"] - _t["t_begin"], x["vmm_rss_kb"] / 1024 * MB) for x in _t["samples"]]
+_i = next(i for i, (_, v) in enumerate(_rss) if v >= 0.95 * max(v for _, v in _rss))   # 95% of the peak
+M.update(TLHostRiseS=r(_rss[_i][0], 1), TLHostLowMB=r(min(v for _, v in _rss[_i:])))
 
 # ------------------------------------------------------------------ E2/E5: state
 M.update(BrokenFresh=pct(POL["rate"]["fresh"]), BrokenWs=pct(POL["rate"]["fresh_extstate"]),
          BrokenReset=pct(POL["rate"]["reset"]),
          SessFresh=r(POL["agg"]["fresh"]["sessions_broken"]), SessWs=r(POL["agg"]["fresh_extstate"]["sessions_broken"]),
-         SessReset=r(POL["agg"]["reset"]["sessions_broken"]))
+         SessReset=r(POL["agg"]["reset"]["sessions_broken"]),
+         BrokenFreshN=r(POL["agg"]["fresh"]["broken"]), BrokenResetN=r(POL["agg"]["reset"]["broken"]))
+LP = D.local_policies()                                  # the local model's sessions, replayed the same way
+M.update(LocalSess=r(LP["sessions"]), LocalBrokenFresh=pct(LP["rate"]["fresh"]),
+         LocalBrokenWs=pct(LP["rate"]["fresh_extstate"]))
 for p, tag in (("fresh", "Fresh"), ("fresh_extstate", "Ws")):
     vals = [POL["rate_model"][(p, m)] for m in P["models"]]
     M[f"Broken{tag}Lo"] = pct(min(vals), 0); M[f"Broken{tag}Hi"] = pct(max(vals), 0)

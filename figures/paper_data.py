@@ -258,6 +258,26 @@ def policies():
 
 
 @functools.lru_cache(None)
+def local_policies():
+    """The live (local-model) sessions replayed under the same policies (results/replay.jsonl), with the
+    same definition of a broken call as policies()."""
+    by = collections.defaultdict(dict)
+    for r in jsonl(RES / "replay.jsonl"):
+        if r.get("source") == "local-qwen3-4b":
+            by[r["instance_id"]][r["policy"]] = r
+    rate = {}
+    for p in ("fresh", "fresh_extstate", "reset"):
+        n = br = 0
+        for d in by.values():
+            ok = {c["idx"]: not c["diverged"] for c in d["stateful_census"]["calls"]}
+            for c in d[p]["calls"]:
+                if ok.get(c["idx"], False):
+                    n += 1; br += bool(c["diverged"])
+        rate[p] = br / n
+    return {"sessions": len(by), "rate": rate}
+
+
+@functools.lru_cache(None)
 def memcap():
     """E4: every replayed command re-run in one VM under a fixed cgroup memory.max of <cap> MiB. A command
     fails when the OOM killer killed one of its processes (any of the commands) or, for a comparable

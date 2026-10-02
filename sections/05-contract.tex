@@ -13,11 +13,11 @@ would have to manage to serve agents.
 serverless clause & function & agent tool call & the OS should manage \\
 \midrule
 short and standalone & \SvExecMs\,ms, independent & \AgExecMs\,ms, one of
-  \AgStepsPub{} dependent steps; sandbox idle \AgIdle\% & the session's phases (M3) \\
+  \AgStepsPub{} dependent steps (median); sandbox idle \AgIdle\% & the session's phases (M3) \\
 no state & kept externally & \BrokenFresh\% broken if stateless,
   \BrokenWs\% with the repository restored & versioned state (M1) \\
 one size & peak \SvPeakTyp$\times$ mean & peak \AgPeakTyp$\times$
-  the typical call; 128\,MiB fails \CapAFail\% & elastic envelope (M2) \\
+  the median call; 128\,MiB fails \CapAFail\% & elastic envelope (M2) \\
 one cold start & \SvColdCost\,s, nothing lost & session lost or
   saved (\SnapSave\,s); prefill \LatFour$\rightarrow$\LatEight\,s & joint residency (M4) \\
 one owner & the platform & model server, harness, sandbox, three timers &
@@ -55,7 +55,7 @@ command to retry a failed step or try another path~\cite{dong2026deltabox}. Our
 reset policy measured the cost of such a return: restoring a microVM snapshot
 took \ResetRestoreMs\,ms and reverting its copy-on-write disk \ResetRevertMs\,ms.
 
-\emph{M2, elastic memory.} Give each session a memory envelope, a small floor
+\emph{M2, elastic memory.} Give each session a memory envelope, a floor
 between commands that grows for the command that needs it (ballooning,
 hot-plug or a cgroup limit) and shrinks after. Of the fixed sizes we tested,
 only 1\,GiB fails no command (\cref{sec:memory}), and the provider pays for it
@@ -64,8 +64,8 @@ whether it is used or not, while the guest OS uses only
 
 \emph{M3, suspension while the model thinks.} Replace the three timers with one
 that knows the session's phase (model decoding, command running, waiting for
-the user). Snapshot the sandbox when the model's turn runs long and restore it
-when the next command arrives. On our host, saving a microVM's memory took
+the user). Snapshot the sandbox once the model has decoded for an idle period that
+the platform sets, and restore it when the next command arrives. On our host, saving a microVM's memory took
 \SnapSave\,s and resuming from it \SnapRestoreMs\,ms, while the live model
 decoded for \AgDecode\,s before each command and the frontier models' commands
 were \AgGap\,s apart.

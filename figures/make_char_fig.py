@@ -80,7 +80,7 @@ for i, b in enumerate(br):
 ax.set_xticks(range(len(caps))); ax.set_xticklabels([str(c) for c in caps])
 ax.set_xlim(-0.7, 3.6); ax.set_ylim(0, 3.9); ax.set_yticks([0, 1, 2, 3])
 chart_axes(ax, grid="y")
-note(ax, 2.5, 2.5, f"typical call\n{D.rnd(P['mem_peak_mb']['p50'] * 1.048576, 1)} MB",
+note(ax, 2.5, 2.5, f"median call\n{D.rnd(P['mem_peak_mb']['p50'] * 1.048576, 1)} MB",
      ha="center", va="center", color=MID, bg=True)
 titles(ax, x="per-call limit (MiB)", y="calls failed (%)")
 panel(ax, "d", "fixed memory size", x=-0.35)
