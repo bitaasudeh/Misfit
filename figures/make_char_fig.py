@@ -35,12 +35,13 @@ ax.set_xscale("log"); ax.set_xlim(1.5e-4, 60)
 chart_axes(ax, grid="x")
 ax.tick_params(axis="y", length=0, pad=3)
 log_ticks(ax, "x", [1e-3, 1e-2, 1e-1, 1, 10], seconds)
-ax.legend(handles=[Line2D([], [], ls="", marker="o", ms=3.8, mfc=SV, mec=EDGE, mew=0.6, label="function, median"),
-                   Line2D([], [], ls="", marker="s", ms=3.8, mfc=AG, mec=EDGE, mew=0.6, label="agent, median"),
-                   Line2D([], [], color=MID, alpha=0.5, lw=3.0, label="p10\u2013p90")],
-          loc="lower left", bbox_to_anchor=(0.035, 0.01), frameon=False, handlelength=1.2, handletextpad=0.4,
-          borderpad=0.15, borderaxespad=0.0, labelspacing=0.12, handleheight=0.5, prop=R.copy().__class__(fname=R.get_file(), size=SIZE["note"]))
-titles(ax, x="time")
+key = lambda c, mk: (Line2D([], [], color=c, alpha=0.35, lw=3.0, solid_capstyle="butt"),     # bar + marker,
+                     Line2D([], [], ls="", marker=mk, ms=3.8, mfc=c, mec=EDGE, mew=0.6))  # as plotted
+ax.legend(handles=[key(SV, "o"), key(AG, "s")], labels=["function", "agent"], ncol=2,
+          loc="lower right", bbox_to_anchor=(1.0, 1.0), frameon=False, borderaxespad=0.0, borderpad=0.0,
+          handlelength=1.6, handletextpad=0.4, columnspacing=0.9,
+          prop=R.copy().__class__(fname=R.get_file(), size=SIZE["note"]))
+titles(ax, x="time (median, p10\u2013p90)")
 panel(ax, "a", "time per component", x=-0.62)
 
 # (b) how long a call runs ------------------------------------------------------------------------
