@@ -11,7 +11,7 @@ from paper_style import (FULL, SIZE, INK, MID, LIGHT, DASH, SV, AG, SV_INK, AG_I
                          note, bar, cdf, log_ticks, seconds, fit, save)
 
 S, L, P, POL = D.serverless(), D.live(), D.published(), D.policies()
-fig = plt.figure(figsize=(FULL, 1.58))
+fig = plt.figure(figsize=(FULL, 1.30))
 gs = fig.add_gridspec(1, 4, width_ratios=[1.5, 1, 1, 1.12], wspace=0.55, left=0.0, right=1.0, bottom=0.0, top=1.0)
 
 # (a) where the time goes: one row per component, function and agent side by side ------------------
@@ -78,12 +78,12 @@ br = [100 * MC[c]["fail_frac"] for c in caps]
 bar(ax, range(len(caps)), br, 0.58, AG, "///")
 for i, b in enumerate(br):
     note(ax, i, b + 0.1, f"{D.rnd(b, 1)}%" if b else "0", ha="center", va="bottom", fp=SB)
-ax.set_xticks(range(len(caps))); ax.set_xticklabels([str(c) for c in caps])
+ax.set_xticks(range(len(caps))); ax.set_xticklabels([D.rnd(c * 1.048576) for c in caps])   # MiB limits in MB
 ax.set_xlim(-0.7, 3.6); ax.set_ylim(0, 3.9); ax.set_yticks([0, 1, 2, 3])
 chart_axes(ax, grid="y")
 note(ax, 2.5, 2.5, f"median call\n{D.rnd(P['mem_peak_mb']['p50'] * 1.048576, 1)} MB",
      ha="center", va="center", color=MID, bg=True)
-titles(ax, x="per-call limit (MiB)", y="calls failed (%)")
+titles(ax, x="per-call limit (MB)", y="calls failed (%)")
 panel(ax, "d", "fixed memory size", x=-0.35)
 
 fit(fig, gs)

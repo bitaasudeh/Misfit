@@ -79,6 +79,11 @@
 \newcommand{\insight}[2]{\vspace{2pt}\noindent\textbf{Insight #1.} \textit{#2}\vspace{2pt}}
 %% Let a line with a long unbreakable name stretch instead of overflowing
 \setlength{\emergencystretch}{1.5em}
+%% Slightly tighter space around floats so the body fits six pages
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\captionsetup{skip=4pt}
 %% Floats: let a page carry more of them, so figures stay near their text
 \renewcommand{\topfraction}{0.9}\renewcommand{\dbltopfraction}{0.9}
 \renewcommand{\textfraction}{0.07}

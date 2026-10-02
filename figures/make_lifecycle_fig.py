@@ -8,7 +8,7 @@ import paper_data as D
 from paper_style import COL, GPU, SB, chart_axes, titles, note, bar, fit, save
 
 E = D.e6b()
-fig = plt.figure(figsize=(COL, 1.3))
+fig = plt.figure(figsize=(COL, 1.15))
 gs = fig.add_gridspec(1, 1, left=0.0, right=1.0, bottom=0.0, top=1.0)
 
 ax = fig.add_subplot(gs[0])

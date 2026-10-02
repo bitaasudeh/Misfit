@@ -11,4 +11,7 @@ and \texttt{/tmp} restored; a session's largest command peaks at
 \AgPeakTyp$\times$ the memory of its median one; and on an 8\,GB GPU, cache hits
 fall from \HitTwo\% to \HitEight\% of prompt tokens as concurrent sessions grow
 from two to eight. The OS must therefore manage the agent session, not the
-function, and we outline four mechanisms to do so.
+function, and we outline four mechanisms to do so. Two that we built return a
+session to an earlier command in \MOneRestoreMs\,ms instead of \MOneRerunS\,s and
+cut the median prefill time with eight sessions from \MFourBaseLat\,s to
+\MFourOffLat\,s.

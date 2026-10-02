@@ -4,13 +4,11 @@
 
 \Cref{tab:practice} lists the isolation that \NumSurvey{} serverless and agent
 systems report using, from the strongest boundary between tenants to the
-weakest. We collected the systems from the serverless and agent literature and
-from the documentation of commercial platforms, and kept each one whose paper or
-documentation states its isolation, recording that statement (retrieved between
-29 September and 1 October 2026). Each documented offering counts once, so
-Lambda's variants are separate entries. Products and open-source platforms are
-named, research systems, frameworks, benchmarks and characterization studies are
-counted and cited, and bold technologies serve both sides. The technologies are
+weakest. We kept each system from the serverless and agent literature and from
+platform documentation whose paper or documentation states its isolation
+(retrieved 29 September to 1 October 2026), counting each documented offering
+once. Products and open-source platforms are named, other systems are counted
+and cited, and bold technologies serve both sides. The technologies are
 the same on both sides. Besides Firecracker (\cref{sec:intro}), gVisor isolates Cloud Run's
 first-generation instances~\cite{google2026execution} and Modal and GKE's Agent
 Sandbox; light VMs, Hyper-V and containers serve both. Research follows suit, as

@@ -9,7 +9,7 @@ import paper_data as D
 from paper_style import COL, SIZE, INK, MID, LIGHT, AG, BAD, GPU, EDGE, R, SB, chart_axes, titles, panel, note, bar, log_ticks, fit, save
 
 POL, C, P = D.policies(), D.census(), D.published()
-fig = plt.figure(figsize=(COL, 1.6))
+fig = plt.figure(figsize=(COL, 1.42))
 gs = fig.add_gridspec(1, 2, width_ratios=[0.85, 1.15], wspace=0.6, left=0.0, right=1.0, bottom=0.0, top=1.0)
 
 # (a) broken calls per policy ------------------------------------------------------------------------

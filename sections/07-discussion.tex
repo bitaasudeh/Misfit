@@ -3,18 +3,11 @@
 \label{sec:discussion}
 
 \paragraph{Trust and ownership.} The model writes each command after reading
-untrusted content, such as files in the repository, web pages and tool output,
-which can carry injected instructions. Permissions should therefore differ per
-command, yet today's defenses act above the
-OS~\cite{debenedetti2025defeating,shi2025progent,wu2025isolategpt}. The sandbox
-alone cannot run the mechanisms of \cref{sec:potential}, because it does not see whether
-the model is decoding (M3) or hold the KV cache (M4). It needs that information
-from the harness and the model server, either because one provider runs all
-three~\cite{aws2026agentcore} or because the harness passes it through the tool
-protocol~\cite{mcp2024}. M1, M3 and M4 also copy session memory, and with it any
-secrets and random state it holds~\cite{brooker2021uniqueness}, and M4's host
-copy of the KV cache encodes the conversation, which shared KV caches already
-leak across tenants~\cite{wu2025promptpeek}, so these copies need the sandbox's
+untrusted content that can carry injected instructions, so permissions should
+differ per command, yet today's defenses act above the
+OS~\cite{debenedetti2025defeating,shi2025progent,wu2025isolategpt}. Copies of session memory carry its secrets
+and random state~\cite{brooker2021uniqueness}, and host copies of the KV cache
+carry the conversation~\cite{wu2025promptpeek}, so both need the sandbox's
 isolation.
 
 \vspace{-2mm}
@@ -22,9 +15,7 @@ isolation.
 4-billion-parameter model, which decodes for \AgDecode\,s before each command
 (median); faster models shorten the gaps M3 exploits. The model server, the
 harness and the sandbox share that host, so our timings include no network round
-trip between them. We study coding agents on \NumTasks{} SWE-bench tasks, which
-act through a shell; agents with other tools remain to be measured. Replayed
+trip, and we study only coding agents, on \NumTasks{} SWE-bench tasks. Replayed
 traces show where a broken call diverges, not what the agent would do next. Our
-functions run behind one HTTP handler with their default inputs, and we
-have not yet built M1--M4, so we report the costs that motivate them, not their
-gains.
+functions run behind one HTTP handler with their default inputs, and for M2 and
+M3 we report the costs that motivate them, not their gains.

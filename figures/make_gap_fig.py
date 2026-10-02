@@ -2,8 +2,8 @@
 """Figure 6: what each session mechanism would replace, all measured on our host (no model, no simulation).
 (a) time: M1 undo by re-running the session (memcap:1024 replay wall time) vs restoring a snapshot (reset
 policy); M3 the sandbox idles while the model decodes a step (live) vs resuming from a snapshot (function
-microVMs); M4 prefill with the context evicted (8 sessions) vs cached (2 sessions; at 4 the sessions' largest
-prompts already exceed the KV cache).
+microVMs); M4 (built, KV half) median prefill of the 8-session replay without and with vLLM's CPU KV
+offloading (results/e6b_reset.jsonl, results/m4_offload.jsonl).
 (b) memory: M2 the fixed limit that fails no command (1 GiB) vs the guest's memory between commands.
 Gray hatched = today, teal = the operation the mechanism would use."""
 import matplotlib.pyplot as plt
@@ -15,7 +15,7 @@ from paper_style import (COL, SIZE, INK, MID, BASE, OURS, EDGE, ALPHA, R, SB, ch
                          log_ticks, seconds, fit, save)
 
 S, L, POL, E = D.serverless(), D.live(), D.policies(), D.e6b()
-fig = plt.figure(figsize=(COL, 1.42))
+fig = plt.figure(figsize=(COL, 1.18))
 gs = fig.add_gridspec(1, 2, width_ratios=[3.0, 1.15], wspace=0.6, left=0.0, right=1.0, bottom=0.0, top=1.0)
 TODAY, MECH = dict(fc=BASE, hatch="///"), dict(fc=OURS, hatch="")
 
@@ -28,9 +28,10 @@ def bars(ax, xs, vals, styles, floor):
 
 # (a) time ---------------------------------------------------------------------------------------------
 ax = fig.add_subplot(gs[0])
-groups = [("M1 versions", ("re-run", D.rerun()["p50"]), ("restore", POL["cost"][("reset", "start_s")]["p50"])),
+groups = [("M1 versions", ("re-run", D.m1_versioned()["rerun_s"]["p50"]), ("restore", D.m1_versioned()["restore_s"]["p50"])),
           ("M3 suspend", ("decode", L["step_llm_s"]["p50"]), ("resume", S["restore_s"]["p50"])),
-          ("M4 context", ("evicted", E[8]["lat_s"]["p50"]), ("cached", E[2]["lat_s"]["p50"]))]
+          ("M4 context", ("no offload", D.m4_offload()["base"]["lat_s"]["p50"]),         # measured, 8 sessions:
+                          ("offload", D.m4_offload()["offload"]["lat_s"]["p50"]))]       # vLLM CPU KV offloading
 FLOOR = 4e-3
 xs, ticks, labs = [], [], []
 for g, (name, today, mech) in enumerate(groups):
@@ -62,7 +63,7 @@ ax = fig.add_subplot(gs[1])
 MB = 1.048576
 vals = [1024 * MB, L["guest_floor_mb"]["p50"] * MB]                         # MB (decimal)
 bars(ax, [0, 1], vals, [TODAY, MECH], 10)
-note(ax, 0, vals[0] * 1.35, "1 GiB", ha="center", va="bottom", fp=SB)
+note(ax, 0, vals[0] * 1.35, f"{D.rnd(vals[0])} MB", ha="center", va="bottom", fp=SB)
 note(ax, 1, vals[1] * 1.35, f"{D.rnd(vals[1])} MB", ha="center", va="bottom", fp=SB)
 ax.set_xticks([])
 ax.set_xlim(-0.6, 1.6)

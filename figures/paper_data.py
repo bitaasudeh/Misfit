@@ -377,6 +377,44 @@ def e6b():
     return out
 
 
+def _e6_level(r):
+    """Hit rate and prefill latency of one E6b level (turns after the first, as in e6b())."""
+    rows = [x for x in r["rows"] if "error" not in x and x["turn"] > 0]
+    return {"hit": sum(x["cached_tokens"] for x in rows) / sum(x["prompt_tokens"] for x in rows),
+            "lat_s": summ(x["latency_s"] for x in rows), "turns": len(rows),
+            "errors": sum("error" in x for x in r["rows"]), "wall_s": r["wall_s"]}
+
+
+def m4_offload(n=8):
+    """M4 (KV half), measured: the same n-session replay, prefix cache emptied first (--reset), on vLLM without
+    (results/e6b_reset.jsonl) and with CPU KV offloading (results/m4_offload.jsonl, --kv-offloading-size 32)."""
+    out = {}
+    for arm, f in (("base", "e6b_reset.jsonl"), ("offload", "m4_offload.jsonl")):
+        p = RES / f
+        lv = [r for r in jsonl(p) if r["n"] == n] if p.exists() else []
+        out[arm] = _e6_level(lv[-1]) if lv else None
+    return out
+
+
+def m1_versioned():
+    """M1, measured (bench/mechanisms.py m1): a Diff snapshot + disk reflink after every command, and undo to
+    the middle version by restoring it or by re-running the commands in a fresh microVM."""
+    p = RES / "m1_versioned.jsonl"
+    if not p.exists():
+        return None
+    allr = jsonl(p)
+    R = [r for r in allr if "error" not in r]
+    steps = [x for r in R for x in r["steps"]]
+    und = [r for r in R if "undo_restore" in r and "undo_rerun" in r]
+    return {"sessions": len(R), "errors": len(allr) - len(R), "versions": len(steps),
+            "version_s": summ(x["version_s"] for x in steps), "diff_mb": summ(x["diff_bytes"] / 1e6 for x in steps),
+            "full_s": summ(x["full_version_s"] for x in steps if "full_version_s" in x),
+            "undo_n": len(und), "restore_s": summ(r["undo_restore"]["total_s"] for r in und),
+            "rerun_s": summ(r["undo_rerun"]["total_s"] for r in und),
+            "restore_ok": sum(bool(r["undo_restore"]["next_ok"]) for r in und),
+            "rerun_ok": sum(bool(r["undo_rerun"]["next_ok"]) for r in und)}
+
+
 @functools.lru_cache(None)
 def e6_live():
     return json.load(open(RES / "analysis" / "e6.json"))
