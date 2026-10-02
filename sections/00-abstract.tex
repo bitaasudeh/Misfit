@@ -3,11 +3,12 @@ paper argues that agentic workflows are serverless applications. We test this
 claim from an operating-system (OS) view, running \NumFn{} serverless functions
 and coding agents on SWE-bench Verified (live, and replayed from three frontier
 models' published traces) in identical Firecracker microVMs. The sandbox carries
-over: it boots in \AgBoot{}\,s for both, and a tool call runs for \AgExecMs\,ms at
-the median, against \SvExecMs\,ms for a function call. The serverless contract does not. The sandbox idles \AgIdle\% of an agent
-session; stateless execution breaks \BrokenFresh\% of tool calls, and \BrokenWs\%
-even with the repository restored; a session's largest call needs
-\AgPeakTyp$\times$ the memory of its median one; and GPU cache hits fall from
-\HitFour\% to \HitEight\% as sessions grow from four to eight. The OS must
-therefore manage the agent session, not the function, and we outline four
-mechanisms to do so.
+over. It boots in \AgBoot{}\,s for both, and a median tool call runs for
+\AgExecMs\,ms against \SvExecMs\,ms for a function call. The serverless contract
+does not. The sandbox idles \AgIdle\% of an agent session; stateless execution
+breaks \BrokenFresh\% of tool calls, and \BrokenWs\% even with the repository
+and \texttt{/tmp} restored; a session's largest command peaks at
+\AgPeakTyp$\times$ the memory of its median one; and on an 8\,GB GPU, cache hits
+fall from \HitTwo\% to \HitEight\% of prompt tokens as concurrent sessions grow
+from two to eight. The OS must therefore manage the agent session, not the
+function, and we outline four mechanisms to do so.

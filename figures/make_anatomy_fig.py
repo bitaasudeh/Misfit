@@ -14,18 +14,20 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 
 import paper_data as D
-from paper_style import FULL, R, M, SB, INK, DARK
+from paper_style import FULL, R, M, SB, INK, DARK, AG_INK, SV_INK, GPU_INK
 
 L = D.live()
 W, H, Y0 = 700.0, 166.0, 0.0                          # one unit is 0.01 in
-FS = {"title": 7.4, "region": 6.4, "name": 7.0, "item": 6.6, "num": 6.4}
+# the saved PDF is 506.88 pt wide and set at \textwidth (504 pt), so 6.5 pt prints at 6.46 pt (>= 6.4)
+FS = {"title": 7.4, "region": 6.5, "name": 7.0, "item": 6.6, "num": 6.5}
 LH = 9.6
 
-# one tint per owner (fill, edge); the microVM is the same blue in both lanes
-# paper_style's palette: serverless blue, agent orange, model and GPU purple (tints for areas)
-CLOUD = ("#EAF3FC", "#2383E2")
-MODEL = ("#F1EAF7", "#9065B0")
-HOST = ("#FDF1E4", "#D9822B")
+# one tint per owner (fill, edge, text); the microVM is the same blue in both lanes
+# paper_style's palette: serverless blue, agent orange, model and GPU purple (tints for areas); region
+# labels use the darker inks, since the edge colours print at 2.8:1 to 4.3:1 on their tints in grayscale
+CLOUD = ("#EAF3FC", "#2383E2", SV_INK)
+MODEL = ("#F1EAF7", "#9065B0", GPU_INK)
+HOST = ("#FDF1E4", "#D9822B", AG_INK)
 VM = ("#CFE3F8", "#1D63B0")
 STEP = "#1F2937"                                      # step markers, dark slate on every tint
 
@@ -47,10 +49,10 @@ def rect(x0, y0, x1, y1, fc="white", ec=INK, ls="-", lw=0.8, r=3.0, z=2):
 
 def region(x0, y0, x1, y1, owner, timer, tint):
     """An owner: tinted area, name top-left, its own timer top-right."""
-    fc, ec = tint
+    fc, ec, tc = tint
     rect(x0, y0, x1, y1, fc=fc, ec=ec, lw=0.7, r=4, z=1)
-    t(x0 + 6, y1 - 7, owner.upper(), FS["region"], M, ec, ha="left")
-    t(x1 - 6, y1 - 7, timer, FS["region"], R, ec, ha="right")
+    t(x0 + 6, y1 - 7, owner.upper(), FS["region"], M, tc, ha="left")
+    t(x1 - 6, y1 - 7, timer, FS["region"], R, tc, ha="right")
 
 
 def comp(x0, y0, x1, y1, name, sub=None, ec=INK):

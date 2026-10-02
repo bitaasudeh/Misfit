@@ -9,6 +9,7 @@ Print first: reviewers read the paper on paper, often from a black-and-white pri
     so LaTeX never rescales the figure and the text prints at exactly these sizes.
 Fixed meanings (same in every figure): serverless = blue, solid, circles; agent = orange, dashed,
 squares; model and GPU = purple; what we propose = teal; broken or lost = red; a fixed baseline = gray.
+Text in one of these colours uses its darker ink (AG_INK, SV_INK, GPU_INK), so it stays dark in grayscale.
 """
 from __future__ import annotations
 
@@ -34,6 +35,10 @@ GRID, SPINE = "#DEDEDE", "#7A7A7A"
 DASH, DOT = (0, (3.2, 1.6)), (0, (1.0, 1.4))
 # TENURE's chart palette (tenure_style.py): vibrant, with dark edges and hatches for print
 SV, AG, GPU, OURS, BAD, BASE = "#2383E2", "#E9973F", "#9065B0", "#0F7B6C", "#E03E3E", "#9CA3AF"
+# darker inks for TEXT drawn in a palette colour; lines, markers, bars and fills keep the colours above.
+# Measured with pdftoppm -gray: AG text prints at 2.4:1 on white, SV at 4.3:1 and GPU at 3.7:1 on their
+# Figure 1 tints; these inks print at 5.6:1 / 7.3:1 / 5.6:1 on white and 5.0:1 / 6.5:1 / 4.8:1 on the tints.
+AG_INK, SV_INK, GPU_INK = "#A05C12", "#1D63B0", "#7E529F"
 EDGE, ALPHA = "#2D3748", 0.85
 SERVERLESS = dict(color=SV, ls="-", marker="o")
 AGENT = dict(color=AG, ls=DASH, marker="s")
@@ -50,6 +55,9 @@ plt.rcParams.update({
     "legend.frameon": False, "legend.fontsize": SIZE["note"], "lines.linewidth": 1.2,
     "pdf.fonttype": 42, "axes.unicode_minus": False, "savefig.dpi": 300, "hatch.linewidth": 0.5,
     "hatch.color": EDGE,
+    # measure text unhinted, as the PDF sets it: Agg's default hinting misjudges label widths by up to 9 pt,
+    # so fit() and fig_audit saw a different layout from the one printed
+    "text.hinting": "none",
 })
 
 
@@ -118,18 +126,21 @@ def seconds(v) -> str:
     return f"{v * 1e3:g} ms" if v < 0.1 else f"{v:g} s"
 
 
-def fit(fig, gs, pad=0.03, iters=6) -> None:
-    """Pull the panels in until every label lies inside the canvas, so the saved figure has exactly the
-    width it was authored at and LaTeX never shrinks its text (TENURE: never rescale in LaTeX)."""
+def fit(fig, gs, pad=0.03, iters=10) -> None:
+    """Move the panels until every label lies inside the canvas, so the saved figure has exactly the
+    width it was authored at and LaTeX never shrinks its text (TENURE: never rescale in LaTeX).
+    Sideways each edge moves both ways (clamped to the canvas), since a panel title anchored to its axes
+    moves with them and a pull-in alone overshoots, leaving a margin it never takes back. Vertically the
+    panels are only pulled in, which keeps each figure's height as tuned."""
     W, H = fig.get_size_inches()
     for _ in range(iters):
         fig.canvas.draw()
         bb = fig.get_tightbbox(fig.canvas.get_renderer())
-        dl, dr = max(0.0, pad - bb.x0), max(0.0, bb.x1 - (W - pad))
-        db, dt = max(0.0, pad - bb.y0), max(0.0, bb.y1 - (H - pad))
-        if max(dl, dr, db, dt) < 0.002:
+        new = {"left": max(0.0, gs.left + (pad - bb.x0) / W), "right": min(1.0, gs.right - (bb.x1 - (W - pad)) / W),
+               "bottom": gs.bottom + max(0.0, pad - bb.y0) / H, "top": gs.top - max(0.0, bb.y1 - (H - pad)) / H}
+        if max(abs(new[k] - getattr(gs, k)) * (W if k in ("left", "right") else H) for k in new) < 0.002:
             break
-        gs.update(left=gs.left + dl / W, right=gs.right - dr / W, bottom=gs.bottom + db / H, top=gs.top - dt / H)
+        gs.update(**new)
 
 
 def save(fig, path) -> None:

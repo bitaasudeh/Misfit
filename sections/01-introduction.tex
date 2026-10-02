@@ -10,7 +10,8 @@ not a developer, writes each command, the sandbox must isolate it, and cloud
 providers build these sandboxes from serverless machinery; \cref{sec:practice}
 finds the same isolation technologies across \NumSurvey{} serverless and agent
 systems. Dougherty et al.\ go further and argue that agentic workflows are
-serverless applications and should be deployed as such~\cite{dougherty2026agentic}.
+serverless applications and should be deployed as such, with pre-warming
+policies that cut idle resources and start-up latency~\cite{dougherty2026agentic}.
 
 We test this claim, quantitatively and qualitatively. Serverless
 platforms\footnote{We focus on Function-as-a-Service (FaaS) and, as related work
@@ -18,18 +19,20 @@ does, call it serverless throughout the paper.} promise the code they run a
 contract with five clauses:
 \textbf{(C1)} a call runs for a bounded time (at most 15 minutes on AWS
 Lambda~\cite{aws2022security}) and is independent of other calls;
-\textbf{(C2)} no state survives a call, unless the application stores it
-elsewhere;
+\textbf{(C2)} no state is guaranteed to survive a call, so the application
+stores what it needs elsewhere;
 \textbf{(C3)} every call of a function gets the same memory and CPU, fixed when
 the function is deployed;
 \textbf{(C4)} the only cold start is booting the sandbox; and
 \textbf{(C5)} one platform owns the whole
-call~\cite{jonas2019cloud,shahrad2020serverless}.
-Each clause lets the operating system (OS) and the runtime take a shortcut. Each call starts in a
-clean sandbox, so isolation needs no cleanup, a timer decides how long to keep a sandbox warm, sizing is a
-configuration setting, snapshots hide cold starts, and one owner schedules
-everything. If agents honor this contract, these techniques carry over to them.
-If they do not, the OS and the runtime need new abstractions.
+call~\cite{jonas2019cloud,shahrad2020serverless,castro2019rise,hellerstein2019serverless}.
+Each clause lets the operating system (OS) and the runtime take a shortcut.
+Because no call relies on state, the platform discards or reuses a sandbox at
+will and isolation needs no cleanup, a timer decides how long to keep a sandbox
+warm, sizing is a configuration setting, snapshots hide cold starts, and one
+owner schedules everything. If agents honor this contract, these techniques
+carry over to them. If they do not, the OS and the runtime need new
+abstractions.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/anatomy.pdf}
@@ -37,8 +40,10 @@ If they do not, the OS and the runtime need new abstractions.
 \label{fig:anatomy}
 \end{figure*}
 
-We study the question at the OS level\footnote{Language runtimes such as
-WebAssembly are out of scope.}, because each clause is a promise about what the
+We study the question at the OS level\footnote{Our measurements leave out
+in-process isolation (V8 isolates, WebAssembly), which suits single-language
+functions rather than shell commands; \cref{sec:practice} still surveys it.},
+because each clause is a promise about what the
 OS and its sandbox manage for a call, namely its lifetime, state, memory,
 start-up and owner. We study it on the sandbox both worlds already share.
 Firecracker microVMs~\cite{agache2020firecracker} isolate AWS Lambda
@@ -58,34 +63,36 @@ local model and replayed from the published traces of three frontier models. We
 run the agents' commands under serverless state and memory policies and check,
 clause by clause, whether the contract holds.
 
-The sandbox fits agents as well as it fits functions (\cref{fig:anatomy}). The
-same microVM boots in \AgBoot{}\,s for both, and a tool call is even shorter
-than a function call (\AgExecMs\,ms against \SvExecMs\,ms). The serverless
-contract, however, does not hold for agents. Each of its five clauses breaks.
-\textbf{C1, short and standalone:} a tool call is one of \AgStepsPub{} dependent
+The sandbox fits agents as well as it fits functions. The same microVM boots in
+\AgBoot{}\,s for both, and a tool call is even shorter than a function call
+(\AgExecMs\,ms against \SvExecMs\,ms at the median, \cref{fig:char}a). The
+serverless contract, however, does not hold for agents. Each of its five clauses
+breaks.
+\textbf{C1, short and standalone.} A tool call is one of \AgStepsPub{} dependent
 steps in a session (median), and the sandbox idles \AgIdle\% of the session while the
 model writes the next command.
-\textbf{C2, no state:} agents change the whole environment, not only their
-files, so stateless calls break \BrokenFresh\% of the time, and \BrokenWs\% even
-with the repository restored.
-\textbf{C3, one size:} a session's largest call needs \AgPeakTyp$\times$ the
-memory of its median one.
-\textbf{C4, one cold start:} the GPU adds a second cold start, where
-prefix-cache hits fall from \HitFour\% to \HitEight\% as concurrent sessions
-grow from four to eight.
-\textbf{C5, one owner:} the model server, the harness and the sandbox each keep
+\textbf{C2, no state.} Agents change the whole environment, not only their
+repository, so stateless execution breaks \BrokenFresh\% of tool calls, and
+\BrokenWs\% even with the repository and \texttt{/tmp} restored.
+\textbf{C3, one size.} A session's commands are different programs, and its
+largest command peaks at \AgPeakTyp$\times$ the memory of its median one.
+\textbf{C4, one cold start.} The GPU adds a second cold start. On our 8\,GB GPU,
+cache hits fall from \HitTwo\% to \HitEight\% of prompt tokens as concurrent
+sessions grow from two to eight and their contexts outgrow the GPU's KV cache.
+\textbf{C5, one owner.} The model server, the harness and the sandbox each keep
 their own idle timer.
 
 We show that serverless is a \textbf{misfit} for Agentic AI, and while we
 acknowledge the similarity~\cite{dougherty2026agentic}, we urge rethinking
 serverless for Agentic AI by moving from the function abstraction to the
-inference session abstraction. We outline four session mechanisms (versioned state,
+inference session abstraction, which we call the \emph{agent session}. We outline
+four session mechanisms (versioned state,
 elastic memory, suspension while the model thinks, and joint residency of the
 sandbox and the GPU context), each motivated by a cost we measured.
 Our contributions are:
 \begin{itemize}\itemsep1pt
 \item \textbf{Analysis} (\cref{sec:practice}) surveys \NumSurvey{}
-serverless and agent systems, which use the same isolation mechanism under
+serverless and agent systems, which use the same isolation technologies under
 different lifecycle contracts;
 \item \textbf{Characterization} (\cref{sec:char}) measures serverless
 functions and agent tool calls side by side in the same microVM, showing how and by

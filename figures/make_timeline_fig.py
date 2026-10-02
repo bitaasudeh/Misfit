@@ -7,7 +7,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 import paper_data as D
-from paper_style import COL, SIZE, INK, MID, LIGHT, DASH, AG, GPU, EDGE, R, SB, chart_axes, titles, note, save
+from paper_style import COL, SIZE, INK, MID, LIGHT, DASH, AG, AG_INK, GPU, EDGE, R, SB, chart_axes, titles, note, save
 
 SESSION = "sympy__sympy-19346.r0"
 t = json.load(open(D.RES / "agent" / "baseline" / f"{SESSION}.json"))
@@ -48,8 +48,9 @@ gm.plot(ts, gu, color=EDGE, lw=1.0, ls=DASH, zorder=4)
 gm.set_xlim(0, end); gm.set_ylim(0, 420)
 gm.set_xticks(list(range(0, int(end) + 1, 100))); gm.set_yticks([0, 200, 400])
 chart_axes(gm, grid="y")
-note(gm, end * 0.98, rss[-1] + 18, "host memory held by the microVM", AG, ha="right", va="bottom", fp=SB, bg=True)
+note(gm, end * 0.98, rss[-1] + 18, "host memory held by the microVM", AG_INK, ha="right", va="bottom", fp=SB, bg=True)
 note(gm, end * 0.98, gu[-1] - 22, "memory in use in the guest", EDGE, ha="right", va="top", fp=SB, bg=True)
 titles(gm, x="time in session (s)", y="memory (MB)")
+gm.yaxis.label.set_y(0.38)                         # the label is longer than the panel: keep it clear of "sandbox"
 save(fig, D.ROOT / "figures" / "timeline.pdf")
 print("wrote timeline.pdf", f"busy={100 * busy / span:.2f}%")

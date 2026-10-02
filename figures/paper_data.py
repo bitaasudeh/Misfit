@@ -358,8 +358,12 @@ def keepalive():
 # ----------------------------------------------------------------------------- GPU context (E6, E6b)
 @functools.lru_cache(None)
 def e6b():
+    # e6b_reset.jsonl empties the prefix cache before each level (bench/e6b_kvpressure.py --reset). The first
+    # run, e6b.jsonl, let each level inherit the previous level's cached prefixes, which inflated its hits.
+    reset = RES / "e6b_reset.jsonl"
+    src = reset if reset.exists() and {r["n"] for r in jsonl(reset)} >= {1, 2, 4, 6, 8} else RES / "e6b.jsonl"
     out = {}
-    for r in jsonl(RES / "e6b.jsonl"):
+    for r in jsonl(src):
         rows = [x for x in r["rows"] if "error" not in x and x["turn"] > 0]
         first = {}
         for x in r["rows"]:

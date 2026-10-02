@@ -3,18 +3,23 @@
 \label{sec:practice}
 
 \Cref{tab:practice} lists the isolation that \NumSurvey{} serverless and agent
-systems report using in their papers and documentation, from the strongest
-boundary between tenants to the weakest. Products are named, research systems,
-frameworks and benchmarks are counted and cited, and bold technologies serve
-both sides. The technologies are
+systems report using, from the strongest boundary between tenants to the
+weakest. We collected the systems from the serverless and agent literature and
+from the documentation of commercial platforms, and kept each one whose paper or
+documentation states its isolation, recording that statement (retrieved between
+29 September and 1 October 2026). Each documented offering counts once, so
+Lambda's variants are separate entries. Products and open-source platforms are
+named, research systems, frameworks, benchmarks and characterization studies are
+counted and cited, and bold technologies serve both sides. The technologies are
 the same on both sides. Besides Firecracker (\cref{sec:intro}), gVisor isolates Cloud Run's
 first-generation instances~\cite{google2026execution} and Modal and GKE's Agent
 Sandbox; light VMs, Hyper-V and containers serve both. Research follows suit, as
 \NumSvResearchDocker{} of \NumSvResearch{} serverless prototypes and
-\NumAgResearchDocker{} of \NumAgResearch{} agent frameworks, benchmarks and
-research systems run in containers. Only the extremes differ. In-process
+\NumAgResearchDocker{} of \NumAgResearch{} agent frameworks, benchmarks, research
+systems and studies run in containers. Only the extremes differ. In-process
 isolation (V8 isolates, WebAssembly) suits single-language functions rather
-than shell commands, and the OS-level sandboxes (bubblewrap, Seatbelt) that
+than shell commands, so only one agent framework uses it~\cite{langchain2026sandbox},
+and the OS-level sandboxes (bubblewrap, Seatbelt) that
 coding agents apply on a developer's machine have no serverless counterpart.
 
 What differs is the lifecycle around the sandbox. A Lambda function runs at

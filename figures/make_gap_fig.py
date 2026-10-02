@@ -2,7 +2,8 @@
 """Figure 6: what each session mechanism would replace, all measured on our host (no model, no simulation).
 (a) time: M1 undo by re-running the session (memcap:1024 replay wall time) vs restoring a snapshot (reset
 policy); M3 the sandbox idles while the model decodes a step (live) vs resuming from a snapshot (function
-microVMs); M4 prefill with the context evicted (8 sessions) vs cached (4 sessions).
+microVMs); M4 prefill with the context evicted (8 sessions) vs cached (2 sessions; at 4 the sessions' largest
+prompts already exceed the KV cache).
 (b) memory: M2 the fixed limit that fails no command (1 GiB) vs the guest's memory between commands.
 Gray hatched = today, teal = the operation the mechanism would use."""
 import matplotlib.pyplot as plt
@@ -27,9 +28,9 @@ def bars(ax, xs, vals, styles, floor):
 
 # (a) time ---------------------------------------------------------------------------------------------
 ax = fig.add_subplot(gs[0])
-groups = [("M1 undo", ("re-run", D.rerun()["p50"]), ("restore", POL["cost"][("reset", "start_s")]["p50"])),
+groups = [("M1 versions", ("re-run", D.rerun()["p50"]), ("restore", POL["cost"][("reset", "start_s")]["p50"])),
           ("M3 suspend", ("decode", L["step_llm_s"]["p50"]), ("resume", S["restore_s"]["p50"])),
-          ("M4 context", ("evicted", E[8]["lat_s"]["p50"]), ("cached", E[4]["lat_s"]["p50"]))]
+          ("M4 context", ("evicted", E[8]["lat_s"]["p50"]), ("cached", E[2]["lat_s"]["p50"]))]
 FLOOR = 4e-3
 xs, ticks, labs = [], [], []
 for g, (name, today, mech) in enumerate(groups):

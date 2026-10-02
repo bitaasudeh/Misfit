@@ -4,22 +4,26 @@
 
 \Cref{tab:contract} summarizes our findings. For each clause of the serverless
 contract, it compares a function with an agent tool call and lists what the OS
-would have to manage to serve agents.
+would have to manage to serve agents. Keeping one sandbox for the whole session,
+as our control runs and today's agent sandbox services do, repairs only C2. The
+sandbox still idles, a fixed size still fails commands or reserves unused
+memory, the GPU context still goes cold, and three owners still keep three
+timers.
 
 \begin{table*}[t]\centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{0.155\textwidth}p{0.14\textwidth}p{0.47\textwidth}p{0.2\textwidth}@{}}
+\begin{tabular}{@{}p{0.155\textwidth}p{0.14\textwidth}p{0.457\textwidth}p{0.2\textwidth}@{}}
 \toprule
 serverless clause & function & agent tool call & the OS should manage \\
 \midrule
 short and standalone & \SvExecMs\,ms, independent & \AgExecMs\,ms, one of
   \AgStepsPub{} dependent steps (median); sandbox idle \AgIdle\% & the session's phases (M3) \\
 no state & kept externally & \BrokenFresh\% broken if stateless,
-  \BrokenWs\% with the repository restored & versioned state (M1) \\
-one size & peak \SvPeakTyp$\times$ mean & peak \AgPeakTyp$\times$
-  the median call; 128\,MiB fails \CapAFail\% & elastic envelope (M2) \\
-one cold start & \SvColdCost\,s, nothing lost & session lost or
-  saved (\SnapSave\,s); prefill \LatFour$\rightarrow$\LatEight\,s & joint residency (M4) \\
+  \BrokenWs\% with repository and \texttt{/tmp} restored & versioned state (M1) \\
+one size & peak \SvPeakTyp$\times$ mean & largest command \AgPeakTyp$\times$
+  the median one; 128\,MiB fails \CapAFail\% & elastic envelope (M2) \\
+one cold start & \SvColdTotal\,s, nothing lost & session lost or
+  saved (\SnapSave\,s); prefill \LatTwo\,s at 2 sessions, \LatEight\,s at 8 & joint residency (M4) \\
 one owner & the platform & model server, harness, sandbox, three timers &
   a session object \\
 \bottomrule
@@ -30,31 +34,42 @@ one owner & the platform & model server, harness, sandbox, three timers &
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/gaps.pdf}
-\caption{What each mechanism would replace (gray) and the operation it would use
-(teal), measured on our host. M1: re-running a session in a fresh microVM, and
-restoring a snapshot; M3: a step's model decoding, while the sandbox idles, and
-resuming a snapshot; M4: the median prefill with the context evicted (8
-sessions) and cached (4 sessions); M2: the smallest tested limit that fails no
-command, and the guest's memory between commands.}
+\caption{What each session mechanism would replace (gray) and the operation it
+would use (teal), measured on our host.}
 \label{fig:gaps}
 \end{figure}
 
 \paragraph{Why today's fixes fall short.} Each fix repairs one clause for one
-owner. Serverless agent systems keep only the
-repository~\cite{tokal2025agentx,kollorath2026fame}, per-call
+owner. Serverless agent systems keep only the agent's
+files~\cite{tokal2025agentx,kollorath2026fame}, per-call
 rollback~\cite{alzayat2023groundhog} discards the agent's work, and a shared
-sandbox~\cite{akkus2018sand} trusts every command (\cref{sec:state}). Agent
+sandbox~\cite{akkus2018sand} trusts every command (\cref{sec:state}). Stateful
+serverless keeps the state a developer declares, in durable functions and
+objects~\cite{burckhardt2021durable,cloudflare2026durableobjects},
+actors~\cite{bernstein2014orleans,moritz2018ray}, shared stores and
+logs~\cite{sreekanti2020cloudburst,barcelona2019crucial,zhang2020beldi,jia2021boki}
+or shared memory~\cite{shillaker2020faasm}, not the file system that
+model-written commands change. Snapshots, caches and pre-imported packages make
+serverless cold starts
+cheap~\cite{oakes2018sock,du2020catalyzer,ustiugov2021benchmarking,ao2022faasnap,fuerst2021faascache},
+but they restore a function's initial state, not a session's. Agent
 sandboxes pause~\cite{e2b2026infra,aws2026lambdamicrovms} and research systems
 checkpoint every step~\cite{dong2026deltabox,wu2026crab}, but idle timers still
 ignore the model. Serving systems keep or offload KV
-caches~\cite{abhyankar2024infercept,li2025continuum,kang2026thunderagent}
-without seeing the sandbox, and other work overlaps tools with
+caches~\cite{abhyankar2024infercept,li2025continuum,kang2026thunderagent} and
+reuse them across turns~\cite{gao2024cachedattention,yu2025pensieve,qin2025mooncake},
+and serverless LLM serving cuts the model's cold start~\cite{fu2024serverlessllm},
+all without seeing the sandbox. Other work overlaps tools with
 thinking~\cite{sui2026parallelizing,zhang2026specbox} or calls for an agent
 OS~\cite{steinder2026agent}. No layer manages the whole session.
 
 \paragraph{The session as the unit.} We propose that the OS manage an \emph{agent session} as it manages a process,
 as one object that bundles the sandbox, the session's context on the model
-server and its place in the harness's loop. The session, not the call, is then
+server and its place in the harness's loop. By the OS we mean every layer that
+runs the session's sandbox or its model, namely the host kernel, the virtual
+machine monitor, the sandbox service and the model server. The session object
+lives with the sandbox service, and the harness reports the session's phase to
+it through the tool protocol~\cite{mcp2024}. The session, not the call, is then
 scheduled, sized, versioned and torn down, through the four mechanisms below.
 We have not built them yet, so for each we give the measured costs that
 motivate it; \cref{fig:gaps} sets the operation each would use against what it
@@ -64,31 +79,38 @@ would replace.
 copy-on-write, after each command. The session then keeps its whole environment,
 which stateless execution lost in \cref{sec:state}, and can return to any earlier
 command to retry a failed step or try another path~\cite{dong2026deltabox}. Our
-reset policy measured the cost of such a return: restoring a microVM snapshot
-took \ResetRestoreMs\,ms and reverting its copy-on-write disk \ResetRevertMs\,ms.
+reset policy measured the cost of such a return, \ResetRestoreMs\,ms to restore a
+microVM snapshot and \ResetRevertMs\,ms to revert its copy-on-write disk.
 Without versions, rebuilding the session means re-running its commands in a fresh
 microVM, which took \RerunS\,s at the median in our 1\,GiB replays
-(\cref{fig:gaps}a).
+(\cref{fig:gaps}a). Taking a version costs more than restoring one. A full
+snapshot of our \SnapMemGB\,GB microVM took \SnapSave\,s, longer than
+\AgGapUnderSave\% of the gaps between replayed commands, so versions must be
+incremental and taken while the model decodes, as DeltaBox and Crab
+do~\cite{dong2026deltabox,wu2026crab}.
 
 \emph{M2, elastic memory.} Give each session a memory envelope, a floor
 between commands that grows for the command that needs it (ballooning,
 hot-plug or a cgroup limit) and shrinks after. Of the fixed sizes we tested,
-only 1\,GiB fails no command (\cref{sec:memory}), and the provider pays for it
-whether it is used or not, while the guest OS uses only
-\GuestFloorMB\,MB between commands (median over live sessions,
-\cref{fig:gaps}b).
+only 1\,GiB fails no command (\cref{sec:memory}), and the platform reserves that
+1\,GiB for the whole session, \SafeOverFloor$\times$ the \GuestFloorMB\,MB the
+guest OS uses between commands (median over live sessions,
+\cref{fig:gaps}b). Platforms that bill configured memory, as Lambda does, charge
+for the whole 1\,GiB whether the session uses it or not.
 
 \emph{M3, suspension while the model thinks.} Replace the three timers with one
 that knows the session's phase (model decoding, command running, waiting for
 the user). Snapshot the sandbox once the model has decoded for an idle period that
-the platform sets, and restore it when the next command arrives. On our host, saving a microVM's memory took
+the platform sets, and restore it when the next command arrives. Lambda
+MicroVMs already suspend a sandbox after a configured idle window, but their
+timer does not know the phase~\cite{aws2026lambdamicrovms}. On our host, saving a microVM's memory took
 \SnapSave\,s and resuming from it \SnapRestoreMs\,ms, while the live model
 decoded for \AgDecode\,s before each command and the frontier models' commands
-were \AgGap\,s apart (\cref{fig:gaps}a).
+were \AgGap\,s apart (all medians, \cref{fig:gaps}a).
 
 \emph{M4, joint residency.} Move the sandbox and the GPU context together, so a
 suspended session's KV cache goes to host DRAM instead of being dropped and
 streams back while the sandbox restores, as serving systems already keep or
 offload KV caches across a tool call~\cite{abhyankar2024infercept,li2025continuum}.
-With context evicted, the median prefill rose from \LatFour\,s to \LatEight\,s
-at eight sessions (\cref{sec:gpu}, \cref{fig:gaps}a).
+With context evicted, the median prefill time rose from \LatTwo\,s with two
+sessions to \LatEight\,s with eight (\cref{sec:gpu}, \cref{fig:gaps}a).

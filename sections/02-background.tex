@@ -40,7 +40,7 @@ larger tasks~\cite{wu2023autogen}.
 a shell (\cref{fig:anatomy}b). In SWE-agent, OpenHands and mini-SWE-agent, the
 harness sends the conversation to the model server~\step{1}, which decodes the
 next command~\step{2}. The harness sends the command to a sandbox~\step{3}
-that runs it against the task's repository~\step{4} and appends its output to
+that runs it~\step{4} against the task's repository and appends its output to
 the conversation~\step{5}~\cite{yang2024sweagent,wang2025openhands,miniswe2026docs}.
 One run of this loop on one task is a \emph{session}, and each pass is a
 \emph{step};
@@ -51,11 +51,13 @@ an OS sandbox, such as a container, macOS Seatbelt or Linux
 bubblewrap~\cite{anthropic2026claudecodesandbox,openai2026codexsecurity}.
 
 \paragraph{Model serving.} The model runs on its own GPU server, separate from
-the sandbox and possibly run by another provider, with an engine such as vLLM or
+the sandbox and, for hosted APIs, run by another provider, with an engine such as vLLM or
 SGLang~\cite{kwon2023efficient,zheng2024sglang}. Each step re-sends the whole
-conversation. Indeed, the server reuses the key--value (KV) cache of its prefix
-instead of recomputing it; Anthropic's API, for example, expires this prompt
-cache 5 minutes after its last use by default~\cite{anthropic2026caching}.
+conversation. Indeed, the server's \emph{prefill}, the pass over the prompt
+before the first new token, reuses the key--value (KV) cache of the prefix it
+already processed instead of recomputing it. Hosted APIs keep this cache for a
+time-to-live (TTL); Anthropic's API, for example, expires it 5 minutes after its
+last use by default~\cite{anthropic2026caching}.
 
 \paragraph{Execution characteristics.} Unlike request\slash response services
 such as web servers, agentic workloads have unpredictable, input-dependent

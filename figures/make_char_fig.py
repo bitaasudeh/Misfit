@@ -7,8 +7,8 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 import paper_data as D
-from paper_style import (FULL, SIZE, INK, MID, LIGHT, DASH, SV, AG, GPU, EDGE, R, SB, chart_axes, titles, panel, note, bar, cdf,
-                         log_ticks, seconds, fit, save)
+from paper_style import (FULL, SIZE, INK, MID, LIGHT, DASH, SV, AG, SV_INK, AG_INK, GPU, EDGE, R, SB, chart_axes, titles, panel,
+                         note, bar, cdf, log_ticks, seconds, fit, save)
 
 S, L, P, POL = D.serverless(), D.live(), D.published(), D.policies()
 fig = plt.figure(figsize=(FULL, 1.58))
@@ -16,7 +16,7 @@ gs = fig.add_gridspec(1, 4, width_ratios=[1.5, 1, 1, 1.12], wspace=0.55, left=0.
 
 # (a) where the time goes: one row per component, function and agent side by side ------------------
 ax = fig.add_subplot(gs[0])
-rows = [("platform or harness", S["overhead_s"], L["step_harness_s"]),      # ordered by the agent median
+rows = [("HTTP handler or harness", S["overhead_s"], L["step_harness_s"]),  # ordered by the agent median
         ("call runs", S["warm_exec_s"], P["exec_s"]),
         ("microVM boot (cold)", S["vm_boot_s"], L["vm_boot_s"]),
         ("time between calls", None, P["gap_s"]),
@@ -42,7 +42,7 @@ ax.legend(handles=[key(SV, "o"), key(AG, "s")], labels=["function", "agent"], nc
           handlelength=1.6, handletextpad=0.4, columnspacing=0.9,
           prop=R.copy().__class__(fname=R.get_file(), size=SIZE["note"]))
 titles(ax, x="time (median, p10\u2013p90)")
-panel(ax, "a", "time per component", x=-0.62)
+panel(ax, "a", "time per component", x=-0.8)                # flush with the row labels
 
 # (b) how long a call runs ------------------------------------------------------------------------
 ax = fig.add_subplot(gs[1])
@@ -51,8 +51,8 @@ cdf(ax, P["exec"], AG, ls=DASH)
 ax.set_xscale("log"); ax.set_xlim(3e-4, 40); ax.set_ylim(0, 1.0)
 chart_axes(ax, grid="y"); log_ticks(ax, "x", [1e-3, 1e-1, 10], seconds)
 ax.set_yticks([0, 0.5, 1])
-note(ax, 8e-3, 0.8, "tool calls", AG, ha="right", fp=SB, bg=True)
-note(ax, 1.0, 0.45, "functions", SV, ha="left", fp=SB, bg=True)
+note(ax, 8e-3, 0.8, "tool calls", AG_INK, ha="right", fp=SB, bg=True)
+note(ax, 1.0, 0.45, "functions", SV_INK, ha="left", fp=SB, bg=True)
 titles(ax, x="execution time", y="CDF")
 panel(ax, "b", "call duration", x=-0.3)
 
@@ -65,8 +65,8 @@ chart_axes(ax, grid="y"); log_ticks(ax, "x", [1, 10, 100, 1000], lambda v: f"{v:
 ax.set_yticks([0, 0.5, 1])
 ax.plot([S["peak_over_mean"]["p50"]], [0.5], "o", ms=3.4, mfc=SV, mec=EDGE, mew=0.6, zorder=5)
 ax.plot([P["peak_over_typical"]["p50"]], [0.5], "s", ms=3.4, mfc=AG, mec=EDGE, mew=0.6, zorder=5)
-note(ax, 1.35, 0.4, f"{D.rnd(S['peak_over_mean']['p50'], 1)}×", SV, fp=SB)
-note(ax, 70, 0.4, f"{D.rnd(P['peak_over_typical']['p50'])}×", AG, fp=SB)
+note(ax, 1.35, 0.4, f"{D.rnd(S['peak_over_mean']['p50'], 1)}×", SV_INK, fp=SB)
+note(ax, 70, 0.4, f"{D.rnd(P['peak_over_typical']['p50'])}×", AG_INK, fp=SB)
 titles(ax, x="memory peak ÷ typical (×)", y="CDF")
 panel(ax, "c", "memory peak", x=-0.3)
 

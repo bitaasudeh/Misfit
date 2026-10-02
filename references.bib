@@ -31,14 +31,20 @@
   author    = {Shunyu Yao and Jeffrey Zhao and Dian Yu and Nan Du and Izhak Shafran and Karthik Narasimhan and Yuan Cao},
   title     = {{ReAct}: Synergizing Reasoning and Acting in Language Models},
   booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2023}
+  year      = {2023},
+  url       = {https://openreview.net/forum?id=WE_vluYUL-X},
+  eprint    = {2210.03629},
+  archivePrefix = {arXiv}
 }
 
 @inproceedings{schick2023toolformer,
   author    = {Timo Schick and Jane Dwivedi-Yu and Roberto Dess{\`i} and Roberta Raileanu and Maria Lomeli and Eric Hambro and Luke Zettlemoyer and Nicola Cancedda and Thomas Scialom},
   title     = {Toolformer: Language Models Can Teach Themselves to Use Tools},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
-  year      = {2023}
+  volume    = {36},
+  pages     = {68539--68551},
+  year      = {2023},
+  url       = {https://proceedings.neurips.cc/paper_files/paper/2023/hash/d842425e4bf79ba039352da0f658a906-Abstract-Conference.html}
 }
 
 @inproceedings{park2023generative,
@@ -52,11 +58,13 @@
   year      = {2023}
 }
 
-@misc{wu2023autogen,
-  author = {Qingyun Wu and Gagan Bansal and Jieyu Zhang and Yiran Wu and Beibin Li and Erkang Zhu and Li Jiang and Xiaoyun Zhang and Shaokun Zhang and Jiale Liu and Ahmed Hassan Awadallah and Ryen W. White and Doug Burger and Chi Wang},
-  title  = {{AutoGen}: Enabling Next-Gen {LLM} Applications via Multi-Agent Conversation},
-  year   = {2023},
-  eprint = {2308.08155},
+@inproceedings{wu2023autogen,
+  author    = {Qingyun Wu and Gagan Bansal and Jieyu Zhang and Yiran Wu and Beibin Li and Erkang Zhu and Li Jiang and Xiaoyun Zhang and Shaokun Zhang and Jiale Liu and Ahmed Hassan Awadallah and Ryen W. White and Doug Burger and Chi Wang},
+  title     = {{AutoGen}: Enabling Next-Gen {LLM} Applications via Multi-Agent Conversations},
+  booktitle = {Conference on Language Modeling (COLM)},
+  year      = {2024},
+  url       = {https://openreview.net/forum?id=BAakY1hNKS},
+  eprint    = {2308.08155},
   archivePrefix = {arXiv}
 }
 
@@ -64,5 +72,140 @@
   author       = {{Anthropic}},
   title        = {Model Context Protocol},
   year         = {2024},
-  howpublished = {\url{https://modelcontextprotocol.io}}
+  howpublished = {\url{https://modelcontextprotocol.io}},
+  note         = {Accessed 2026-10-02}
+}
+
+@inproceedings{hellerstein2019serverless,
+  author    = {Joseph M. Hellerstein and Jose M. Faleiro and Joseph E. Gonzalez and Johann Schleier-Smith and Vikram Sreekanti and Alexey Tumanov and Chenggang Wu},
+  title     = {Serverless Computing: One Step Forward, Two Steps Back},
+  booktitle = {Conference on Innovative Data Systems Research (CIDR)},
+  year      = {2019},
+  url       = {https://www.cidrdb.org/cidr2019/papers/p119-hellerstein-cidr19.pdf}
+}
+
+@article{castro2019rise,
+  author  = {Paul Castro and Vatche Ishakian and Vinod Muthusamy and Aleksander Slominski},
+  title   = {The Rise of Serverless Computing},
+  journal = {Communications of the ACM},
+  volume  = {62},
+  number  = {12},
+  pages   = {44--54},
+  year    = {2019},
+  doi     = {10.1145/3368454}
+}
+
+@article{burckhardt2021durable,
+  author  = {Sebastian Burckhardt and Chris Gillum and David Justo and Konstantinos Kallas and Connor McMahon and Christopher S. Meiklejohn},
+  title   = {{Durable Functions}: Semantics for Stateful Serverless},
+  journal = {Proceedings of the ACM on Programming Languages},
+  volume  = {5},
+  number  = {OOPSLA},
+  pages   = {1--27},
+  year    = {2021},
+  doi     = {10.1145/3485510}
+}
+
+@misc{cloudflare2026durableobjects,
+  author       = {{Cloudflare}},
+  title        = {{Durable Objects}},
+  year         = {2026},
+  howpublished = {\url{https://developers.cloudflare.com/durable-objects/}},
+  note         = {Cloudflare Developers documentation. Accessed 2026-10-02}
+}
+
+@article{sreekanti2020cloudburst,
+  author  = {Vikram Sreekanti and Chenggang Wu and Xiayue Charles Lin and Johann Schleier-Smith and Joseph E. Gonzalez and Joseph M. Hellerstein and Alexey Tumanov},
+  title   = {{Cloudburst}: Stateful Functions-as-a-Service},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {13},
+  number  = {11},
+  pages   = {2438--2452},
+  year    = {2020},
+  doi     = {10.14778/3407790.3407836}
+}
+
+@inproceedings{barcelona2019crucial,
+  author    = {Daniel Barcelona-Pons and Marc S{\'a}nchez-Artigas and Gerard Par{\'i}s and Pierre Sutra and Pedro Garc{\'i}a-L{\'o}pez},
+  title     = {On the {FaaS} Track: Building Stateful Distributed Applications with Serverless Architectures},
+  booktitle = {Proceedings of the 20th International Middleware Conference (Middleware)},
+  pages     = {41--54},
+  publisher = {ACM},
+  year      = {2019},
+  doi       = {10.1145/3361525.3361535}
+}
+
+@inproceedings{zhang2020beldi,
+  author    = {Haoran Zhang and Adney Cardoza and Peter Baile Chen and Sebastian Angel and Vincent Liu},
+  title     = {Fault-tolerant and Transactional Stateful Serverless Workflows},
+  booktitle = {14th USENIX Symposium on Operating Systems Design and Implementation (OSDI 20)},
+  pages     = {1187--1204},
+  publisher = {USENIX Association},
+  year      = {2020},
+  url       = {https://www.usenix.org/conference/osdi20/presentation/zhang-haoran}
+}
+
+@techreport{bernstein2014orleans,
+  author      = {Philip A. Bernstein and Sergey Bykov and Alan Geller and Gabriel Kliot and Jorgen Thelin},
+  title       = {{Orleans}: Distributed Virtual Actors for Programmability and Scalability},
+  institution = {Microsoft Research},
+  number      = {MSR-TR-2014-41},
+  year        = {2014}
+}
+
+@inproceedings{moritz2018ray,
+  author    = {Philipp Moritz and Robert Nishihara and Stephanie Wang and Alexey Tumanov and Richard Liaw and Eric Liang and Melih Elibol and Zongheng Yang and William Paul and Michael I. Jordan and Ion Stoica},
+  title     = {{Ray}: A Distributed Framework for Emerging {AI} Applications},
+  booktitle = {13th USENIX Symposium on Operating Systems Design and Implementation (OSDI 18)},
+  pages     = {561--577},
+  publisher = {USENIX Association},
+  year      = {2018},
+  url       = {https://www.usenix.org/conference/osdi18/presentation/moritz}
+}
+
+@inproceedings{gao2024cachedattention,
+  author    = {Bin Gao and Zhuomin He and Puru Sharma and Qingxuan Kang and Djordje Jevdjic and Junbo Deng and Xingkun Yang and Zhou Yu and Pengfei Zuo},
+  title     = {Cost-Efficient Large Language Model Serving for Multi-turn Conversations with {CachedAttention}},
+  booktitle = {2024 USENIX Annual Technical Conference (USENIX ATC 24)},
+  pages     = {111--126},
+  publisher = {USENIX Association},
+  year      = {2024},
+  url       = {https://www.usenix.org/conference/atc24/presentation/gao-bin-cost}
+}
+
+@inproceedings{yu2025pensieve,
+  author    = {Lingfan Yu and Jinkun Lin and Jinyang Li},
+  title     = {Stateful Large Language Model Serving with {Pensieve}},
+  booktitle = {Proceedings of the Twentieth European Conference on Computer Systems (EuroSys)},
+  pages     = {144--158},
+  publisher = {ACM},
+  year      = {2025},
+  doi       = {10.1145/3689031.3696086}
+}
+
+@inproceedings{qin2025mooncake,
+  author    = {Ruoyu Qin and Zheming Li and Weiran He and Jialei Cui and Feng Ren and Mingxing Zhang and Yongwei Wu and Weimin Zheng and Xinran Xu},
+  title     = {{Mooncake}: Trading More Storage for Less Computation --- A {KVCache}-centric Architecture for Serving {LLM} Chatbot},
+  booktitle = {23rd USENIX Conference on File and Storage Technologies (FAST 25)},
+  pages     = {155--170},
+  publisher = {USENIX Association},
+  year      = {2025},
+  url       = {https://www.usenix.org/conference/fast25/presentation/qin}
+}
+
+@misc{brooker2021uniqueness,
+  author        = {Marc Brooker and Adrian Costin Catangiu and Mike Danilov and Alexander Graf and Colm MacCarthaigh and Andrei Sandu},
+  title         = {Restoring Uniqueness in {MicroVM} Snapshots},
+  year          = {2021},
+  eprint        = {2102.12892},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{wu2025promptpeek,
+  author    = {Guanlong Wu and Zheng Zhang and Yao Zhang and Weili Wang and Jianyu Niu and Ye Wu and Yinqian Zhang},
+  title     = {I Know What You Asked: Prompt Leakage via {KV}-Cache Sharing in Multi-Tenant {LLM} Serving},
+  booktitle = {Proceedings of the Network and Distributed System Security Symposium (NDSS)},
+  publisher = {Internet Society},
+  year      = {2025},
+  doi       = {10.14722/ndss.2025.241772}
 }

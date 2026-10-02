@@ -38,14 +38,20 @@
   author    = {Shunyu Yao and Jeffrey Zhao and Dian Yu and Nan Du and Izhak Shafran and Karthik Narasimhan and Yuan Cao},
   title     = {{ReAct}: Synergizing Reasoning and Acting in Language Models},
   booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2023}
+  year      = {2023},
+  url       = {https://openreview.net/forum?id=WE_vluYUL-X},
+  eprint    = {2210.03629},
+  archivePrefix = {arXiv}
 }
 
 @inproceedings{schick2023toolformer,
   author    = {Timo Schick and Jane Dwivedi-Yu and Roberto Dess{\`i} and Roberta Raileanu and Maria Lomeli and Eric Hambro and Luke Zettlemoyer and Nicola Cancedda and Thomas Scialom},
   title     = {Toolformer: Language Models Can Teach Themselves to Use Tools},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
-  year      = {2023}
+  volume    = {36},
+  pages     = {68539--68551},
+  year      = {2023},
+  url       = {https://proceedings.neurips.cc/paper_files/paper/2023/hash/d842425e4bf79ba039352da0f658a906-Abstract-Conference.html}
 }
 
 @inproceedings{park2023generative,
@@ -59,11 +65,13 @@
   year      = {2023}
 }
 
-@misc{wu2023autogen,
-  author = {Qingyun Wu and Gagan Bansal and Jieyu Zhang and Yiran Wu and Beibin Li and Erkang Zhu and Li Jiang and Xiaoyun Zhang and Shaokun Zhang and Jiale Liu and Ahmed Hassan Awadallah and Ryen W. White and Doug Burger and Chi Wang},
-  title  = {{AutoGen}: Enabling Next-Gen {LLM} Applications via Multi-Agent Conversation},
-  year   = {2023},
-  eprint = {2308.08155},
+@inproceedings{wu2023autogen,
+  author    = {Qingyun Wu and Gagan Bansal and Jieyu Zhang and Yiran Wu and Beibin Li and Erkang Zhu and Li Jiang and Xiaoyun Zhang and Shaokun Zhang and Jiale Liu and Ahmed Hassan Awadallah and Ryen W. White and Doug Burger and Chi Wang},
+  title     = {{AutoGen}: Enabling Next-Gen {LLM} Applications via Multi-Agent Conversations},
+  booktitle = {Conference on Language Modeling (COLM)},
+  year      = {2024},
+  url       = {https://openreview.net/forum?id=BAakY1hNKS},
+  eprint    = {2308.08155},
   archivePrefix = {arXiv}
 }
 
@@ -71,7 +79,142 @@
   author       = {{Anthropic}},
   title        = {Model Context Protocol},
   year         = {2024},
-  howpublished = {\url{https://modelcontextprotocol.io}}
+  howpublished = {\url{https://modelcontextprotocol.io}},
+  note         = {Accessed 2026-10-02}
+}
+
+@inproceedings{hellerstein2019serverless,
+  author    = {Joseph M. Hellerstein and Jose M. Faleiro and Joseph E. Gonzalez and Johann Schleier-Smith and Vikram Sreekanti and Alexey Tumanov and Chenggang Wu},
+  title     = {Serverless Computing: One Step Forward, Two Steps Back},
+  booktitle = {Conference on Innovative Data Systems Research (CIDR)},
+  year      = {2019},
+  url       = {https://www.cidrdb.org/cidr2019/papers/p119-hellerstein-cidr19.pdf}
+}
+
+@article{castro2019rise,
+  author  = {Paul Castro and Vatche Ishakian and Vinod Muthusamy and Aleksander Slominski},
+  title   = {The Rise of Serverless Computing},
+  journal = {Communications of the ACM},
+  volume  = {62},
+  number  = {12},
+  pages   = {44--54},
+  year    = {2019},
+  doi     = {10.1145/3368454}
+}
+
+@article{burckhardt2021durable,
+  author  = {Sebastian Burckhardt and Chris Gillum and David Justo and Konstantinos Kallas and Connor McMahon and Christopher S. Meiklejohn},
+  title   = {{Durable Functions}: Semantics for Stateful Serverless},
+  journal = {Proceedings of the ACM on Programming Languages},
+  volume  = {5},
+  number  = {OOPSLA},
+  pages   = {1--27},
+  year    = {2021},
+  doi     = {10.1145/3485510}
+}
+
+@misc{cloudflare2026durableobjects,
+  author       = {{Cloudflare}},
+  title        = {{Durable Objects}},
+  year         = {2026},
+  howpublished = {\url{https://developers.cloudflare.com/durable-objects/}},
+  note         = {Cloudflare Developers documentation. Accessed 2026-10-02}
+}
+
+@article{sreekanti2020cloudburst,
+  author  = {Vikram Sreekanti and Chenggang Wu and Xiayue Charles Lin and Johann Schleier-Smith and Joseph E. Gonzalez and Joseph M. Hellerstein and Alexey Tumanov},
+  title   = {{Cloudburst}: Stateful Functions-as-a-Service},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {13},
+  number  = {11},
+  pages   = {2438--2452},
+  year    = {2020},
+  doi     = {10.14778/3407790.3407836}
+}
+
+@inproceedings{barcelona2019crucial,
+  author    = {Daniel Barcelona-Pons and Marc S{\'a}nchez-Artigas and Gerard Par{\'i}s and Pierre Sutra and Pedro Garc{\'i}a-L{\'o}pez},
+  title     = {On the {FaaS} Track: Building Stateful Distributed Applications with Serverless Architectures},
+  booktitle = {Proceedings of the 20th International Middleware Conference (Middleware)},
+  pages     = {41--54},
+  publisher = {ACM},
+  year      = {2019},
+  doi       = {10.1145/3361525.3361535}
+}
+
+@inproceedings{zhang2020beldi,
+  author    = {Haoran Zhang and Adney Cardoza and Peter Baile Chen and Sebastian Angel and Vincent Liu},
+  title     = {Fault-tolerant and Transactional Stateful Serverless Workflows},
+  booktitle = {14th USENIX Symposium on Operating Systems Design and Implementation (OSDI 20)},
+  pages     = {1187--1204},
+  publisher = {USENIX Association},
+  year      = {2020},
+  url       = {https://www.usenix.org/conference/osdi20/presentation/zhang-haoran}
+}
+
+@techreport{bernstein2014orleans,
+  author      = {Philip A. Bernstein and Sergey Bykov and Alan Geller and Gabriel Kliot and Jorgen Thelin},
+  title       = {{Orleans}: Distributed Virtual Actors for Programmability and Scalability},
+  institution = {Microsoft Research},
+  number      = {MSR-TR-2014-41},
+  year        = {2014}
+}
+
+@inproceedings{moritz2018ray,
+  author    = {Philipp Moritz and Robert Nishihara and Stephanie Wang and Alexey Tumanov and Richard Liaw and Eric Liang and Melih Elibol and Zongheng Yang and William Paul and Michael I. Jordan and Ion Stoica},
+  title     = {{Ray}: A Distributed Framework for Emerging {AI} Applications},
+  booktitle = {13th USENIX Symposium on Operating Systems Design and Implementation (OSDI 18)},
+  pages     = {561--577},
+  publisher = {USENIX Association},
+  year      = {2018},
+  url       = {https://www.usenix.org/conference/osdi18/presentation/moritz}
+}
+
+@inproceedings{gao2024cachedattention,
+  author    = {Bin Gao and Zhuomin He and Puru Sharma and Qingxuan Kang and Djordje Jevdjic and Junbo Deng and Xingkun Yang and Zhou Yu and Pengfei Zuo},
+  title     = {Cost-Efficient Large Language Model Serving for Multi-turn Conversations with {CachedAttention}},
+  booktitle = {2024 USENIX Annual Technical Conference (USENIX ATC 24)},
+  pages     = {111--126},
+  publisher = {USENIX Association},
+  year      = {2024},
+  url       = {https://www.usenix.org/conference/atc24/presentation/gao-bin-cost}
+}
+
+@inproceedings{yu2025pensieve,
+  author    = {Lingfan Yu and Jinkun Lin and Jinyang Li},
+  title     = {Stateful Large Language Model Serving with {Pensieve}},
+  booktitle = {Proceedings of the Twentieth European Conference on Computer Systems (EuroSys)},
+  pages     = {144--158},
+  publisher = {ACM},
+  year      = {2025},
+  doi       = {10.1145/3689031.3696086}
+}
+
+@inproceedings{qin2025mooncake,
+  author    = {Ruoyu Qin and Zheming Li and Weiran He and Jialei Cui and Feng Ren and Mingxing Zhang and Yongwei Wu and Weimin Zheng and Xinran Xu},
+  title     = {{Mooncake}: Trading More Storage for Less Computation --- A {KVCache}-centric Architecture for Serving {LLM} Chatbot},
+  booktitle = {23rd USENIX Conference on File and Storage Technologies (FAST 25)},
+  pages     = {155--170},
+  publisher = {USENIX Association},
+  year      = {2025},
+  url       = {https://www.usenix.org/conference/fast25/presentation/qin}
+}
+
+@misc{brooker2021uniqueness,
+  author        = {Marc Brooker and Adrian Costin Catangiu and Mike Danilov and Alexander Graf and Colm MacCarthaigh and Andrei Sandu},
+  title         = {Restoring Uniqueness in {MicroVM} Snapshots},
+  year          = {2021},
+  eprint        = {2102.12892},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{wu2025promptpeek,
+  author    = {Guanlong Wu and Zheng Zhang and Yao Zhang and Weili Wang and Jianyu Niu and Ye Wu and Yinqian Zhang},
+  title     = {I Know What You Asked: Prompt Leakage via {KV}-Cache Sharing in Multi-Tenant {LLM} Serving},
+  booktitle = {Proceedings of the Network and Distributed System Security Symposium (NDSS)},
+  publisher = {Internet Society},
+  year      = {2025},
+  doi       = {10.14722/ndss.2025.241772}
 }
 \end{filecontents*}
 
@@ -329,7 +472,7 @@
   pages     = {1--26},
   year      = {2018},
   doi       = {10.1145/3276488},
-  note      = {Trapeze. Preprint: arXiv:1802.08984}
+  note      = {Preprint: arXiv:1802.08984}
 }
 
 @inproceedings{datta2020valve,
@@ -384,7 +527,6 @@
   year          = {2026},
   eprint        = {2607.17181},
   archivePrefix = {arXiv},
-  primaryClass  = {cs.DC},
   howpublished  = {\url{https://arxiv.org/abs/2607.17181}}
 }
 
@@ -1163,8 +1305,7 @@
   title         = {{AgentCgroup}: Understanding and Controlling {OS} Resources of {AI} Agents},
   year          = {2026},
   eprint        = {2602.09345},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.OS}
+  archivePrefix = {arXiv}
 }
 
 @misc{kondrashov2026rethinking,
@@ -1313,8 +1454,7 @@
   title         = {{Continuum}: Efficient and Robust Multi-Turn {LLM} Agent Scheduling with {KV} Cache Time-to-Live},
   year          = {2025},
   eprint        = {2511.02230},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.OS}
+  archivePrefix = {arXiv}
 }
 
 @misc{luo2025autellix,
@@ -1322,8 +1462,7 @@
   title         = {{Autellix}: An Efficient Serving Engine for {LLM} Agents as General Programs},
   year          = {2025},
   eprint        = {2502.13965},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG}
+  archivePrefix = {arXiv}
 }
 
 @inproceedings{pan2025kvflow,
@@ -1361,8 +1500,7 @@
   title         = {{MemGPT}: Towards {LLMs} as Operating Systems},
   year          = {2023},
   eprint        = {2310.08560},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI}
+  archivePrefix = {arXiv}
 }
 
 @inproceedings{zheng2024sglang,
@@ -1402,9 +1540,7 @@
   title         = {Defeating Prompt Injections by Design},
   year          = {2025},
   eprint        = {2503.18813},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CR},
-  note          = {CaMeL}
+  archivePrefix = {arXiv}
 }
 
 @misc{shi2025progent,
@@ -1412,8 +1548,7 @@
   title         = {{Progent}: Securing {AI} Agents with Privilege Control},
   year          = {2025},
   eprint        = {2504.11703},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CR}
+  archivePrefix = {arXiv}
 }
 
 @inproceedings{wu2025isolategpt,
@@ -1591,9 +1726,9 @@
 % AUTO-GENERATED by gen_macros.py from study/ data -- DO NOT EDIT BY HAND
 \newcommand{\AgBoot}{0.16}
 \newcommand{\AgBootMs}{164}
+\newcommand{\AgBusy}{0.4}
 \newcommand{\AgCacheHit}{97.7}
 \newcommand{\AgCallMemMB}{1.4}
-\newcommand{\AgCallMemMaxGB}{3.1}
 \newcommand{\AgDecode}{8.4}
 \newcommand{\AgDecodePnn}{21.4}
 \newcommand{\AgExecMs}{17}
@@ -1603,6 +1738,7 @@
 \newcommand{\AgGapPnn}{51}
 \newcommand{\AgGapPten}{1.7}
 \newcommand{\AgGapUnderMin}{99.3}
+\newcommand{\AgGapUnderSave}{13.1}
 \newcommand{\AgHarnessMs}{4.5}
 \newcommand{\AgIdle}{99.6}
 \newcommand{\AgPeakTyp}{46}
@@ -1624,28 +1760,25 @@
 \newcommand{\BrokenFresh}{33.6}
 \newcommand{\BrokenFreshHi}{42}
 \newcommand{\BrokenFreshLo}{19}
+\newcommand{\BrokenFreshN}{589}
 \newcommand{\BrokenReset}{33.6}
+\newcommand{\BrokenResetN}{589}
 \newcommand{\BrokenWs}{25.1}
 \newcommand{\BrokenWsHi}{32}
 \newcommand{\BrokenWsLo}{12}
-\newcommand{\CSJointMs}{44}
-\newcommand{\CSKVReloadMs}{44}
-\newcommand{\CSLost}{7.9}
-\newcommand{\CSRatio}{42}
-\newcommand{\CSReprefill}{1.83}
-\newcommand{\CSSerial}{1.85}
-\newcommand{\CapABroken}{2.7}
-\newcommand{\CapAOOM}{25}
-\newcommand{\CapBBroken}{1.3}
-\newcommand{\CapBOOM}{24}
-\newcommand{\CapCBroken}{0.0}
-\newcommand{\CapCOOM}{1}
-\newcommand{\CapDBroken}{0.0}
-\newcommand{\CapDOOM}{0}
+\newcommand{\CapAFail}{3.1}
+\newcommand{\CapAFailN}{56}
+\newcommand{\CapBFail}{1.6}
+\newcommand{\CapBFailN}{29}
+\newcommand{\CapCFail}{0.2}
+\newcommand{\CapCFailN}{3}
+\newcommand{\CapCalls}{1,794}
+\newcommand{\CapDFail}{0.0}
+\newcommand{\CapDFailN}{0}
 \newcommand{\CenHome}{29}
-\newcommand{\CenOutside}{36}
-\newcommand{\CenOutsideMax}{4,205}
-\newcommand{\CenOutsideMed}{666}
+\newcommand{\CenOutside}{29}
+\newcommand{\CenOutsideMax}{4,204}
+\newcommand{\CenOutsideMed}{665}
 \newcommand{\CenProcs}{0}
 \newcommand{\CenSess}{36}
 \newcommand{\CenTmp}{17}
@@ -1658,40 +1791,26 @@
 \newcommand{\ExRc}{127}
 \newcommand{\FreshStartMs}{166}
 \newcommand{\GuestFloorMB}{160}
-\newcommand{\HitEight}{18.0}
-\newcommand{\HitFour}{95.1}
+\newcommand{\HitEight}{15.5}
+\newcommand{\HitFour}{55.5}
 \newcommand{\HitOne}{96.6}
-\newcommand{\HitSix}{34.5}
-\newcommand{\HitTwo}{98.2}
+\newcommand{\HitSix}{23.8}
+\newcommand{\HitTwo}{96.7}
 \newcommand{\HtoD}{26.9}
-\newcommand{\KAAgHybrid}{2.0}
-\newcommand{\KAAgLiveTenMin}{3.6}
-\newcommand{\KAAgOneMin}{2.7}
-\newcommand{\KAAgTenMin}{2.0}
-\newcommand{\KAAgTenSec}{24}
-\newcommand{\KASvHybrid}{2.4}
-\newcommand{\KASvOneMin}{31}
-\newcommand{\KASvTenMin}{2.5}
-\newcommand{\KASvTenSec}{99}
 \newcommand{\KVCapTok}{32,400}
-\newcommand{\KVHostGB}{14.1}
 \newcommand{\KVKiBTok}{144}
 \newcommand{\KVMemGiB}{4.45}
-\newcommand{\KVRecompEight}{475}
-\newcommand{\KVRecompTurn}{1.79}
-\newcommand{\KVReloadEight}{11.4}
-\newcommand{\KVReloadTurnMs}{43}
-\newcommand{\KVSpeedup}{42}
-\newcommand{\LatEight}{15.8}
-\newcommand{\LatFour}{0.22}
-\newcommand{\LatOne}{0.13}
-\newcommand{\LatSix}{11.3}
-\newcommand{\LatTwo}{0.10}
+\newcommand{\LatEight}{16.0}
+\newcommand{\LatFour}{2.3}
+\newcommand{\LatOne}{0.11}
+\newcommand{\LatSix}{12.4}
+\newcommand{\LatTwo}{0.15}
 \newcommand{\LiveHitHi}{95}
 \newcommand{\LiveHitLo}{93}
 \newcommand{\LiveRSSMax}{471}
-\newcommand{\NumApps}{15,485}
-\newcommand{\NumAzureCalls}{6,440,442}
+\newcommand{\LocalBrokenFresh}{5.7}
+\newcommand{\LocalBrokenWs}{0.0}
+\newcommand{\LocalSess}{11}
 \newcommand{\NumFn}{14}
 \newcommand{\NumFnFB}{8}
 \newcommand{\NumFnVS}{6}
@@ -1704,15 +1823,15 @@
 \newcommand{\NumPubSess}{36}
 \newcommand{\NumRepos}{10}
 \newcommand{\NumSubmitted}{18}
+\newcommand{\NumSvColdPer}{5}
+\newcommand{\NumSvRestorePer}{1}
+\newcommand{\NumSvWarmPer}{100}
 \newcommand{\NumTasks}{12}
-\newcommand{\PrefillRate}{4,400}
-\newcommand{\RBRatio}{420}
-\newcommand{\RBReplay}{6.0}
-\newcommand{\RBReplayPnn}{25}
-\newcommand{\RBSnapMs}{14}
+\newcommand{\RerunS}{9.7}
 \newcommand{\ResetRestoreMs}{12}
 \newcommand{\ResetRevertMs}{2.3}
-\newcommand{\SafeOverTyp}{380}
+\newcommand{\SafeOverFloor}{6.7}
+\newcommand{\SafeOverTyp}{760}
 \newcommand{\SessFresh}{36}
 \newcommand{\SessReset}{36}
 \newcommand{\SessWs}{33}
@@ -1720,18 +1839,11 @@
 \newcommand{\SnapMemMB}{4,295}
 \newcommand{\SnapRestoreMs}{16}
 \newcommand{\SnapSave}{2.07}
-\newcommand{\SusAddFive}{5.4}
-\newcommand{\SusAddOne}{11.6}
-\newcommand{\SusAddTen}{2.8}
-\newcommand{\SusFreeFive}{39}
-\newcommand{\SusFreeOne}{66}
-\newcommand{\SusFreeTen}{24}
-\newcommand{\SusResumeFive}{35}
-\newcommand{\SusResumeOne}{75}
-\newcommand{\SusResumeTen}{18}
 \newcommand{\SvBoot}{0.16}
 \newcommand{\SvBootMs}{164}
 \newcommand{\SvColdCost}{0.22}
+\newcommand{\SvColdExecMs}{104}
+\newcommand{\SvColdTotal}{0.32}
 \newcommand{\SvExecMs}{65}
 \newcommand{\SvExecPnn}{12.3}
 \newcommand{\SvMemMaxMB}{434}
@@ -1742,28 +1854,23 @@
 \newcommand{\SvRuntimeMs}{57}
 \newcommand{\TLBusy}{0.2}
 \newcommand{\TLCalls}{45}
+\newcommand{\TLHostLowMB}{311}
 \newcommand{\TLHostMB}{322}
+\newcommand{\TLHostRiseS}{5.2}
 \newcommand{\TLMin}{9.1}
-\newcommand{\WMDensityPeak}{2.7}
-\newcommand{\WMDensityVM}{24}
-\newcommand{\WMElasticGB}{0.18}
-\newcommand{\WMFixedPeakGB}{0.49}
-\newcommand{\WMSavePeak}{63}
-\newcommand{\WMSaveVM}{96}
-\newcommand{\WMSessSaveMed}{46}
 \newcommand{\WsRestoreMs}{15}
 \newcommand{\WsSaveMs}{117}
 \newcommand{\WsStateKB}{0.9}
 
 %% ================= tables/practice-macros =================
 % AUTO-GENERATED by gen_tables.py -- DO NOT EDIT BY HAND
-\newcommand{\NumAgProd}{29}
-\newcommand{\NumAgProdVM}{20}
-\newcommand{\NumAgResearch}{34}
-\newcommand{\NumAgResearchDocker}{25}
-\newcommand{\NumSurvey}{105}
-\newcommand{\NumSurveyAg}{63}
-\newcommand{\NumSurveySv}{42}
+\newcommand{\NumAgProd}{27}
+\newcommand{\NumAgProdVM}{18}
+\newcommand{\NumAgResearch}{35}
+\newcommand{\NumAgResearchDocker}{24}
+\newcommand{\NumSurvey}{103}
+\newcommand{\NumSurveyAg}{62}
+\newcommand{\NumSurveySv}{41}
 \newcommand{\NumSvResearch}{24}
 \newcommand{\NumSvResearchDocker}{14}
 \newcommand{\NumSvResearchFirecracker}{4}
@@ -1787,7 +1894,7 @@
 %% Inline comments for each author (set \showcommentsfalse to hide all).
 %% They print author names, so they must be hidden in the submitted PDF.
 \newif\ifshowcomments
-\showcommentstrue
+\showcommentsfalse
 \ifshowcomments
   \newcommand{\bita}[1]{\textcolor{blue}{[Bita: #1]}}
   \newcommand{\amir}[1]{\textcolor{teal}{[Amir: #1]}}
@@ -1838,21 +1945,20 @@
 %% The abstract; paste the same text into HotCRP's abstract field.
 \begin{abstract}
 %% ================= sections/00-abstract =================
-Cloud providers run AI agents' tool calls in serverless sandboxes, and a recent
+Cloud providers run AI agents' tool calls in serverless sandboxes, and a 2026
 paper argues that agentic workflows are serverless applications. We test this
 claim from an operating-system (OS) view, running \NumFn{} serverless functions
-driven by the Azure Functions trace and coding agents on SWE-bench Verified (live,
-and replayed from three frontier models' published traces) in one
-Firecracker microVM. The sandbox carries over, booting in
-\AgBoot{}\,s for both, and a tool call is as short as a function call. The serverless contract
+and coding agents on SWE-bench Verified (live, and replayed from three frontier
+models' published traces) in identical Firecracker microVMs. The sandbox carries
+over. It boots in \AgBoot{}\,s for both, and a median tool call runs for
+\AgExecMs\,ms against \SvExecMs\,ms for a function call. The serverless contract
 does not. The sandbox idles \AgIdle\% of an agent session; stateless execution
 breaks \BrokenFresh\% of tool calls, and \BrokenWs\% even with the repository
-restored; a session's largest call needs \AgPeakTyp$\times$ the memory of its
-typical one; and GPU cache hits fall from \HitFour\% to \HitEight\% as sessions
-grow from four to eight. The OS must therefore manage the agent session,
-not the function. On our traces, four session mechanisms remove broken
-calls, fit \WMDensityPeak$\times$ more sessions per gigabyte and resume sessions
-\CSRatio$\times$ faster.
+and \texttt{/tmp} restored; a session's largest command peaks at
+\AgPeakTyp$\times$ the memory of its median one; and on an 8\,GB GPU, cache hits
+fall from \HitTwo\% to \HitEight\% of prompt tokens as concurrent sessions grow
+from two to eight. The OS must therefore manage the agent session, not the
+function, and we outline four mechanisms to do so.
 
 \end{abstract}
 
@@ -1877,26 +1983,30 @@ decision~\cite{yao2023react,wang2024survey,wang2025openhands}. Because the model
 not a developer, writes each command, the sandbox must isolate it, and cloud
 providers build these sandboxes from serverless machinery; \cref{sec:practice}
 finds the same isolation technologies across \NumSurvey{} serverless and agent
-systems. A recent paper goes further and argues that agentic workflows are
-serverless applications and should be deployed as such~\cite{dougherty2026agentic}.
+systems. Dougherty et al.\ go further and argue that agentic workflows are
+serverless applications and should be deployed as such, with pre-warming
+policies that cut idle resources and start-up latency~\cite{dougherty2026agentic}.
 
 We test this claim, quantitatively and qualitatively. Serverless
 platforms\footnote{We focus on Function-as-a-Service (FaaS) and, as related work
 does, call it serverless throughout the paper.} promise the code they run a
 contract with five clauses:
-\textbf{(C1)} a call is short and independent of other calls;
-\textbf{(C2)} no state survives a call, unless the application stores it
-elsewhere;
+\textbf{(C1)} a call runs for a bounded time (at most 15 minutes on AWS
+Lambda~\cite{aws2022security}) and is independent of other calls;
+\textbf{(C2)} no state is guaranteed to survive a call, so the application
+stores what it needs elsewhere;
 \textbf{(C3)} every call of a function gets the same memory and CPU, fixed when
 the function is deployed;
 \textbf{(C4)} the only cold start is booting the sandbox; and
 \textbf{(C5)} one platform owns the whole
-call~\cite{jonas2019cloud,shahrad2020serverless}.
-Each clause lets the operating system (OS) and the runtime take a shortcut. Each call starts in a
-clean sandbox, so isolation needs no cleanup, a timer decides how long to keep a sandbox warm, sizing is a
-configuration setting, snapshots hide cold starts, and one owner schedules
-everything. If agents honor this contract, these techniques carry over to them.
-If they do not, the OS and the runtime need new abstractions.
+call~\cite{jonas2019cloud,shahrad2020serverless,castro2019rise,hellerstein2019serverless}.
+Each clause lets the operating system (OS) and the runtime take a shortcut.
+Because no call relies on state, the platform discards or reuses a sandbox at
+will and isolation needs no cleanup, a timer decides how long to keep a sandbox
+warm, sizing is a configuration setting, snapshots hide cold starts, and one
+owner schedules everything. If agents honor this contract, these techniques
+carry over to them. If they do not, the OS and the runtime need new
+abstractions.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/anatomy.pdf}
@@ -1904,8 +2014,10 @@ If they do not, the OS and the runtime need new abstractions.
 \label{fig:anatomy}
 \end{figure*}
 
-We study the question at the OS level\footnote{Language runtimes such as
-WebAssembly are out of scope.}, because each clause is a promise about what the
+We study the question at the OS level\footnote{Our measurements leave out
+in-process isolation (V8 isolates, WebAssembly), which suits single-language
+functions rather than shell commands; \cref{sec:practice} still surveys it.},
+because each clause is a promise about what the
 OS and its sandbox manage for a call, namely its lifetime, state, memory,
 start-up and owner. We study it on the sandbox both worlds already share.
 Firecracker microVMs~\cite{agache2020firecracker} isolate AWS Lambda
@@ -1917,54 +2029,56 @@ Sandbox~\cite{vercel2026sandbox}, and serverless agent systems run their tools a
 Lambda functions~\cite{tokal2025agentx,kollorath2026fame}. We therefore run a
 representative serverless workload and a representative agentic workload in the
 same Firecracker microVM, so any difference comes from the workload, not the
-sandbox. The serverless workload is \NumFn{} functions invoked as
-in the Azure Functions trace~\cite{shahrad2020serverless}. The agentic workload
-is coding agents solving SWE-bench Verified tasks~\cite{jimenez2024swebench},
-run live with a local model and replayed from the published traces of
-three frontier models. We apply serverless state and memory policies to both
-and check, clause by clause, whether the contract holds.
+sandbox. The serverless workload is \NumFn{} functions from FunctionBench and
+vSwarm~\cite{kim2019functionbench,vswarm2026github}. The agentic workload
+is coding agents solving SWE-bench Verified
+tasks~\cite{jimenez2024swebench,openai2024swebenchverified}, run live with a
+local model and replayed from the published traces of three frontier models. We
+run the agents' commands under serverless state and memory policies and check,
+clause by clause, whether the contract holds.
 
-The sandbox fits agents as well as it fits functions (\cref{fig:anatomy}). The
-same microVM boots in \AgBoot{}\,s for both, and a tool call is even shorter
-than a function call (\AgExecMs\,ms against \SvExecMs\,ms). The serverless
-contract, however, does not hold for agents. Each of its five clauses breaks.
-\textbf{C1, short and standalone:} a tool call is one of \AgStepsPub{} dependent
-steps in a session, and the sandbox idles \AgIdle\% of the session while the
+The sandbox fits agents as well as it fits functions. The same microVM boots in
+\AgBoot{}\,s for both, and a tool call is even shorter than a function call
+(\AgExecMs\,ms against \SvExecMs\,ms at the median, \cref{fig:char}a). The
+serverless contract, however, does not hold for agents. Each of its five clauses
+breaks.
+\textbf{C1, short and standalone.} A tool call is one of \AgStepsPub{} dependent
+steps in a session (median), and the sandbox idles \AgIdle\% of the session while the
 model writes the next command.
-\textbf{C2, no state:} agents change the whole environment, not only their
-files, so stateless calls break \BrokenFresh\% of the time, and \BrokenWs\% even
-with the repository restored.
-\textbf{C3, one size:} a session's largest call needs \AgPeakTyp$\times$ the
-memory of its typical one.
-\textbf{C4, one cold start:} the GPU adds a second cold start, where
-prefix-cache hits fall from \HitFour\% to \HitEight\% as concurrent sessions
-grow from four to eight.
-\textbf{C5, one owner:} the model server, the harness and the sandbox each keep
+\textbf{C2, no state.} Agents change the whole environment, not only their
+repository, so stateless execution breaks \BrokenFresh\% of tool calls, and
+\BrokenWs\% even with the repository and \texttt{/tmp} restored.
+\textbf{C3, one size.} A session's commands are different programs, and its
+largest command peaks at \AgPeakTyp$\times$ the memory of its median one.
+\textbf{C4, one cold start.} The GPU adds a second cold start. On our 8\,GB GPU,
+cache hits fall from \HitTwo\% to \HitEight\% of prompt tokens as concurrent
+sessions grow from two to eight and their contexts outgrow the GPU's KV cache.
+\textbf{C5, one owner.} The model server, the harness and the sandbox each keep
 their own idle timer.
 
 We show that serverless is a \textbf{misfit} for Agentic AI, and while we
 acknowledge the similarity~\cite{dougherty2026agentic}, we urge rethinking
 serverless for Agentic AI by moving from the function abstraction to the
-inference session abstraction. We outline four session mechanisms (versioned state,
+inference session abstraction, which we call the \emph{agent session}. We outline
+four session mechanisms (versioned state,
 elastic memory, suspension while the model thinks, and joint residency of the
-sandbox and the GPU context) and show on our traces that they remove broken Agentic calls, fit
-\WMDensityPeak$\times$ more sessions per gigabyte and resume sessions
-\CSRatio$\times$ faster.
+sandbox and the GPU context), each motivated by a cost we measured.
 Our contributions are:
 \begin{itemize}\itemsep1pt
 \item \textbf{Analysis} (\cref{sec:practice}) surveys \NumSurvey{}
-serverless and agent systems, which use the same isolation mechanism under
+serverless and agent systems, which use the same isolation technologies under
 different lifecycle contracts;
 \item \textbf{Characterization} (\cref{sec:char}) measures serverless
 functions and agent tool calls side by side in the same microVM, showing how and by
 how much each of the five clauses breaks for agents;
 \item \textbf{Direction} (\cref{sec:contract}) proposes the
-session, not the function, as the unit the OS and runtime manage; four mechanisms that
-realize it; and trace-driven estimates of each one's gain.
+session, not the function, as the unit the OS and runtime manage, and four
+mechanisms that realize it.
 \end{itemize}
 We will release our framework, data and scripts.
 
 %% ================= sections/02-background =================
+\vspace{-2mm}
 \section{Background}
 \label{sec:background}
 
@@ -1972,25 +2086,26 @@ We will release our framework, data and scripts.
 \subsection{Serverless Computing}
 \label{sec:bg-serverless}
 
-Function-as-a-Service (FaaS) runs short, stateless functions on demand
+Function-as-a-Service (FaaS) runs stateless functions on demand
 (\cref{fig:anatomy}a). A client sends a request~\step{1}, the provider's front
 end places it into a sandbox -- such as a microVM~\step{2} -- that runs the
 function, warm or after a cold boot~\step{3}, the function keeps state in external storage~\step{4}, and
 the client gets the reply~\step{5}. The provider keeps the sandbox warm
-for minutes and bills per invocation~\cite{jonas2019cloud,shahrad2020serverless}.
+for a fixed or learned time after each call and bills per invocation~\cite{jonas2019cloud,shahrad2020serverless}.
 
 %% ------------------------------------------------------------------
+\vspace{-2mm}
 \subsection{Agentic AI}
 \label{sec:bg-agentic}
 
 Agentic AI refers to systems in which a large language model (LLM) does
 not just answer a single prompt, but acts as an \emph{agent} that
 pursues a goal over multiple steps~\cite{wang2024survey}. An agent
-typically runs in a loop in which it reasons about the current state, decides on
+runs in a loop in which it reasons about the current state, decides on
 an action, executes it, observes the result, and repeats until the task
 is complete~\cite{yao2023react}.
 
-\paragraph{Components.} A typical LLM agent combines:
+\paragraph{Components.} An LLM agent combines:
 (i)~a \emph{model} that plans and reasons;
 (ii)~\emph{tools}, such as code interpreters, search, databases, or
 external APIs, that the agent invokes to act on the
@@ -2005,7 +2120,7 @@ larger tasks~\cite{wu2023autogen}.
 a shell (\cref{fig:anatomy}b). In SWE-agent, OpenHands and mini-SWE-agent, the
 harness sends the conversation to the model server~\step{1}, which decodes the
 next command~\step{2}. The harness sends the command to a sandbox~\step{3}
-that runs it against the task's repository~\step{4} and appends its output to
+that runs it~\step{4} against the task's repository and appends its output to
 the conversation~\step{5}~\cite{yang2024sweagent,wang2025openhands,miniswe2026docs}.
 One run of this loop on one task is a \emph{session}, and each pass is a
 \emph{step};
@@ -2016,35 +2131,34 @@ an OS sandbox, such as a container, macOS Seatbelt or Linux
 bubblewrap~\cite{anthropic2026claudecodesandbox,openai2026codexsecurity}.
 
 \paragraph{Model serving.} The model runs on its own GPU server, separate from
-the sandbox and often run by another provider, with an engine such as vLLM or
+the sandbox and, for hosted APIs, run by another provider, with an engine such as vLLM or
 SGLang~\cite{kwon2023efficient,zheng2024sglang}. Each step re-sends the whole
-conversation. Indeed, the server reuses the key--value (KV) cache of its prefix
-instead of recomputing it; hosted APIs expire this prompt cache after
-minutes~\cite{anthropic2026caching}.
+conversation. Indeed, the server's \emph{prefill}, the pass over the prompt
+before the first new token, reuses the key--value (KV) cache of the prefix it
+already processed instead of recomputing it. Hosted APIs keep this cache for a
+time-to-live (TTL); Anthropic's API, for example, expires it 5 minutes after its
+last use by default~\cite{anthropic2026caching}.
 
-\paragraph{Execution characteristics.} Unlike traditional request\slash response
-services, such as web servers, key--value stores and serverless functions, agentic workloads are long-running and multi-step, alternate
-between LLM inference and tool execution, spend much of their time
-waiting on external calls, carry state between steps, and have
-unpredictable, input-dependent control flow and resource demands.
-\Cref{sec:char} measures each of these traits against the serverless
-contract, on the same sandbox.
+\paragraph{Execution characteristics.} Unlike request\slash response services
+such as web servers, agentic workloads have unpredictable, input-dependent
+control flow; \cref{sec:char} measures their other traits against the
+serverless contract.
 
 \begin{table*}[t]\centering\scriptsize
 \setlength{\tabcolsep}{4pt}
 %% ================= tables/practice =================
 % AUTO-GENERATED by gen_tables.py from study/lit/*_practice.csv -- DO NOT EDIT BY HAND
-\begin{tabular}{@{}>{\raggedright}p{0.118\textwidth}>{\raggedright}p{0.1\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright}p{0.115\textwidth}>{\raggedright}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright}p{0.118\textwidth}>{\raggedright}p{0.088\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright}p{0.115\textwidth}>{\raggedright}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
 \toprule
  & & \multicolumn{2}{c}{\textbf{serverless}} & \multicolumn{2}{c}{\textbf{agents}} \\
 \cmidrule(lr){3-4}\cmidrule(l){5-6}
 isolation & boundary & products & research & products & research \\
 \midrule
-\textbf{Firecracker microVM} & hardware VM & Fly.io~\cite{flyio2026architecture}, Lambda~\cite{aws2022security}, Lambda container images~\cite{brooker2023ondemand}, Lambda SnapStart~\cite{aws2026snapstart}, Lambda tenant mode~\cite{aws2025tenant}, vHive~\cite{vhive2026github} & 4~\cite{agache2020firecracker,ao2022faasnap,shin2022fireworks,ustiugov2021benchmarking} & AgentCore~\cite{aws2026agentcore}, AgentX~\cite{tokal2025agentx}, E2B~\cite{e2b2026infra}, FAME~\cite{kollorath2026fame}, Lambda MicroVMs~\cite{aws2026lambdamicrovms}, Vercel Sandbox~\cite{vercel2026sandbox} & 1~\cite{dong2026deltabox} \\[1.5pt]
-\textbf{Kata, light VM} & hardware VM & Alibaba Function Compute~\cite{alibaba2026dataplane}, Cloud Run gen2~\cite{google2026security} & 1~\cite{li2022rund} & Cloudflare Sandbox~\cite{cloudflare2026sandbox}, Docker Sandboxes~\cite{docker2026sandboxes}, Northflank~\cite{northflank2026agentinfra} & 1~\cite{huang2025trenvx} \\[1.5pt]
-\textbf{Hyper-V, full VM} & hardware VM & Azure Functions~\cite{microsoft2024flex} & -- & Azure dynamic sessions~\cite{microsoft2026dynamicsessions}, Code Interpreter~\cite{openai2026codeinterpreter}, Codex Cloud~\cite{openai2026codexcloud}, Copilot agent~\cite{github2026copilotcloudagent}, Devin~\cite{cognition2026devin}, Jules~\cite{google2026jules}, Manus~\cite{manus2026sandbox}, Runloop~\cite{runloop2026devbox} & 1~\cite{xie2024osworld} \\[1.5pt]
+\textbf{Firecracker microVM} & hardware VM & Fly.io~\cite{flyio2026architecture}, Lambda~\cite{aws2022security}, Lambda container images~\cite{brooker2023ondemand}, Lambda SnapStart~\cite{aws2026snapstart}, Lambda tenant mode~\cite{aws2025tenant} & 4~\cite{agache2020firecracker,ao2022faasnap,shin2022fireworks,ustiugov2021benchmarking} & AgentCore~\cite{aws2026agentcore}, E2B~\cite{e2b2026infra}, Lambda MicroVMs~\cite{aws2026lambdamicrovms}, Vercel Sandbox~\cite{vercel2026sandbox} & 3~\cite{dong2026deltabox,kollorath2026fame,tokal2025agentx} \\[1.5pt]
+\textbf{Kata, other light VM} & hardware VM & Alibaba Function Compute~\cite{alibaba2026dataplane}, Cloud Run gen2~\cite{google2026security} & 1~\cite{li2022rund} & Cloudflare Sandbox~\cite{cloudflare2026sandbox}, Docker Sandboxes~\cite{docker2026sandboxes}, Northflank~\cite{northflank2026agentinfra} & 1~\cite{huang2025trenvx} \\[1.5pt]
+\textbf{Hyper-V, other full VM} & hardware VM & Azure Functions~\cite{microsoft2024flex} & -- & Azure dynamic sessions~\cite{microsoft2026dynamicsessions}, Code Interpreter~\cite{openai2026codeinterpreter}, Codex Cloud~\cite{openai2026codexcloud}, Copilot agent~\cite{github2026copilotcloudagent}, Devin~\cite{cognition2026devin}, Jules~\cite{google2026jules}, Manus~\cite{manus2026sandbox}, Runloop~\cite{runloop2026devbox} & 1~\cite{xie2024osworld} \\[1.5pt]
 \textbf{gVisor} & user-space kernel & Cloud Run gen1~\cite{google2026execution} & 1~\cite{du2020catalyzer} & GKE Agent Sandbox~\cite{google2026gkeagentsandbox}, K8s agent-sandbox~\cite{kubernetes2026agentsandbox}, Modal~\cite{modal2026sandboxes} & -- \\[1.5pt]
-\textbf{container} & namespaces, cgroups & Fission~\cite{fission2026executor}, Knative~\cite{knative2026serving}, Lambda Managed Instances~\cite{aws2026managed}, OpenFaaS~\cite{openfaas2026stack}, OpenWhisk~\cite{apache2026openwhisk} & 14~\cite{akkus2018sand,alzayat2023groundhog,cvetkovic2024dirigent,datta2020valve,du2022serverless,dukic2020photons,fuerst2021faascache,jia2021boki,jia2021nightcore,oakes2018sock,saxena2022memory,wang2018peeking,wang2021faasnet,yu2023following} & Claude code execution~\cite{anthropic2026codeexecution}, Claude Managed Agents~\cite{anthropic2026managedagents}, Codex Cloud (legacy)~\cite{openai2026codexcloudlegacy}, Daytona~\cite{daytona2026sandboxes}, Gemini CLI~\cite{google2026geminicli} & 25~\cite{badertdinov2025swerebench,chan2025mlebench,chang2026llm,crewai2026codeinterpreter,jain2025r2egym,jimenez2024swebench,kang2026thunderagent,li2025continuum,liu2024agentbench,merrill2026terminalbench,microsoft2026autogenexecutors,openai2024swebenchverified,openai2026sandboxagents,openhands2026runtime,pan2025training,sweagent2026docs,wang2025openhands,wu2026crab,yang2024sweagent,yang2025swesmith,yuan2026agentic,zan2025multiswebench,zhang2026specbox,zheng2026agentcgroup,zhou2024webarena} \\[1.5pt]
+\textbf{container} & namespaces, cgroups & Fission~\cite{fission2026executor}, Knative~\cite{knative2026serving}, Lambda Managed Instances~\cite{aws2026managed}, OpenFaaS~\cite{openfaas2026stack}, OpenWhisk~\cite{apache2026openwhisk} & 14~\cite{akkus2018sand,alzayat2023groundhog,cvetkovic2024dirigent,datta2020valve,du2022serverless,dukic2020photons,fuerst2021faascache,jia2021boki,jia2021nightcore,oakes2018sock,saxena2022memory,wang2018peeking,wang2021faasnet,yu2023following} & Claude code execution~\cite{anthropic2026codeexecution}, Claude Managed Agents~\cite{anthropic2026managedagents}, Codex Cloud (legacy)~\cite{openai2026codexcloudlegacy}, Daytona~\cite{daytona2026sandboxes}, Gemini CLI~\cite{google2026geminicli} & 24~\cite{badertdinov2025swerebench,chan2025mlebench,chang2026llm,crewai2026codeinterpreter,jain2025r2egym,jimenez2024swebench,kang2026thunderagent,li2025continuum,liu2024agentbench,merrill2026terminalbench,microsoft2026autogenexecutors,openai2026sandboxagents,openhands2026runtime,pan2025training,sweagent2026docs,wang2025openhands,wu2026crab,yang2024sweagent,yang2025swesmith,yuan2026agentic,zan2025multiswebench,zhang2026specbox,zheng2026agentcgroup,zhou2024webarena} \\[1.5pt]
 OS sandbox & syscall filter & -- & -- & Claude Code~\cite{anthropic2026claudecodesandbox}, Codex CLI~\cite{openai2026codexsecurity}, Copilot CLI~\cite{github2026copilotsandboxes}, Cursor~\cite{cursor2026runmodes} & -- \\[1.5pt]
 process & none & -- & -- & -- & 2~\cite{mei2025aios,miniswe2026docs} \\[1.5pt]
 \textbf{V8 isolate, Wasm} & runtime & Cloudflare Workers~\cite{cloudflare2026security}, Fastly Compute~\cite{fastly2026sandbox}, Spin~\cite{spin2026http} & 2~\cite{gadepalli2020sledge,shillaker2020faasm} & -- & 1~\cite{langchain2026sandbox} \\[1.5pt]
@@ -2057,22 +2171,28 @@ process & none & -- & -- & -- & 2~\cite{mei2025aios,miniswe2026docs} \\[1.5pt]
 \end{table*}
 
 %% ================= sections/03-practice =================
+\vspace{-2mm}
 \section{Analysis: One Sandbox, Two Contracts}
 \label{sec:practice}
 
 \Cref{tab:practice} lists the isolation that \NumSurvey{} serverless and agent
-systems report using in their papers and documentation, from the strongest
-boundary between tenants to the weakest. Products are named, research systems,
-frameworks and benchmarks are counted and cited, and bold technologies serve
-both sides. The technologies are
+systems report using, from the strongest boundary between tenants to the
+weakest. We collected the systems from the serverless and agent literature and
+from the documentation of commercial platforms, and kept each one whose paper or
+documentation states its isolation, recording that statement (retrieved between
+29 September and 1 October 2026). Each documented offering counts once, so
+Lambda's variants are separate entries. Products and open-source platforms are
+named, research systems, frameworks, benchmarks and characterization studies are
+counted and cited, and bold technologies serve both sides. The technologies are
 the same on both sides. Besides Firecracker (\cref{sec:intro}), gVisor isolates Cloud Run's
 first-generation instances~\cite{google2026execution} and Modal and GKE's Agent
 Sandbox; light VMs, Hyper-V and containers serve both. Research follows suit, as
 \NumSvResearchDocker{} of \NumSvResearch{} serverless prototypes and
-\NumAgResearchDocker{} of \NumAgResearch{} agent frameworks, benchmarks and
-research systems run in containers. Only the extremes differ. In-process
+\NumAgResearchDocker{} of \NumAgResearch{} agent frameworks, benchmarks, research
+systems and studies run in containers. Only the extremes differ. In-process
 isolation (V8 isolates, WebAssembly) suits single-language functions rather
-than shell commands, and the OS-level sandboxes (bubblewrap, Seatbelt) that
+than shell commands, so only one agent framework uses it~\cite{langchain2026sandbox},
+and the OS-level sandboxes (bubblewrap, Seatbelt) that
 coding agents apply on a developer's machine have no serverless counterpart.
 
 What differs is the lifecycle around the sandbox. A Lambda function runs at
@@ -2083,11 +2203,12 @@ MicroVMs suspend it with memory and disk~\cite{aws2026lambdamicrovms}, E2B
 pauses and resumes it~\cite{e2b2026infra}, Daytona stops it after 15 idle
 minutes and drops its memory~\cite{daytona2026sandboxes}, and Azure deletes it
 after a 5--60 minute cooldown~\cite{microsoft2026dynamicsessions}. All of them keep
-the sandbox built for short functions and add a session that a fixed timer
-ends. \Cref{sec:char} shows why agents need the session and why a timer
-manages it poorly.
+the sandbox built for functions and add a session that a fixed timer
+ends. \Cref{sec:char} shows why agents need the session and what a fixed timer
+does not see.
 
 %% ================= sections/04-characterization =================
+\vspace{-2mm}
 \section{Same Sandbox, Different Contract}
 \label{sec:char}
 
@@ -2097,63 +2218,86 @@ manages it poorly.
 \label{fig:char}
 \end{figure*}
 
-\paragraph{Setup.} One host (dual AMD EPYC 9255, 768\,GB DRAM, an RTX~3070 with
-8\,GB, Linux 6.8) runs every workload in a Firecracker v1.16.1 microVM with two
-vCPUs and 4.3\,GB of memory, booted from a Docker image; an init agent runs each command in
-a fresh cgroup and reports its time and memory peak. The serverless workload is
-\NumFn{} Python functions from FunctionBench and
+\subsection{Methodology}
+\label{sec:method}
+
+\paragraph{Host.} One host (dual AMD EPYC 9255, 512\,GB DDR5 DRAM, an RTX~3070
+with 8\,GB, Linux 6.8) runs every workload in a Firecracker v1.16.1 microVM with
+two vCPUs and 4.3\,GB of memory, booted from a Docker image with a Linux 6.1.141
+guest kernel. A small daemon in the guest runs each command in a fresh control
+group (cgroup) and reports its time and memory peak (cgroup
+\texttt{memory.peak}, which counts the page cache).
+
+\paragraph{Serverless workload.} \NumFn{} Python functions from FunctionBench and
 vSwarm~\cite{kim2019functionbench,vswarm2026github}, with code unchanged and
-storage calls redirected to local files, each behind a warm HTTP handler
-(\NumInv{} invocations). We take their invocation times from the public Azure
-Functions trace~\cite{shahrad2020serverless}, recorded in Azure's production
-service across \NumApps{} applications, and replay them on our host. The agent workload has two parts.
-\emph{Live sessions} run mini-SWE-agent~\cite{miniswe2026docs} with Qwen3-4B
-(AWQ) on vLLM~\cite{kwon2023efficient}, whose KV cache holds \KVCapTok{} tokens,
-on \NumTasks{} SWE-bench Verified tasks~\cite{openai2024swebenchverified} from
+storage calls redirected to local files, each behind an HTTP handler and called
+with its default input. Each
+function boots cold \NumSvColdPer{} times, serves \NumSvWarmPer{} warm calls and
+is restored once from a snapshot (\NumInv{} invocations).
+
+\paragraph{Agent workload.} \emph{Live sessions} run
+mini-SWE-agent 2.4.6~\cite{miniswe2026docs} with Qwen3-4B, quantized to 4-bit
+weights with AWQ, on vLLM 0.30.0~\cite{kwon2023efficient}, whose KV cache holds
+\KVCapTok{} tokens, on
+\NumTasks{} SWE-bench Verified tasks~\cite{openai2024swebenchverified} from
 \NumRepos{} repositories, twice each (\NumLiveSess{} sessions, \NumLiveSteps{}
 steps). \emph{Replayed sessions} re-execute, in order and without any model, the
-shell commands that Claude 4.5 Sonnet, GPT-5 mini and GLM-5 issued on the same
+shell commands that Claude Sonnet 4.5, GPT-5 mini and GLM-5 issued on the same
 tasks in their published SWE-bench traces (\NumPubSess{} sessions, \NumPubCalls{}
-commands). The small local model rarely changes its environment, so state and
-memory results come from replayed sessions, timing and GPU results from live
-ones.
+commands). Replayed the same way (below), \LocalSess{} of the local model's
+sessions break only \LocalBrokenFresh\% of their commands in a fresh microVM and
+\LocalBrokenWs\% with the repository and \texttt{/tmp} restored, so state and
+memory results come from the frontier models' replayed sessions and GPU results
+from the live ones. For timing we name the source of each result; the published
+traces carry the frontier models' timestamps.
 
-\paragraph{Serverless policies.} To test whether agent state survives
-serverless execution, we run each replayed session several times. The
+\paragraph{Policies.} To test the serverless contract on agent commands, we run
+each replayed session once as a control and once under each policy below. The
 \emph{control} run executes the session's commands in order in one microVM, as
-the agent did. Three policies then apply serverless practice to every command.
+the agent did, and as agent sandbox services do by keeping one sandbox per
+session~\cite{aws2026agentcore,e2b2026infra}. Three policies then apply
+serverless practice to every command.
 \emph{Fresh} runs each command in a new microVM, as a stateless function runs.
-\emph{Fresh+files} also copies the task's repository out after each command and
-back in before the next, as serverless agent
-systems do~\cite{tokal2025agentx,kollorath2026fame}. \emph{Reset} keeps one
+\emph{Fresh+files} also saves the repository's changes (except files that
+\texttt{git} ignores) and the files in \texttt{/tmp} after each command and
+restores them before the next, as serverless agent systems keep their files in
+external storage~\cite{tokal2025agentx,kollorath2026fame}. \emph{Reset} keeps one
 microVM but rolls it back to its initial snapshot after each command, as
 Groundhog does between requests~\cite{alzayat2023groundhog}. A fourth policy
-gives each command a fixed memory limit, as a function has. A command is
-\emph{broken} when its output under a policy differs from its output in the
-control run. We count only the \NumPubComparable{} commands whose control
-output matches the output in the published run (ignoring digits such as
-timings), so that every difference comes from the policy and none from replay.
+gives each command a fixed memory limit of 128, 256, 512 or 1,024\,MiB, as a
+function has. A command is \emph{broken} when, under a policy, its exit code
+differs from the published run's or its output shares fewer than 90\% of its
+characters with the published output, with digits masked. We count only the
+\NumPubComparable{} \emph{comparable} commands, which the control run reproduces
+by this test, so that every difference comes from the policy and
+none from replay. \Cref{sec:time,sec:state,sec:memory,sec:lifecycle,sec:owners}
+test clauses C1 to C5 in order.
 
-\subsection{A short call inside a long session}
+\vspace{-2mm}
+\subsection{A tool call is one step of a dependent loop}
 \label{sec:time}
 
 The sandbox is not what differs. The same microVM boots in \SvBootMs\,ms for a
-function and \AgBootMs\,ms for an agent (\cref{fig:char}a), and the platform adds
+function and \AgBootMs\,ms for an agent (\cref{fig:char}a, medians with bars
+from the 10th to the 90th percentile, p10--p90), and our HTTP handler adds
 \SvOverheadMs\,ms to a warm function call while the harness adds
 \AgHarnessMs\,ms to a tool call. Tool calls are even shorter than functions. The
 median replayed command runs for \AgExecMs\,ms, against \SvExecMs\,ms for a warm
 function, and the slowest 1\% stay under \AgExecPnn\,s (\cref{fig:char}b).
 
 What differs is what surrounds the call. Before each command the live model
-decodes for \AgDecode\,s (median), and in the frontier models' runs consecutive
-commands are \AgGap\,s apart (\AgGapPnn\,s at p99). The model takes
-\AgShareLLM\% of a live session, the sandbox \AgShareTool\%. A function call
+decodes for \AgDecode\,s at the median, and in the frontier models' runs
+consecutive commands are \AgGap\,s apart at the median and \AgGapPnn\,s at the
+99th percentile. From a live session's first command to its last, the sandbox
+runs commands \AgBusy\% of the time and idles \AgIdle\% (medians over the
+\NumLiveSess{} live sessions). A function call
 ends when it returns. A tool call is one of \AgStepsPub{} steps in a session
 that lasts \AgSessMin{} minutes (medians over the \NumPubSess{} replayed
 sessions), and each step depends on the previous one's output. In the live
 session of \cref{fig:timeline}, the sandbox runs \TLCalls{} commands but is busy
-for \TLBusy\% of the \TLMin{} minutes, and the microVM's host memory grows to
-\TLHostMB\,MB in seconds and never shrinks.
+for \TLBusy\% of the \TLMin{} minutes, and the microVM's host memory reaches 95\% of
+its \TLHostMB\,MB peak within \TLHostRiseS\,s and stays at \TLHostLowMB\,MB or more
+until the session ends.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/timeline.pdf}
@@ -2162,15 +2306,17 @@ for \TLBusy\% of the \TLMin{} minutes, and the microVM's host memory grows to
 \end{figure}
 
 \begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{figures/lifecycle.pdf}
-\caption{Cold starts (a) and GPU cache hits (b).}
-\label{fig:lifecycle}
-\end{figure}
-
-\begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/state.pdf}
 \caption{Broken calls (a) and one shared sandbox (b).}
 \label{fig:state}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/lifecycle.pdf}
+\caption{GPU cache hits as live sessions share one GPU, with the median
+prefill time above each bar.}
+\label{fig:lifecycle}
+\vspace{-3mm}
 \end{figure}
 
 Other agent characterizations report the same idleness~\cite{kondrashov2026rethinking,chang2026llm}.
@@ -2178,50 +2324,32 @@ Other agent characterizations report the same idleness~\cite{kondrashov2026rethi
 \insight{1}{A tool call is one turn of a dependent loop, and the sandbox idles
 \AgIdle\% of the session while holding its memory.}
 
-\subsection{Same cold-start rate, different cold start}
-\label{sec:lifecycle}
-
-Serverless platforms keep a sandbox warm after each call, for a
-fixed time-to-live (TTL) or for a time learned from a histogram of each application's idle
-times~\cite{shahrad2020serverless}. We apply the same policies with the same
-code to the Azure trace and to the agent sessions. The cold-start rates are
-alike. With a ten-minute TTL, \KASvTenMin\% of function calls and \KAAgTenMin\%
-of replayed tool calls start cold, and the histogram policy gives \KASvHybrid\%
-and \KAAgHybrid\% (\cref{fig:lifecycle}a). For agents even this is generous, since
-\AgGapUnderMin\% of inter-command gaps are under a minute, so with a TTL of
-5 minutes or more only a session's first call starts cold.
-
-The cost of a cold start is what differs. A function loses nothing, as it boots
-and starts its runtime in \SvColdCost\,s. An agent's sandbox holds the session,
-so tearing it down means saving its \SnapMemGB\,GB of memory (\SnapSave\,s)
-and restoring it (\SnapRestoreMs\,ms), or losing the session. Aries finds that
-tearing sandboxes down after each call, with snapshots, raises total cost
-4.9-fold~\cite{kondrashov2026rethinking}.
-Yet a TTL that never expires holds the microVM through every pause in which the
-model thinks.
-
+\vspace{-2mm}
 \subsection{Agent state is the whole sandbox}
 \label{sec:state}
 
-A serverless platform keeps nothing from one call to the next. Each call
-starts in a clean sandbox, whether a container or a microVM, and any state that
-must survive lives in external storage. For agents this breaks commands. Running
+A serverless platform guarantees no state from one call to the next. It is free
+to run each call in a new sandbox, whether a container or a microVM, so any
+state that must survive lives in external storage. For agents this breaks commands. Running
 each replayed command in a fresh microVM breaks \BrokenFresh\% of them, in all
 \SessFresh{} sessions (\cref{fig:state}a, whiskers span the three models).
-Copying the repository out and back in around each command (+ files) still
-breaks \BrokenWs\%, in \SessWs{} sessions, because agents also change files
-outside their repository. In one Claude~4.5 Sonnet session, the agent runs
-\texttt{pip install -e .}, which installs a \texttt{pytest} program into the
-image's Python under \texttt{/opt}; the next command, \texttt{pytest}, then fails
-with exit code \ExRc{} (command not found), because only the repository was
-restored. Rolling back after every command, as Groundhog does, breaks as many
-commands, although the rollback itself takes only \ResetRestoreMs\,ms plus a
+Saving the repository and \texttt{/tmp} after each command and restoring them
+before the next (+files) still breaks \BrokenWs\%, in \SessWs{} sessions,
+because agents also change files elsewhere on the disk, and the copy takes
+\WsSaveMs\,ms out and \WsRestoreMs\,ms back in (medians over commands), against
+the \AgExecMs\,ms the median command runs. In one Claude Sonnet~4.5 session, the
+agent runs \texttt{pip install -e .}, which installs a \texttt{pytest} program
+into the image's Python under \texttt{/opt}; the next command, \texttt{pytest},
+then fails with exit code \ExRc{} (command not found), because \texttt{/opt} was
+not restored. Rolling back after every command, as Groundhog does, breaks
+\BrokenResetN{} of the \NumPubComparable{} commands, as many as a fresh microVM, although the rollback itself takes only \ResetRestoreMs\,ms plus a
 \ResetRevertMs\,ms disk revert.
 
 Keeping all of a session's commands in one sandbox breaks nothing, but the
-sandbox then accumulates the session's changes. Every replayed session changes
-files outside its repository, \CenOutsideMed{} at the median over the
-\NumPubSess{} sessions and up to \CenOutsideMax{} in one session (Python
+sandbox then accumulates the session's changes. In \CenOutside{} of the
+\NumPubSess{} replayed sessions the agent changes files outside its repository,
+\CenOutsideMed{} at the median over all \NumPubSess{} sessions and up to
+\CenOutsideMax{} in one session (Python
 bytecode caches excluded), and \CenTmp{} sessions leave files in \texttt{/tmp}
 (\cref{fig:state}b). A platform that reused such a sandbox for the next session,
 as serverless reuses a warm sandbox for the next call, would hand one session's
@@ -2230,47 +2358,82 @@ because they trust each other~\cite{akkus2018sand}. Commands written by a model
 that reads untrusted input earn no such trust, so a sandbox can serve only one
 session.
 
-\insight{2}{Agent state is the whole sandbox, so one sandbox per session is the
-only safe unit, and a cold start loses the session.}
+\insight{2}{Agent state is the whole sandbox, not only the repository, so each
+session must keep its own sandbox whole between commands.}
 
+\vspace{-2mm}
 \subsection{One memory size fits no session}
 \label{sec:memory}
 
-A function's memory barely moves, with a peak \SvPeakTyp$\times$ its mean at the
-median, so one configured size fits every call (\cref{fig:char}c). An agent
-session's largest call needs \AgPeakTyp$\times$ the memory of its typical call
-(median over sessions), and \AgPeakTypMax$\times$ in the most extreme session. A
-serverless-style fixed limit must therefore be sized for the rare peak, making
-such an approach limited. A
-128\,MB limit breaks \CapABroken\% of the calls and 256\,MB breaks \CapBBroken\%, with
-\CapAOOM{} and \CapBOOM{} calls killed by the OOM killer (\cref{fig:char}d).
-Only 512\,MB is safe, \SafeOverTyp$\times$ what the typical call uses. Others
+A function runs one program, and its handler, interpreter included, peaks at
+\SvPeakTyp$\times$ its mean memory (median over functions), so one configured
+size fits every call (\cref{fig:char}c). A session's commands are different
+programs, each in its own cgroup, and a session's largest command peaks at
+\AgPeakTyp$\times$ the memory of its median command (median over sessions); the
+``typical'' of \cref{fig:char}c is a function's mean and a session's median
+command. A serverless-style fixed limit must therefore be sized for the largest
+command, making such an approach limited. We rerun every replayed command under each fixed limit and count
+it as failed when the kernel's out-of-memory (OOM) killer kills one of its
+processes or, for a comparable command, the command breaks. A 128\,MiB limit fails \CapAFail\% of the
+\CapCalls{} commands and 256\,MiB \CapBFail\%, and even 512\,MiB fails
+\CapCFailN{} of them (\cref{fig:char}d). Only 1\,GiB fails none,
+\SafeOverFloor$\times$ the \GuestFloorMB\,MB that the guest OS holds between
+commands (median over live sessions). Others
 report the same burstiness, with tool-call memory peaking at up to 15.4$\times$
 its average~\cite{zheng2026agentcgroup} and one session's sandbox reaching
 28\,GB~\cite{chang2026llm}.
 
-\insight{3}{Agent memory is bursty, so a fixed size either breaks calls or
-reserves memory that sits idle outside rare peak calls.}
+\insight{3}{A session's largest command peaks at \AgPeakTyp$\times$ its median
+command, so a fixed size either fails commands or reserves \SafeOverFloor$\times$
+what the guest OS holds between commands.}
 
-\subsection{GPU context is a second cold start}
-\label{sec:gpu}
+\vspace{-2mm}
+\subsection{Cold starts in the sandbox and on the GPU}
+\label{sec:lifecycle}\label{sec:gpu}
+
+Serverless platforms keep a sandbox warm after each call, for a fixed TTL or for
+a time learned from each application's idle
+times~\cite{shahrad2020serverless}. Inside an agent session such a timer never
+needs to expire. In the frontier models' runs, \AgGapUnderMin\% of the gaps between
+commands are under a minute and the longest is \AgGapMax\,s, so with any TTL
+above \AgGapMax\,s only a session's first command starts cold.
+
+The cost of a cold start is what differs. A function keeps no state across
+calls, so a cold start costs it only time, \SvColdTotal\,s to boot, start its
+runtime and serve a first call that imports its libraries again
+(\SvColdExecMs\,ms against \SvExecMs\,ms warm; medians over the functions' cold
+starts). An agent's sandbox holds the session,
+so tearing it down means saving its memory or losing the session. Saving the
+memory of a \SnapMemGB\,GB function microVM, the size of our agent sandboxes,
+took \SnapSave\,s, and resuming from the snapshot file, still in the host's page
+cache, took \SnapRestoreMs\,ms (medians over the \NumFn{} functions), after
+which the microVM loads its pages on first access. Aries, an experimentation
+framework for agentic serving infrastructure, finds that
+tearing sandboxes down after each call, with snapshots, raises total cost
+4.9-fold~\cite{kondrashov2026rethinking}.
+Yet a TTL that never expires holds the microVM through every pause in which the
+model thinks.
 
 An agent session holds a second piece of state, its context in the model
 server, for which serverless has no word. Each step re-sends the conversation,
 \AgPromptTok{} tokens at the median, and the server reuses the prefix it cached,
 \AgCacheHit\% of the prompt in a live session. On a shared GPU, other sessions evict
-that prefix between steps. We replay the live sessions' conversations at 1 to 8
-concurrent sessions with their recorded gaps, generating one token per step to
-isolate prefill. Up to four sessions, \HitFour\% or more of the prompt hits the
-cache and the median prefill takes \LatFour\,s; at six and eight, whose combined
-context is \CtxCapSix{} and \CtxCapEight$\times$ the \KVCapTok-token KV cache,
-hits fall to \HitSix\% and \HitEight\% and the median prefill, printed above each
-bar in \cref{fig:lifecycle}b, rises to \LatSix\,s and \LatEight\,s. On
+that prefix between steps. We replay the conversations of 1, 2, 4, 6 and 8 live
+sessions at the same time, with their recorded gaps, generating one token per step to
+isolate prefill, and we empty the cache before each run. With one and two
+sessions, \HitOne\% and \HitTwo\% of prompt tokens hit the cache and the median
+prefill takes \LatOne{} and \LatTwo\,s; at four, six and eight, whose largest
+prompts sum to \CtxCapFour, \CtxCapSix{} and \CtxCapEight$\times$ the
+\KVCapTok-token KV cache, hits fall to \HitFour\%, \HitSix\% and \HitEight\% and
+the median prefill time, which includes waiting for the GPU, rises to \LatFour,
+\LatSix{} and \LatEight\,s (printed above each bar in \cref{fig:lifecycle}). On
 datacenter GPUs, Yuan et al.\ measure hits collapsing to
 16--26\%~\cite{yuan2026agentic}.
 
-\insight{4}{An agent session starts cold twice, in the sandbox and on the GPU.}
+\insight{4}{An agent session starts cold twice, in the sandbox and on the GPU,
+once the sessions' contexts outgrow the GPU's KV cache.}
 
+\vspace{-2mm}
 \subsection{Three owners, three timers}
 \label{sec:owners}
 
@@ -2278,9 +2441,9 @@ A function call has one owner, the platform. An agent session has three, each
 with its own timer (\cref{fig:anatomy}b). The harness and the sandbox are
 separate on purpose. The harness is trusted code that holds the conversation and
 the user's credentials, while the sandbox runs the untrusted commands, and the
-two often run on different machines, for example a harness on a laptop driving
-a cloud sandbox~\cite{e2b2026infra}. The model server keeps the context
-cached for minutes~\cite{anthropic2026caching}, the harness ends the session,
+two can run on different machines, for example a harness on a laptop driving
+a cloud sandbox~\cite{e2b2026infra}. Anthropic's API keeps the context
+cached for 5 minutes after its last use~\cite{anthropic2026caching}, the harness ends the session,
 and the sandbox service stops an idle sandbox~\cite{aws2026agentcore,e2b2026infra}. None knows whether the model is
 thinking, a command is running or the user has left.
 
@@ -2288,27 +2451,32 @@ thinking, a command is running or the user has left.
 owns it.}
 
 %% ================= sections/05-contract =================
+\vspace{-2mm}
 \section{Proposed Solution}
 \label{sec:contract}\label{sec:potential}
 
 \Cref{tab:contract} summarizes our findings. For each clause of the serverless
 contract, it compares a function with an agent tool call and lists what the OS
-would have to manage to serve agents.
+would have to manage to serve agents. Keeping one sandbox for the whole session,
+as our control runs and today's agent sandbox services do, repairs only C2. The
+sandbox still idles, a fixed size still fails commands or reserves unused
+memory, the GPU context still goes cold, and three owners still keep three
+timers.
 
 \begin{table*}[t]\centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{0.155\textwidth}p{0.14\textwidth}p{0.47\textwidth}p{0.2\textwidth}@{}}
+\begin{tabular}{@{}p{0.155\textwidth}p{0.14\textwidth}p{0.457\textwidth}p{0.2\textwidth}@{}}
 \toprule
 serverless clause & function & agent tool call & the OS should manage \\
 \midrule
 short and standalone & \SvExecMs\,ms, independent & \AgExecMs\,ms, one of
-  \AgStepsPub{} dependent steps; sandbox idle \AgIdle\% & the session's phases (M3) \\
+  \AgStepsPub{} dependent steps (median); sandbox idle \AgIdle\% & the session's phases (M3) \\
 no state & kept externally & \BrokenFresh\% broken if stateless,
-  \BrokenWs\% with the repository restored & versioned state (M1) \\
-one size & peak \SvPeakTyp$\times$ mean & peak \AgPeakTyp$\times$
-  the typical call; 128\,MB breaks \CapABroken\% & elastic envelope (M2) \\
-one cold start & \SvColdCost\,s, nothing lost & session lost or
-  saved (\SnapSave\,s); prefill \LatFour$\rightarrow$\LatEight\,s & joint residency (M4) \\
+  \BrokenWs\% with repository and \texttt{/tmp} restored & versioned state (M1) \\
+one size & peak \SvPeakTyp$\times$ mean & largest command \AgPeakTyp$\times$
+  the median one; 128\,MiB fails \CapAFail\% & elastic envelope (M2) \\
+one cold start & \SvColdTotal\,s, nothing lost & session lost or
+  saved (\SnapSave\,s); prefill \LatTwo\,s at 2 sessions, \LatEight\,s at 8 & joint residency (M4) \\
 one owner & the platform & model server, harness, sandbox, three timers &
   a session object \\
 \bottomrule
@@ -2317,81 +2485,91 @@ one owner & the platform & model server, harness, sandbox, three timers &
 \label{tab:contract}
 \end{table*}
 
-\begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{figures/potential.pdf}
-\caption{Estimated potential of the four session mechanisms.}
-\label{fig:potential}
-\end{figure*}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/gaps.pdf}
+\caption{What each session mechanism would replace (gray) and the operation it
+would use (teal), measured on our host.}
+\label{fig:gaps}
+\end{figure}
 
 \paragraph{Why today's fixes fall short.} Each fix repairs one clause for one
-owner. Serverless agent systems keep only the
-repository~\cite{tokal2025agentx,kollorath2026fame}, per-call
+owner. Serverless agent systems keep only the agent's
+files~\cite{tokal2025agentx,kollorath2026fame}, per-call
 rollback~\cite{alzayat2023groundhog} discards the agent's work, and a shared
-sandbox~\cite{akkus2018sand} trusts every command (\cref{sec:state}). Agent
+sandbox~\cite{akkus2018sand} trusts every command (\cref{sec:state}). Stateful
+serverless keeps the state a developer declares, in durable functions and
+objects~\cite{burckhardt2021durable,cloudflare2026durableobjects},
+actors~\cite{bernstein2014orleans,moritz2018ray}, shared stores and
+logs~\cite{sreekanti2020cloudburst,barcelona2019crucial,zhang2020beldi,jia2021boki}
+or shared memory~\cite{shillaker2020faasm}, not the file system that
+model-written commands change. Snapshots, caches and pre-imported packages make
+serverless cold starts
+cheap~\cite{oakes2018sock,du2020catalyzer,ustiugov2021benchmarking,ao2022faasnap,fuerst2021faascache},
+but they restore a function's initial state, not a session's. Agent
 sandboxes pause~\cite{e2b2026infra,aws2026lambdamicrovms} and research systems
 checkpoint every step~\cite{dong2026deltabox,wu2026crab}, but idle timers still
 ignore the model. Serving systems keep or offload KV
-caches~\cite{abhyankar2024infercept,li2025continuum,kang2026thunderagent}
-without seeing the sandbox, and other work overlaps tools with
+caches~\cite{abhyankar2024infercept,li2025continuum,kang2026thunderagent} and
+reuse them across turns~\cite{gao2024cachedattention,yu2025pensieve,qin2025mooncake},
+and serverless LLM serving cuts the model's cold start~\cite{fu2024serverlessllm},
+all without seeing the sandbox. Other work overlaps tools with
 thinking~\cite{sui2026parallelizing,zhang2026specbox} or calls for an agent
 OS~\cite{steinder2026agent}. No layer manages the whole session.
 
 \paragraph{The session as the unit.} We propose that the OS manage an \emph{agent session} as it manages a process,
 as one object that bundles the sandbox, the session's context on the model
-server and its place in the harness's loop. The session, not the call, is then
-scheduled, sized, versioned and torn down, through the four mechanisms below. We
-estimate what each one gains with a trace-driven simulation. A script replays
-every recorded session (its commands, their timing and their memory peaks) and
-charges each mechanism the costs we measured on our host, such as the snapshot
-save and restore, the host-to-GPU copy rate and the prefill rate. The
-simulation assumes that each mechanism knows in advance what it needs and that
-sessions do not compete, so its estimates are upper bounds
-(\cref{fig:potential}).
+server and its place in the harness's loop. By the OS we mean every layer that
+runs the session's sandbox or its model, namely the host kernel, the virtual
+machine monitor, the sandbox service and the model server. The session object
+lives with the sandbox service, and the harness reports the session's phase to
+it through the tool protocol~\cite{mcp2024}. The session, not the call, is then
+scheduled, sized, versioned and torn down, through the four mechanisms below.
+We have not built them yet, so for each we give the measured costs that
+motivate it; \cref{fig:gaps} sets the operation each would use against what it
+would replace.
 
 \emph{M1, versioned state.} Snapshot the session's memory and disk,
-copy-on-write, after each command. In \cref{sec:state}, starting each command in
-a clean sandbox lost the packages the agent had installed and broke a third of
-its commands; keeping every version of the whole sandbox removes this breakage.
-Versions also make \emph{undo} cheap. Agents return to an earlier state to retry
-a failed step or try another path~\cite{dong2026deltabox}, and without versions
-the platform rebuilds that state by re-running every earlier command in a new
-sandbox, \RBReplay\,s at the median. Restoring a snapshot and a copy-on-write
-disk clone takes \RBSnapMs\,ms, \RBRatio$\times$ less (\cref{fig:potential}d).
+copy-on-write, after each command. The session then keeps its whole environment,
+which stateless execution lost in \cref{sec:state}, and can return to any earlier
+command to retry a failed step or try another path~\cite{dong2026deltabox}. Our
+reset policy measured the cost of such a return, \ResetRestoreMs\,ms to restore a
+microVM snapshot and \ResetRevertMs\,ms to revert its copy-on-write disk.
+Without versions, rebuilding the session means re-running its commands in a fresh
+microVM, which took \RerunS\,s at the median in our 1\,GiB replays
+(\cref{fig:gaps}a). Taking a version costs more than restoring one. A full
+snapshot of our \SnapMemGB\,GB microVM took \SnapSave\,s, longer than
+\AgGapUnderSave\% of the gaps between replayed commands, so versions must be
+incremental and taken while the model decodes, as DeltaBox and Crab
+do~\cite{dong2026deltabox,wu2026crab}.
 
-\emph{M2, elastic memory.} Give each session a memory envelope, a small floor
+\emph{M2, elastic memory.} Give each session a memory envelope, a floor
 between commands that grows for the command that needs it (ballooning,
-hot-plug or a cgroup limit) and shrinks after. A fixed memory size that never
-breaks a command must cover the session's peak for its whole life,
-\WMFixedPeakGB\,GB on average, and the provider pays for that memory whether it
-is used or not. The envelope keeps only the memory that the microVM's guest OS
-uses between commands (\GuestFloorMB\,MB, median over live sessions) and adds
-each command's peak while it runs. It reserves \WMElasticGB\,GB, fitting
-\WMDensityPeak$\times$ more sessions per gigabyte than the fixed peak and
-\WMDensityVM$\times$ more than 4\,GB microVMs (\cref{fig:potential}a).
+hot-plug or a cgroup limit) and shrinks after. Of the fixed sizes we tested,
+only 1\,GiB fails no command (\cref{sec:memory}), and the platform reserves that
+1\,GiB for the whole session, \SafeOverFloor$\times$ the \GuestFloorMB\,MB the
+guest OS uses between commands (median over live sessions,
+\cref{fig:gaps}b). Platforms that bill configured memory, as Lambda does, charge
+for the whole 1\,GiB whether the session uses it or not.
 
 \emph{M3, suspension while the model thinks.} Replace the three timers with one
 that knows the session's phase (model decoding, command running, waiting for
-the user). Snapshot the sandbox after a configurable idle period; the snapshot
-(\SnapSave\,s) is off the critical path but holds the memory until done.
-Restore it when the next command arrives. With a 5\,s configurable period,
-memory is free \SusFreeFive\% of the time, and \SusResumeFive\% of steps wait for
-a \SnapRestoreMs\,ms restore, adding \SusAddFive\,ms per step on average against
-the \AgGap\,s each waits for the model. With 1\,s, memory is free
-\SusFreeOne\% of the time at \SusAddOne\,ms per step (\cref{fig:potential}b).
+the user). Snapshot the sandbox once the model has decoded for an idle period that
+the platform sets, and restore it when the next command arrives. Lambda
+MicroVMs already suspend a sandbox after a configured idle window, but their
+timer does not know the phase~\cite{aws2026lambdamicrovms}. On our host, saving a microVM's memory took
+\SnapSave\,s and resuming from it \SnapRestoreMs\,ms, while the live model
+decoded for \AgDecode\,s before each command and the frontier models' commands
+were \AgGap\,s apart (all medians, \cref{fig:gaps}a).
 
 \emph{M4, joint residency.} Move the sandbox and the GPU context together, so a
 suspended session's KV cache goes to host DRAM instead of being dropped and
-streams back while the sandbox restores. In our GPU experiment, where eight live
-sessions share one GPU (\cref{sec:gpu}), the model server recomputes evicted
-context at \PrefillRate{} tokens/s, \KVRecompTurn\,s per turn at the median.
-Copying the KV cache back from host DRAM at \HtoD\,GB/s takes \KVReloadTurnMs\,ms
-(\cref{fig:potential}c), \KVSpeedup$\times$ less. Resuming a paused session
-takes \CSSerial\,s if the sandbox restore and a re-prefill run in sequence,
-\CSJointMs\,ms if the context streams back during the restore
-(\CSRatio$\times$ faster), and \CSLost\,s if the session was lost
-(\cref{fig:potential}d).
+streams back while the sandbox restores, as serving systems already keep or
+offload KV caches across a tool call~\cite{abhyankar2024infercept,li2025continuum}.
+With context evicted, the median prefill time rose from \LatTwo\,s with two
+sessions to \LatEight\,s with eight (\cref{sec:gpu}, \cref{fig:gaps}a).
 
 %% ================= sections/07-discussion =================
+\vspace{-2mm}
 \section{Discussion}
 \label{sec:discussion}
 
@@ -2404,22 +2582,34 @@ alone cannot run the mechanisms of \cref{sec:potential}, because it does not see
 the model is decoding (M3) or hold the KV cache (M4). It needs that information
 from the harness and the model server, either because one provider runs all
 three~\cite{aws2026agentcore} or because the harness passes it through the tool
-protocol~\cite{mcp2024}.
+protocol~\cite{mcp2024}. M1, M3 and M4 also copy session memory, and with it any
+secrets and random state it holds~\cite{brooker2021uniqueness}, and M4's host
+copy of the KV cache encodes the conversation, which shared KV caches already
+leak across tenants~\cite{wu2025promptpeek}, so these copies need the sandbox's
+isolation.
 
-\paragraph{Limitations.} We measure one host, one 8\,GB GPU and one small
-model, whose slow decoding dominates live timing; faster models shorten the gaps
-M3 exploits. Replayed traces show where a broken call diverges, not
-what the agent would do next. Our functions run behind one HTTP handler, the
-Azure invocation times we replay have one-minute resolution, and our estimates
-assume an oracle and no contention.
+\vspace{-2mm}
+\paragraph{Limitations.} We measure one host, one 8\,GB GPU and one
+4-billion-parameter model, which decodes for \AgDecode\,s before each command
+(median); faster models shorten the gaps M3 exploits. The model server, the
+harness and the sandbox share that host, so our timings include no network round
+trip between them. We study coding agents on \NumTasks{} SWE-bench tasks, which
+act through a shell; agents with other tools remain to be measured. Replayed
+traces show where a broken call diverges, not what the agent would do next. Our
+functions run behind one HTTP handler with their default inputs, and we
+have not yet built M1--M4, so we report the costs that motivate them, not their
+gains.
 
 %% ================= sections/08-conclusion =================
+\vspace{-2mm}
 \section{Conclusion}
 \label{sec:conclusion}
 
-The sandbox fits agents, but the serverless contract does not. Making the
-session the OS's unit removes broken calls, reserves \WMDensityPeak$\times$ less
-memory and resumes sessions \CSRatio$\times$ faster. Agents are not functions.
+AI agents are not functions, agents run in sandboxes as serverless functions,
+but the serverless contract doesn't apply to them. Serverless, as it stands, is
+a misfit for agents that act through a shell. The OS should therefore manage the
+agent session, not the function; building and measuring the four session
+mechanisms is our next step.
 
 
 \bibliographystyle{ACM-Reference-Format}
