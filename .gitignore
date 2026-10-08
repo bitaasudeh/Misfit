@@ -6,13 +6,22 @@
 *.out
 # Python caches
 __pycache__/
-# The study's data, code and VM images stay out of git (about 268 GB),
-# except the files the paper is generated from.
-study/*
-!study/lit/
-!study/bench/
-study/bench/*
-!study/bench/pcie_bw.py
-!study/results/
-study/results/*
-!study/results/pcie_bw.json
+
+# Simulated PC reviews written under real committee members' names: never publish
+reviews/
+
+# The study: code, results, logs and small traces are tracked. Left out because
+# they are too big for GitHub (100 MB per file) or are rebuilt/downloaded:
+study/.venv-agent/
+study/.venv-llm/
+study/xfs.img
+study/fc/images/
+study/fc/vmlinux
+study/fc/fc-agent
+study/vSwarm/
+study/functionbench/
+study/traces/azure2019.tar.xz
+study/traces/*.anon.d01.csv
+# ...but the experiment logs are data, so keep them despite *.log above
+!study/logs/**
+!study/pip-vllm.log

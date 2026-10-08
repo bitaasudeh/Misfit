@@ -1,0 +1,4 @@
+e6_c1_p0   sess=1 calls=   5 hit p50=0.921 mean=0.926 calls<50%hit=  0.0% recomputed=692/9572 (7.2%) llm p50=12.6s p90=23.7s preempt=0.0 kv p90=0.13
+e6_c2_p0   sess=2 calls=  53 hit p50=0.954 mean=0.952 calls<50%hit=  0.0% recomputed=8785/223361 (3.9%) llm p50=9.8s p90=28.8s preempt=0.0 kv p90=0.27
+e6_c4_p0   sess=4 calls=  67 hit p50=0.961 mean=0.937 calls<50%hit=  0.0% recomputed=18957/396669 (4.8%) llm p50=10.3s p90=25.1s preempt=0.0 kv p90=0.56
+e6_c4_p60  sess=4 calls=  75 hit p50=0.968 mean=0.929 calls<50%hit=  0.0% recomputed=27800/503480 (5.5%) llm p50=10.8s p90=39.7s preempt=0.0 kv p90=0.67

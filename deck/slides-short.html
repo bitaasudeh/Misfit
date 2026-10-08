@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents vs Serverless</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#EFF3F1; --paper:#FFFFFF; --sunk:#E4EAE7;
+  --ink:#121D1B; --body:#2C3A37; --mute:#66756F; --rule:#D3DBD7; --hair:#E6ECE9;
+  --green:#127A4E; --green-f:#D9F0E4;
+  --blue:#2560CE; --blue-f:#DFE9FC;
+  --purple:#6A3EA1; --purple-f:#EDE4FA;
+  --orange:#B23C08; --orange-f:#FAE3D6;
+  --gold:#9A6710; --gold-f:#FBF1DC; --red:#A5251A; --red-f:#FBE0DD;
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0B1211; --paper:#141D1B; --sunk:#0F1817;
+  --ink:#E9F0ED; --body:#C3CFCA; --mute:#8A9A94; --rule:#27332F; --hair:#1E2927;
+  --green:#43C288; --green-f:#0E3122; --blue:#7FA7F7; --blue-f:#122343;
+  --purple:#B58BF0; --purple-f:#241839; --orange:#F08048; --orange-f:#361509;
+  --gold:#D9AC55; --gold-f:#33260C; --red:#EE8478; --red-f:#3A1512;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ground);color:var(--body);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+.slide{position:fixed;inset:0 0 54px 0;padding:clamp(18px,4vh,44px) clamp(16px,5vw,72px);display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .45s,transform .45s,visibility 0s linear .45s;overflow-y:auto}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .45s}
+.slide.prev{transform:translateX(-30px)}
+.inner{max-width:1240px;width:100%;margin:auto;display:flex;flex-direction:column}
+.kick{font-family:var(--mono);font-size:clamp(11px,1.1vw,13px);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+h1{font-size:clamp(34px,5.6vw,72px);line-height:1;letter-spacing:-.028em;font-weight:700;color:var(--ink);margin:0 0 14px}
+h2{font-size:clamp(26px,3.6vw,46px);line-height:1.06;letter-spacing:-.02em;font-weight:700;color:var(--ink);margin:0 0 20px}
+.lead{font-size:clamp(16px,1.7vw,22px);line-height:1.45;max-width:60ch;margin:0 0 22px}
+.lead b{color:var(--ink)}
+.f{opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s}
+.f.shown{opacity:1;transform:none}
+.note{font-size:clamp(13px,1.2vw,16px);color:var(--mute);margin-top:18px}
+.note b{color:var(--ink)}
+
+/* bar */
+.bar{position:fixed;left:0;right:0;bottom:0;height:54px;display:flex;align-items:center;gap:10px;padding:0 clamp(12px,3vw,40px);border-top:1px solid var(--rule);background:var(--ground)}
+.btn{appearance:none;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;font-family:var(--mono);font-size:13px;padding:7px 13px;border-radius:2px}
+.btn:hover{border-color:var(--gold)}
+.hk{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.count{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--gold);transition:width .4s}
+
+/* slide 1: two sides */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(12px,2vw,28px);align-items:stretch}
+@media (max-width:760px){.vs{grid-template-columns:1fr}.vs .mid{display:none}}
+.side{background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--c);border-radius:6px;padding:clamp(14px,2vw,24px)}
+.side .who{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+.side .ex{font-size:14px;color:var(--mute);margin-bottom:14px}
+.row{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--hair);font-size:clamp(15px,1.5vw,19px);color:var(--ink)}
+.ico{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
+.ok{background:var(--green-f);color:var(--green)} .no{background:var(--red-f);color:var(--red)}
+.row small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.boxart{width:92px;height:92px;border:3px solid var(--orange);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--orange);background:var(--orange-f)}
+.mid p{margin:0;font-size:13px;color:var(--mute);max-width:14ch}
+
+/* slide 2: flows */
+.flows{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(14px,2vw,30px);align-items:start}
+@media (max-width:860px){.flows{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:clamp(12px,1.6vw,20px)}
+.panel .who{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+svg text{font-family:var(--sans)}
+.cap{font-size:clamp(13px,1.2vw,15.5px);margin:10px 0 0;line-height:1.45}
+.cap b{color:var(--ink)}
+
+/* slide 3: fits / breaks */
+.split{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(14px,2vw,28px)}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.col h3{font-size:clamp(18px,1.9vw,24px);margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.tiles{display:grid;gap:10px}
+.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:560px){.t2{grid-template-columns:1fr}}
+.tile{background:var(--paper);border:1px solid var(--rule);border-left:5px solid var(--c);border-radius:5px;padding:12px 14px}
+.tile .em{font-size:26px;line-height:1;margin-bottom:6px}
+.tile b{display:block;color:var(--ink);font-size:clamp(15px,1.45vw,18px);margin-bottom:4px}
+.tile p{margin:0;font-size:clamp(13px,1.15vw,15px);line-height:1.42}
+.g{--c:var(--green)} .r{--c:var(--red)}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:10px;background:var(--gold-f);color:var(--gold)}
+
+/* slide 4: gaps */
+.gapgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.gapgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gp{background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:12px;min-height:96px;border-top:4px solid var(--gold)}
+.gp b{display:block;color:var(--ink);font-size:clamp(14px,1.3vw,16.5px);line-height:1.3}
+.gp span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--gold);margin-top:8px;text-transform:uppercase;letter-spacing:.08em}
+.gp.hot{border-top-color:var(--red);background:var(--red-f);animation:glow 2.2s ease-in-out infinite}
+.gp.hot span{color:var(--red)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px var(--red-f)}}
+.legend2{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:14px;color:var(--mute)}
+.legend2 i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+
+/* slide 5: options */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+@media (max-width:860px){.opts{grid-template-columns:1fr}}
+.opt{background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--c);border-radius:6px;padding:clamp(14px,2vw,22px)}
+.opt .n{font-family:var(--mono);font-size:12px;color:var(--c);letter-spacing:.12em;text-transform:uppercase}
+.opt b{display:block;font-size:clamp(20px,2.2vw,28px);color:var(--ink);margin:6px 0 8px}
+.opt p{margin:0 0 10px;font-size:clamp(14px,1.3vw,16.5px);line-height:1.45}
+.opt .why{font-size:13.5px;color:var(--mute)}
+.bars{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:12px;color:var(--mute);margin:8px 0 10px}
+.bars .tr{height:10px;background:var(--sunk);border-radius:5px;position:relative}
+.bars .rg{position:absolute;top:0;height:10px;border-radius:5px;background:var(--blue);width:0;transition:width 1s ease}
+.src{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:14px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- 1 -->
+<section class="slide"><div class="inner">
+  <p class="kick">Agentic AI vs serverless · the big picture</p>
+  <h1>Same box, different rules</h1>
+  <p class="lead">Both run code inside the <b>same kind of isolated box</b>. But serverless was built on four promises, and an AI agent breaks all four.</p>
+  <div class="vs">
+    <div class="side f" style="--c:var(--blue)">
+      <div class="who">Serverless</div><div class="ex">e.g. AWS Lambda running one function</div>
+      <div class="row"><span class="ico ok">✓</span><div>Short<small>usually under 1 second</small></div></div>
+      <div class="row"><span class="ico ok">✓</span><div>Independent<small>each call stands alone</small></div></div>
+      <div class="row"><span class="ico ok">✓</span><div>Trusted<small>the developer wrote the code</small></div></div>
+      <div class="row"><span class="ico ok">✓</span><div>Remembers nothing<small>each call starts fresh</small></div></div>
+    </div>
+    <div class="mid f"><div class="boxart">sandbox</div><p>Same technology on both sides: Firecracker, gVisor, containers</p></div>
+    <div class="side f" style="--c:var(--red)">
+      <div class="who">AI agent</div><div class="ex">e.g. Claude Code running a shell command</div>
+      <div class="row"><span class="ico no">✗</span><div>Long<small>a task takes 5 to 11 minutes</small></div></div>
+      <div class="row"><span class="ico no">✗</span><div>Chained<small>each step needs the last result</small></div></div>
+      <div class="row"><span class="ico no">✗</span><div>Untrusted<small>the AI writes the commands</small></div></div>
+      <div class="row"><span class="ico no">✗</span><div>Must remember<small>files and conversation</small></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 2 -->
+<section class="slide"><div class="inner">
+  <p class="kick">How each one runs</p>
+  <h2>Serverless is a straight line. An agent is a loop.</h2>
+  <div class="flows">
+    <div class="panel f">
+      <div class="who" style="color:var(--blue)">Serverless: one call</div>
+      <svg viewBox="0 0 420 250" width="100%" role="img" aria-label="Serverless flow: request, box, run, done">
+        <defs><marker id="ab" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--mute)"/></marker></defs>
+        <g font-size="15" text-anchor="middle">
+          <rect x="10" y="20" width="120" height="56" rx="8" fill="var(--blue-f)" stroke="var(--blue)" stroke-width="2"/><text x="70" y="53" fill="var(--ink)" font-weight="600">Request</text>
+          <rect x="150" y="20" width="120" height="56" rx="8" fill="var(--orange-f)" stroke="var(--orange)" stroke-width="2"/><text x="210" y="45" fill="var(--ink)" font-weight="600">Box starts</text><text x="210" y="64" fill="var(--mute)" font-size="12">or reuse a warm one</text>
+          <rect x="290" y="20" width="120" height="56" rx="8" fill="var(--green-f)" stroke="var(--green)" stroke-width="2"/><text x="350" y="53" fill="var(--ink)" font-weight="600">Code runs</text>
+          <line x1="130" y1="48" x2="148" y2="48" stroke="var(--mute)" stroke-width="2" marker-end="url(#ab)"/>
+          <line x1="270" y1="48" x2="288" y2="48" stroke="var(--mute)" stroke-width="2" marker-end="url(#ab)"/>
+          <line x1="350" y1="76" x2="350" y2="118" stroke="var(--mute)" stroke-width="2" marker-end="url(#ab)"/>
+          <rect x="260" y="120" width="150" height="56" rx="8" fill="var(--sunk)" stroke="var(--rule)" stroke-width="2"/><text x="335" y="153" fill="var(--ink)" font-weight="600">Done. Box sleeps.</text>
+          <circle r="7" fill="var(--blue)"><animateMotion dur="3.2s" repeatCount="indefinite" path="M70,48 L210,48 L350,48 L350,148"/></circle>
+          <text x="10" y="220" text-anchor="start" fill="var(--mute)" font-size="13">One owner (the cloud platform) controls every step.</text>
+        </g>
+      </svg>
+      <p class="cap">The code is fixed in advance. The call finishes, and <b>nothing waits</b>.</p>
+    </div>
+    <div class="panel f">
+      <div class="who" style="color:var(--red)">AI agent: one step of many</div>
+      <svg viewBox="0 0 520 300" width="100%" role="img" aria-label="Agent loop: AI model thinks, agent program sends command, sandbox runs it, result goes back">
+        <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--mute)"/></marker></defs>
+        <path id="loop" d="M260,55 C420,55 470,150 400,210 C340,260 180,260 120,210 C50,150 100,55 260,55 Z" fill="none" stroke="var(--rule)" stroke-width="3" stroke-dasharray="6 6"/>
+        <g font-size="15" text-anchor="middle">
+          <rect x="185" y="18" width="150" height="66" rx="10" fill="var(--green-f)" stroke="var(--green)" stroke-width="2"/>
+          <text x="260" y="46" fill="var(--ink)" font-weight="600">1 · AI decides</text><text x="260" y="66" fill="var(--mute)" font-size="12">what to run next</text>
+          <rect x="360" y="150" width="150" height="66" rx="10" fill="var(--blue-f)" stroke="var(--blue)" stroke-width="2"/>
+          <text x="435" y="178" fill="var(--ink)" font-weight="600">2 · Agent program</text><text x="435" y="198" fill="var(--mute)" font-size="12">checks it, sends it</text>
+          <rect x="185" y="222" width="150" height="66" rx="10" fill="var(--orange-f)" stroke="var(--orange)" stroke-width="2"/>
+          <text x="260" y="250" fill="var(--ink)" font-weight="600">3 · Sandbox runs it</text><text x="260" y="270" fill="var(--mute)" font-size="12">e.g. pytest, git, pip</text>
+          <rect x="10" y="150" width="150" height="66" rx="10" fill="var(--purple-f)" stroke="var(--purple)" stroke-width="2"/>
+          <text x="85" y="178" fill="var(--ink)" font-weight="600">4 · Result added</text><text x="85" y="198" fill="var(--mute)" font-size="12">to the conversation</text>
+          <circle r="8" fill="var(--red)"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle>
+        </g>
+      </svg>
+      <p class="cap">This loop repeats <b>12 to 62 times</b> per task. Three different owners run the model, the agent program and the sandbox, and <b>none sees the whole picture</b>.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 3 -->
+<section class="slide"><div class="inner">
+  <p class="kick">What carries over, and what breaks</p>
+  <h2>The box fits. The rules around it do not.</h2>
+  <div class="split">
+    <div class="col f">
+      <h3><span class="ico ok">✓</span>Works for agents too</h3>
+      <div class="tiles">
+        <div class="tile g"><div class="em">📦</div><b>The isolated box</b><p>Same technology on both sides.</p></div>
+        <div class="tile g"><div class="em">🔥</div><b>Keeping boxes ready</b><p>Start boxes early so nobody waits.</p></div>
+        <div class="tile g"><div class="em">💾</div><b>Save and restore a box</b><p>Pause a box and resume it later.</p></div>
+      </div>
+    </div>
+    <div class="col f">
+      <h3><span class="ico no">✗</span>Breaks for agents</h3>
+      <div class="tiles t2">
+        <div class="tile r f"><div class="em">🔓</div><b>Trust</b><p>Serverless: code in one box trusts itself. Agent: a file can trick the AI, so one command may attack the next.</p></div>
+        <div class="tile r f"><div class="em">🧠</div><b>Memory</b><p>Serverless: wipe everything after a call. Agent: wiping deletes the work. It must keep files and conversation.</p></div>
+        <div class="tile r f"><div class="em">⏱️</div><b>Waiting</b><p>Serverless: one timer decides when to shut down. Agent: three separate timers, none knows if the AI is thinking or the user left.</p></div>
+        <div class="tile r f"><div class="em">🧭</div><b>Planning ahead</b><p>Serverless: steps are known in advance. Agent: the AI decides each next step on the fly.</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="note f">One new cost: an agent can "cold start" twice, once for the <b>box</b> and once for the <b>AI's memory of the conversation</b> on the GPU.</p>
+</div></section>
+
+<!-- 4 -->
+<section class="slide"><div class="inner">
+  <p class="kick">What is still missing</p>
+  <h2>Ten things agents need. Three are not solved by anyone.</h2>
+  <div class="gapgrid">
+    <div class="gp f"><b>Treat the model, program and box as one unit</b><span>partly solved</span></div>
+    <div class="gp hot f"><b>One smart timer instead of three</b><span>not solved</span></div>
+    <div class="gp hot f"><b>Clean up between commands, but keep the work</b><span>not solved · Warden</span></div>
+    <div class="gp f"><b>Give each command only the rights it needs</b><span>partly solved</span></div>
+    <div class="gp f"><b>Memory limits per command</b><span>partly solved</span></div>
+    <div class="gp f"><b>Warn the platform what comes next</b><span>partly solved</span></div>
+    <div class="gp f"><b>Fast save and undo of a session</b><span>partly solved</span></div>
+    <div class="gp f"><b>Manage the AI's memory like RAM</b><span>partly solved</span></div>
+    <div class="gp f"><b>See where time and memory go</b><span>partly solved</span></div>
+    <div class="gp hot f"><b>A fair side-by-side test of both</b><span>not solved</span></div>
+  </div>
+  <div class="legend2"><span><i style="background:var(--red)"></i>not solved: nobody has built it</span><span><i style="background:var(--gold)"></i>partly solved: early research exists</span></div>
+</div></section>
+
+<!-- 5 -->
+<section class="slide"><div class="inner">
+  <p class="kick">What we could publish</p>
+  <h2>Three possible papers. Pick one.</h2>
+  <div class="opts">
+    <div class="opt f" style="--c:var(--blue)"><div class="n">Option 1 · Measure</div><b>Is an agent slower?</b>
+      <p>Run an agent command and a serverless call on the same machine and compare every step.</p>
+      <div class="bars" id="bars">
+        <span>Study A</span><div class="tr"><div class="rg" data-lo="2" data-hi="29"></div></div>
+        <span>Study B</span><div class="tr"><div class="rg" data-lo="13" data-hi="48"></div></div>
+        <span>Study C</span><div class="tr"><div class="rg" data-lo="35" data-hi="61"></div></div>
+        <span>Study D</span><div class="tr"><div class="rg" data-lo="56" data-hi="74"></div></div>
+      </div>
+      <p class="why">Today, studies disagree: time spent outside the AI ranges from 2% to 74%. Nobody compared both on one machine.</p></div>
+    <div class="opt f" style="--c:var(--gold)"><div class="n">Option 2 · Compare</div><b>Which rules still hold?</b>
+      <p>A clear table of every serverless rule: does it still work, need changes, or break for agents? Each answer backed by evidence.</p>
+      <p class="why">Answers a 2026 paper that claims agents are "just serverless apps".</p></div>
+    <div class="opt f" style="--c:var(--red)"><div class="n">Option 3 · Build</div><b>Fix one unsolved gap</b>
+      <p>Build one smart timer, or smart cleanup between commands.</p>
+      <p class="why">Warden already works on the cleanup problem.</p></div>
+  </div>
+  <p class="src">Sources: AWS Lambda docs · SAND (ATC'18) · Groundhog (EuroSys'23) · AgentCgroup (arXiv 2602.09345) · Aries (arXiv 2607.29069) · Yuan et al. (arXiv 2605.26297) · Act While Thinking (arXiv 2603.18897) · Chang et al. (arXiv 2608.15127) · SpecBox · ThunderAgent · CaMeL · Progent. Full list in slides.html.</p>
+</div></section>
+
+<nav class="bar">
+  <button class="btn" id="prev" type="button" aria-label="Previous">&larr;</button>
+  <button class="btn" id="next" type="button" aria-label="Next">&rarr;</button>
+  <span class="hk">&larr; &rarr; or space · F for full screen</span>
+  <span class="count" id="count"></span>
+</nav>
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll(".slide")), cur=0, step=0;
+function frs(s){ return [].slice.call(s.querySelectorAll(".f")); }
+function paint(){
+  slides.forEach(function(s,i){ s.classList.toggle("on",i===cur); s.classList.toggle("prev",i<cur); });
+  frs(slides[cur]).forEach(function(f,i){ f.classList.toggle("shown", i<step); });
+  slides.forEach(function(s,i){ s.querySelectorAll(".rg").forEach(function(r){
+    var lo=+r.dataset.lo, hi=+r.dataset.hi, vis = i===cur && r.closest(".f").classList.contains("shown");
+    r.style.left=lo+"%"; r.style.width=(vis?hi-lo:0)+"%"; }); });
+  document.getElementById("count").textContent=(cur+1)+" / "+slides.length;
+  document.getElementById("progress").style.width=((cur+1)/slides.length*100)+"%";
+}
+function go(i,end){ if(i<0||i>=slides.length) return; cur=i; step=end?frs(slides[i]).length:0; paint(); }
+function next(){ if(step<frs(slides[cur]).length){ step++; paint(); } else go(cur+1); }
+function prev(){ if(step>0){ step--; paint(); } else go(cur-1,true); }
+document.getElementById("next").onclick=next; document.getElementById("prev").onclick=prev;
+document.addEventListener("keydown",function(e){
+  if(["ArrowRight","PageDown"," ","Enter"].indexOf(e.key)>-1){ next(); e.preventDefault(); }
+  else if(["ArrowLeft","PageUp"].indexOf(e.key)>-1){ prev(); e.preventDefault(); }
+  else if(e.key==="f"||e.key==="F"){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }
+});
+var tx=null;
+document.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",function(e){ if(tx===null)return; var d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50)(d<0?next:prev)(); tx=null; },{passive:true});
+paint();
+})();
+</script>
+</body>
+</html>

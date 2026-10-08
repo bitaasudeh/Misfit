@@ -1,0 +1,66 @@
+
+==== published strong-model trajectories: 36 sessions
+policy           sessions  calls  broken  broken%  sess.broken  OOM calls  sess.OOM
+fresh                  36   1753     589    33.6%     36/36             0     0/36
+fresh_extstate         36   1753     440    25.1%     33/36             0     0/36
+reset                  36   1753     589    33.6%     36/36             0     0/36
+memcap:128             36   1753      48     2.7%      5/36            25     2/36
+memcap:256             36   1753      23     1.3%      2/36            24     2/36
+memcap:512             36   1753       0     0.0%      0/36             1     1/36
+memcap:1024            36   1753       0     0.0%      0/36             0     0/36
+memcap:2048            36   1753       0     0.0%      0/36             0     0/36
+per-call cost, median:
+  fresh            call_total_s     p50=0.2407  p90=0.7765  n=1753
+  fresh            copy_disk_s      p50=0  p90=0  n=1753
+  fresh            start_s          p50=0.1657  p90=0.178  n=1753
+  fresh_extstate   call_total_s     p50=0.406  p90=1.477  n=1753
+  fresh_extstate   copy_disk_s      p50=0  p90=0  n=1753
+  fresh_extstate   start_s          p50=0.1666  p90=1.171  n=1753
+  fresh_extstate   state_bytes      p50=960  p90=7683  n=1753
+  fresh_extstate   state_restore_s  p50=0.01532  p90=0.03256  n=1726
+  fresh_extstate   state_save_s     p50=0.1173  p90=0.4424  n=1753
+  memcap:1024      call_total_s     p50=0.01383  p90=0.2894  n=1753
+  memcap:128       call_total_s     p50=0.01246  p90=0.2955  n=1753
+  memcap:2048      call_total_s     p50=0.01332  p90=0.2893  n=1753
+  memcap:256       call_total_s     p50=0.01382  p90=0.3051  n=1753
+  memcap:512       call_total_s     p50=0.01354  p90=0.2862  n=1753
+  reset            call_total_s     p50=0.09297  p90=0.21  n=1753
+  reset            copy_disk_s      p50=0.002311  p90=0.004789  n=1753
+  reset            start_s          p50=0.01198  p90=0.01322  n=1753
+shared-sandbox leakage (census):
+  sessions with leftover processes: 0/36; max 0
+  sessions with files in /tmp: 17/36; max 1183
+  sessions changing files outside /testbed: 36/36; max 6701
+
+==== local Qwen3-4B trajectories: 12 sessions
+policy           sessions  calls  broken  broken%  sess.broken  OOM calls  sess.OOM
+fresh                  12    300      13     4.3%      5/12             0     0/12
+fresh_extstate         12    300       0     0.0%      0/12             0     0/12
+reset                  12    300      13     4.3%      5/12             0     0/12
+memcap:128             12    300       0     0.0%      0/12             0     0/12
+memcap:256             12    300       0     0.0%      0/12             0     0/12
+memcap:512             12    300       0     0.0%      0/12             0     0/12
+memcap:1024            12    300       0     0.0%      0/12             0     0/12
+memcap:2048            12    300       0     0.0%      0/12             0     0/12
+per-call cost, median:
+  fresh            call_total_s     p50=0.2278  p90=0.5799  n=300
+  fresh            copy_disk_s      p50=0  p90=0  n=300
+  fresh            start_s          p50=0.1658  p90=0.1769  n=300
+  fresh_extstate   call_total_s     p50=0.3933  p90=1.426  n=300
+  fresh_extstate   copy_disk_s      p50=0  p90=0  n=300
+  fresh_extstate   start_s          p50=0.1662  p90=1.166  n=300
+  fresh_extstate   state_bytes      p50=120  p90=822  n=300
+  fresh_extstate   state_restore_s  p50=0.01232  p90=0.02774  n=288
+  fresh_extstate   state_save_s     p50=0.1503  p90=0.1988  n=300
+  memcap:1024      call_total_s     p50=0.001805  p90=0.02391  n=300
+  memcap:128       call_total_s     p50=0.003345  p90=0.02502  n=300
+  memcap:2048      call_total_s     p50=0.003202  p90=0.02142  n=300
+  memcap:256       call_total_s     p50=0.004241  p90=0.02236  n=300
+  memcap:512       call_total_s     p50=0.00314  p90=0.02763  n=300
+  reset            call_total_s     p50=0.08203  p90=0.2321  n=300
+  reset            copy_disk_s      p50=0.002051  p90=0.004549  n=300
+  reset            start_s          p50=0.01247  p90=0.01403  n=300
+shared-sandbox leakage (census):
+  sessions with leftover processes: 0/12; max 0
+  sessions with files in /tmp: 0/12; max 0
+  sessions changing files outside /testbed: 1/12; max 1

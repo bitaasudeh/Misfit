@@ -1,0 +1,121 @@
+Traceback (most recent call last):
+  File "/home/bita/Misfit/study/bench/replay.py", line 174, in <module>
+    for fn in sorted(os.listdir(a.trace_dir)):
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/bita/Misfit/study/results/agent/baseline'
+bench/launch_replays.sh: line 9: results/replay.jsonl: No such file or directory
+Traceback (most recent call last):
+  File "/home/bita/Misfit/study/bench/replay.py", line 174, in <module>
+    for fn in sorted(os.listdir(a.trace_dir)):
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/bita/Misfit/study/results/agent/baseline'
+bench/launch_replays.sh: line 9: results/replay.jsonl: No such file or directory
+astropy__astropy-8707 stateful_census: 80 calls, diverged 8, 3s
+astropy__astropy-8707 fresh: 80 calls, diverged 8, 19s
+astropy__astropy-8707 fresh_extstate: 80 calls, diverged 8, 35s
+astropy__astropy-8707 reset: 80 calls, diverged 8, 10s
+astropy__astropy-8707 memcap:128: 80 calls, diverged 8, 2s
+astropy__astropy-8707 memcap:256: 80 calls, diverged 8, 2s
+astropy__astropy-8707 memcap:512: 80 calls, diverged 8, 1s
+astropy__astropy-8707 memcap:1024: 80 calls, diverged 8, 2s
+astropy__astropy-8707 memcap:2048: 80 calls, diverged 8, 1s
+django__django-11099 stateful_census: 14 calls, diverged 0, 2s
+django__django-11099 fresh: 14 calls, diverged 0, 4s
+django__django-11099 fresh_extstate: 14 calls, diverged 0, 10s
+django__django-11099 reset: 14 calls, diverged 0, 3s
+django__django-11099 memcap:128: 14 calls, diverged 0, 2s
+django__django-11099 memcap:256: 14 calls, diverged 0, 1s
+django__django-11099 memcap:512: 14 calls, diverged 0, 1s
+django__django-11099 memcap:1024: 14 calls, diverged 0, 2s
+django__django-11099 memcap:2048: 14 calls, diverged 0, 1s
+django__django-14053 stateful_census: 20 calls, diverged 0, 2s
+django__django-14053 fresh: 20 calls, diverged 0, 13s
+django__django-14053 fresh_extstate: 20 calls, diverged 0, 18s
+django__django-14053 reset: 20 calls, diverged 0, 19s
+django__django-14053 memcap:128: 20 calls, diverged 0, 1s
+django__django-14053 memcap:256: 20 calls, diverged 0, 2s
+django__django-14053 memcap:512: 20 calls, diverged 0, 2s
+django__django-14053 memcap:1024: 20 calls, diverged 0, 2s
+django__django-14053 memcap:2048: 20 calls, diverged 0, 2s
+matplotlib__matplotlib-24026 stateful_census: 4 calls, diverged 0, 3s
+matplotlib__matplotlib-24026 fresh: 4 calls, diverged 0, 2s
+matplotlib__matplotlib-24026 fresh_extstate: 4 calls, diverged 0, 5s
+matplotlib__matplotlib-24026 reset: 4 calls, diverged 0, 3s
+matplotlib__matplotlib-24026 memcap:128: 4 calls, diverged 0, 2s
+matplotlib__matplotlib-24026 memcap:256: 4 calls, diverged 0, 1s
+matplotlib__matplotlib-24026 memcap:512: 4 calls, diverged 0, 1s
+matplotlib__matplotlib-24026 memcap:1024: 4 calls, diverged 0, 1s
+matplotlib__matplotlib-24026 memcap:2048: 4 calls, diverged 0, 1s
+pallets__flask-5014 stateful_census: 72 calls, diverged 0, 3s
+pallets__flask-5014 fresh: 72 calls, diverged 5, 21s
+pallets__flask-5014 fresh_extstate: 72 calls, diverged 0, 31s
+pallets__flask-5014 reset: 72 calls, diverged 5, 8s
+pallets__flask-5014 memcap:128: 72 calls, diverged 0, 2s
+pallets__flask-5014 memcap:256: 72 calls, diverged 0, 2s
+pallets__flask-5014 memcap:512: 72 calls, diverged 0, 2s
+pallets__flask-5014 memcap:1024: 72 calls, diverged 0, 1s
+pallets__flask-5014 memcap:2048: 72 calls, diverged 0, 1s
+pydata__xarray-6744 stateful_census: 15 calls, diverged 0, 3s
+pydata__xarray-6744 fresh: 15 calls, diverged 1, 6s
+pydata__xarray-6744 fresh_extstate: 15 calls, diverged 0, 8s
+pydata__xarray-6744 reset: 15 calls, diverged 1, 5s
+pydata__xarray-6744 memcap:128: 15 calls, diverged 0, 1s
+pydata__xarray-6744 memcap:256: 15 calls, diverged 0, 0s
+pydata__xarray-6744 memcap:512: 15 calls, diverged 0, 0s
+pydata__xarray-6744 memcap:1024: 15 calls, diverged 0, 0s
+pydata__xarray-6744 memcap:2048: 15 calls, diverged 0, 1s
+pylint-dev__pylint-4551 stateful_census: 12 calls, diverged 0, 27s
+pylint-dev__pylint-4551 fresh: 12 calls, diverged 5, 33s
+pylint-dev__pylint-4551 fresh_extstate: 12 calls, diverged 0, 34s
+pylint-dev__pylint-4551 reset: 12 calls, diverged 5, 29s
+pylint-dev__pylint-4551 memcap:128: 12 calls, diverged 0, 26s
+pylint-dev__pylint-4551 memcap:256: 12 calls, diverged 0, 26s
+pylint-dev__pylint-4551 memcap:512: 12 calls, diverged 0, 27s
+pylint-dev__pylint-4551 memcap:1024: 12 calls, diverged 0, 26s
+pylint-dev__pylint-4551 memcap:2048: 12 calls, diverged 0, 27s
+pytest-dev__pytest-7432 stateful_census: 6 calls, diverged 0, 1s
+pytest-dev__pytest-7432 fresh: 6 calls, diverged 0, 3s
+pytest-dev__pytest-7432 fresh_extstate: 6 calls, diverged 0, 3s
+pytest-dev__pytest-7432 reset: 6 calls, diverged 0, 4s
+pytest-dev__pytest-7432 memcap:128: 6 calls, diverged 0, 1s
+pytest-dev__pytest-7432 memcap:256: 6 calls, diverged 0, 1s
+pytest-dev__pytest-7432 memcap:512: 6 calls, diverged 0, 1s
+pytest-dev__pytest-7432 memcap:1024: 6 calls, diverged 0, 0s
+pytest-dev__pytest-7432 memcap:2048: 6 calls, diverged 0, 0s
+scikit-learn__scikit-learn-14629 stateful_census: 2 calls, diverged 0, 2s
+scikit-learn__scikit-learn-14629 fresh: 2 calls, diverged 1, 2s
+scikit-learn__scikit-learn-14629 fresh_extstate: 2 calls, diverged 0, 2s
+scikit-learn__scikit-learn-14629 reset: 2 calls, diverged 1, 3s
+scikit-learn__scikit-learn-14629 memcap:128: 2 calls, diverged 0, 1s
+scikit-learn__scikit-learn-14629 memcap:256: 2 calls, diverged 0, 1s
+scikit-learn__scikit-learn-14629 memcap:512: 2 calls, diverged 0, 2s
+scikit-learn__scikit-learn-14629 memcap:1024: 2 calls, diverged 0, 2s
+scikit-learn__scikit-learn-14629 memcap:2048: 2 calls, diverged 0, 1s
+sphinx-doc__sphinx-9658 stateful_census: 17 calls, diverged 0, 2s
+sphinx-doc__sphinx-9658 fresh: 17 calls, diverged 1, 5s
+sphinx-doc__sphinx-9658 fresh_extstate: 17 calls, diverged 0, 9s
+sphinx-doc__sphinx-9658 reset: 17 calls, diverged 1, 4s
+sphinx-doc__sphinx-9658 memcap:128: 17 calls, diverged 0, 2s
+sphinx-doc__sphinx-9658 memcap:256: 17 calls, diverged 0, 2s
+sphinx-doc__sphinx-9658 memcap:512: 17 calls, diverged 0, 2s
+sphinx-doc__sphinx-9658 memcap:1024: 17 calls, diverged 0, 1s
+sphinx-doc__sphinx-9658 memcap:2048: 17 calls, diverged 0, 0s
+sympy__sympy-19346 stateful_census: 43 calls, diverged 0, 2s
+sympy__sympy-19346 fresh: 43 calls, diverged 0, 10s
+sympy__sympy-19346 fresh_extstate: 43 calls, diverged 0, 31s
+sympy__sympy-19346 reset: 43 calls, diverged 0, 6s
+sympy__sympy-19346 memcap:128: 43 calls, diverged 0, 2s
+sympy__sympy-19346 memcap:256: 43 calls, diverged 0, 1s
+sympy__sympy-19346 memcap:512: 43 calls, diverged 0, 1s
+sympy__sympy-19346 memcap:1024: 43 calls, diverged 0, 1s
+sympy__sympy-19346 memcap:2048: 43 calls, diverged 0, 2s
+sympy__sympy-20590 stateful_census: 23 calls, diverged 0, 1s
+sympy__sympy-20590 fresh: 23 calls, diverged 0, 9s
+sympy__sympy-20590 fresh_extstate: 23 calls, diverged 0, 17s
+sympy__sympy-20590 reset: 23 calls, diverged 0, 5s
+sympy__sympy-20590 memcap:128: 23 calls, diverged 0, 1s
+sympy__sympy-20590 memcap:256: 23 calls, diverged 0, 0s
+sympy__sympy-20590 memcap:512: 23 calls, diverged 0, 2s
+sympy__sympy-20590 memcap:1024: 23 calls, diverged 0, 2s
+sympy__sympy-20590 memcap:2048: 23 calls, diverged 0, 1s
+REPLAYS_DONE

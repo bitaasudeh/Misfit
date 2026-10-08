@@ -1,0 +1,34 @@
+== serverless
+  functions                    14
+  invocations                  1484
+  vm_boot_s                    n=70     p50=0.1645  p90=0.1764  p99=1.112  max=1.133
+  runtime_ready_s              n=70     p50=0.05732  p90=0.06292  p99=0.1114  max=0.1151
+  cold_total_s                 n=70     p50=0.3247  p90=3.332  p99=12.7  max=12.75
+  warm_exec_s                  n=1400   p50=0.06464  p90=2.858  p99=12.29  max=12.45
+  warm_host_latency_s          n=1400   p50=0.06525  p90=2.86  p99=12.29  max=12.46
+  platform_overhead_warm_s     n=1400   p50=0.0005937  p90=0.001519  p99=0.003442  max=0.007669
+  restore_total_s              n=14     p50=0.09281  p90=2.585  p99=11.1  max=12.31
+  mem_peak_mb                  n=14     p50=66.26  p90=319.9  p99=418.8  max=433.6
+  mem_peak_over_mean           n=14     p50=1.095  p90=1.841  p99=4.976  max=5.418
+  exec_cv_warm                 n=14     p50=0.02225  p90=0.1458  p99=0.456  max=0.4973
+== agent
+  sessions                     24
+  steps                        669
+  exit_status                  {'RepeatedFormatError': 1, 'ContextWindowExceeded': 5, 'Submitted': 18}
+  vm_boot_s                    n=24     p50=0.1636  p90=0.1726  p99=0.177  max=0.1781
+  steps_per_session            n=24     p50=17  p90=68  p99=79.16  max=81
+  session_s                    n=24     p50=196.1  p90=621.2  p99=1243  max=1337
+  share_llm                    n=24     p50=0.9967  p90=0.9979  p99=0.9985  max=0.9986
+  share_tool                   n=24     p50=0.002964  p90=0.009031  p99=0.104  max=0.1293
+  share_harness                n=24     p50=0.0002543  p90=0.0005173  p99=0.0005923  max=0.0005996
+  step_llm_s                   n=669    p50=8.358  p90=21.36  p99=41.49  max=50.01
+  step_tool_s                  n=669    p50=0.02115  p90=0.08583  p99=0.3548  max=7.958
+  step_harness_s               n=669    p50=0.004515  p90=0.004946  p99=0.005097  max=0.007105
+  tool_guest_wall_s            n=669    p50=0.01917  p90=0.08413  p99=0.3533  max=7.956
+  tool_transport_s             n=669    p50=0.0017  p90=0.002461  p99=0.002827  max=0.003009
+  tool_mem_peak_mb             n=669    p50=0.5273  p90=14.15  p99=97.56  max=183.2
+  prompt_tokens                n=669    p50=8049  p90=1.613e+04  p99=1.818e+04  max=1.843e+04
+  prefix_cache_hit             n=669    p50=0.9774  p90=0.9894  p99=0.9931  max=0.995
+  recomputed_tokens_per_step   n=669    p50=181  p90=554.4  p99=2439  max=3574
+  sandbox_idle_frac            n=24     p50=0.9962  p90=0.9981  p99=0.9984  max=0.9985
+  guest_mem_peak_over_mean     n=24     p50=1.103  p90=1.318  p99=1.817  max=1.94

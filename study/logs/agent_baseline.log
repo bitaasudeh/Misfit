@@ -1,0 +1,47 @@
+This is [1;32mmini-swe-agent[0m version [1;32m2.4[0m[1;32m.[0m[1;32m6[0m.
+Check the [1;31mv2 migration guide[0m at [1;4;31mhttps://klieret.short.gy/mini-v2-migration[0m
+Loading global config from [1;32m'/root/.config/mini-swe-agent/.env'[0m
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+astropy__astropy-8707.r0: ContextWindowExceeded steps=81 931s
+django__django-11099.r0: Submitted steps=16 113s
+django__django-14053.r0: Submitted steps=21 149s
+matplotlib__matplotlib-24026.r0: Submitted steps=7 140s
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+pallets__flask-5014.r0: ContextWindowExceeded steps=73 619s
+pydata__xarray-6744.r0: Submitted steps=18 242s
+pylint-dev__pylint-4551.r0: Submitted steps=14 209s
+pytest-dev__pytest-7432.r0: Submitted steps=7 69s
+scikit-learn__scikit-learn-14629.r0: Submitted steps=3 27s
+sphinx-doc__sphinx-9658.r0: Submitted steps=20 215s
+sympy__sympy-19346.r0: Submitted steps=45 550s
+sympy__sympy-20590.r0: Submitted steps=26 495s
+astropy__astropy-8707.r1: Submitted steps=7 58s
+django__django-11099.r1: Submitted steps=6 65s
+django__django-14053.r1: Submitted steps=11 77s
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+matplotlib__matplotlib-24026.r1: ContextWindowExceeded steps=63 1339s
+pallets__flask-5014.r1: Submitted steps=11 160s
+pydata__xarray-6744.r1: Submitted steps=14 181s
+pylint-dev__pylint-4551.r1: Submitted steps=38 470s
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+pytest-dev__pytest-7432.r1: ContextWindowExceeded steps=68 515s
+scikit-learn__scikit-learn-14629.r1: RepeatedFormatError steps=10 159s
+sphinx-doc__sphinx-9658.r1: Submitted steps=15 196s
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+sympy__sympy-19346.r1: ContextWindowExceeded steps=68 624s
+sympy__sympy-20590.r1: Submitted steps=42 513s
