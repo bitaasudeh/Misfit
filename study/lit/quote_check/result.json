@@ -1,0 +1,338 @@
+[
+ {
+  "key": "aws2022security",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 50571,
+  "url": "https://docs.aws.amazon.com/pdfs/whitepapers/latest/security-overview-aws-lambda/security-overview-aws-lambda.pdf"
+ },
+ {
+  "key": "aws2026snapstart",
+  "ok": false,
+  "n": 1,
+  "hit": 0,
+  "pagelen": 8572,
+  "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html"
+ },
+ {
+  "key": "aws2025tenant",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 19478,
+  "url": "https://aws.amazon.com/blogs/compute/building-multi-tenant-saas-applications-with-aws-lambdas-new-tenant-isolation-mode/"
+ },
+ {
+  "key": "aws2026managed",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 8712,
+  "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances.html"
+ },
+ {
+  "key": "agache2020firecracker",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 78149,
+  "url": "https://www.usenix.org/system/files/nsdi20-paper-agache.pdf"
+ },
+ {
+  "key": "brooker2023ondemand",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 62601,
+  "url": "https://www.usenix.org/system/files/atc23-brooker.pdf"
+ },
+ {
+  "key": "google2026execution",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 22085,
+  "url": "https://cloud.google.com/run/docs/about-execution-environments"
+ },
+ {
+  "key": "google2026security",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 29450,
+  "url": "https://cloud.google.com/run/docs/securing/security"
+ },
+ {
+  "key": "microsoft2024flex",
+  "ok": false,
+  "n": 1,
+  "hit": 0,
+  "pagelen": 85,
+  "url": "https://techcommunity.microsoft.com/blog/appsonazureblog/azure-functions-flex-consumption-ga---an-engineering-view/4301756"
+ },
+ {
+  "key": "cloudflare2026security",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 37676,
+  "url": "https://developers.cloudflare.com/workers/reference/security-model/"
+ },
+ {
+  "key": "fastly2026sandbox",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 15377,
+  "url": "https://www.fastly.com/documentation/guides/compute/developer-guides/sandbox-lifecycle/"
+ },
+ {
+  "key": "spin2026http",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 27197,
+  "url": "https://spinframework.dev/v4/http-trigger"
+ },
+ {
+  "key": "apache2026openwhisk",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 14150,
+  "url": "https://github.com/apache/openwhisk/blob/master/docs/about.md"
+ },
+ {
+  "key": "knative2026serving",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 14837,
+  "url": "https://knative.dev/docs/serving/"
+ },
+ {
+  "key": "openfaas2026stack",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 5882,
+  "url": "https://docs.openfaas.com/architecture/stack/"
+ },
+ {
+  "key": "fission2026executor",
+  "ok": false,
+  "n": 2,
+  "hit": 1,
+  "pagelen": 11372,
+  "url": "https://fission.io/docs/architecture/executor/"
+ },
+ {
+  "key": "alibaba2026dataplane",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 11079,
+  "url": "https://www.alibabacloud.com/help/en/functioncompute/data-plane-security-1"
+ },
+ {
+  "key": "flyio2026architecture",
+  "ok": false,
+  "n": 1,
+  "hit": 0,
+  "pagelen": 3326,
+  "url": "https://fly.io/docs/reference/architecture/"
+ },
+ {
+  "key": "agache2020firecracker",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 78149,
+  "url": "https://www.usenix.org/system/files/nsdi20-paper-agache.pdf"
+ },
+ {
+  "key": "oakes2018sock",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 62002,
+  "url": "https://www.usenix.org/system/files/conference/atc18/atc18-oakes.pdf"
+ },
+ {
+  "key": "akkus2018sand",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 64538,
+  "url": "https://www.usenix.org/system/files/conference/atc18/atc18-akkus.pdf"
+ },
+ {
+  "key": "wang2018peeking",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 62936,
+  "url": "https://www.usenix.org/system/files/conference/atc18/atc18-wang-liang.pdf"
+ },
+ {
+  "key": "du2020catalyzer",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 79295,
+  "url": "https://ipads.se.sjtu.edu.cn/_media/publications/catalyzer-asplos20.pdf"
+ },
+ {
+  "key": "ustiugov2021benchmarking",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 5574,
+  "url": "https://arxiv.org/abs/2101.09355"
+ },
+ {
+  "key": "ao2022faasnap",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 85860,
+  "url": "https://www.sysnet.ucsd.edu/~voelker/pubs/faasnap-eurosys22.pdf"
+ },
+ {
+  "key": "shillaker2020faasm",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 81064,
+  "url": "https://www.usenix.org/system/files/atc20-shillaker.pdf"
+ },
+ {
+  "key": "cadden2020seuss",
+  "ok": false,
+  "n": 2,
+  "hit": 0,
+  "pagelen": 60,
+  "url": "https://doi.org/10.1145/3342195.3392698"
+ },
+ {
+  "key": "alzayat2023groundhog",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 4997,
+  "url": "https://arxiv.org/abs/2205.11458"
+ },
+ {
+  "key": "shin2022fireworks",
+  "ok": false,
+  "n": 1,
+  "hit": 0,
+  "pagelen": 3101,
+  "url": "https://vtechworks.lib.vt.edu/handle/10919/112230"
+ },
+ {
+  "key": "gadepalli2020sledge",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 85981,
+  "url": "https://www2.seas.gwu.edu/~gparmer/publications/middleware20sledge.pdf"
+ },
+ {
+  "key": "jia2021nightcore",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 93323,
+  "url": "https://www.cs.utexas.edu/~witchel/pubs/jia21asplos-nightcore.pdf"
+ },
+ {
+  "key": "dukic2020photons",
+  "ok": false,
+  "n": 1,
+  "hit": 0,
+  "pagelen": 73651,
+  "url": "https://www.dpss.inesc-id.pt/~rbruno/papers/vdukic-socc20.pdf"
+ },
+ {
+  "key": "du2022serverless",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 107885,
+  "url": "https://ipads.se.sjtu.edu.cn/_media/publications/molecule-asplos22.pdf"
+ },
+ {
+  "key": "saxena2022memory",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 87121,
+  "url": "https://divyanshusaxena.github.io/assets/pdf/medes.pdf"
+ },
+ {
+  "key": "fuerst2021faascache",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 95827,
+  "url": "https://homes.luddy.indiana.edu/prateeks/papers/faascache-asplos21.pdf"
+ },
+ {
+  "key": "alpernas2018secure",
+  "ok": false,
+  "n": 2,
+  "hit": 0,
+  "pagelen": 4526,
+  "url": "https://arxiv.org/abs/1802.08984"
+ },
+ {
+  "key": "datta2020valve",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 84746,
+  "url": "https://adambates.org/documents/Datta_Www20.pdf"
+ },
+ {
+  "key": "jia2021boki",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 94255,
+  "url": "https://www.cs.utexas.edu/~witchel/pubs/jia21sosp-boki.pdf"
+ },
+ {
+  "key": "yu2023following",
+  "ok": false,
+  "n": 1,
+  "hit": 0,
+  "pagelen": 84163,
+  "url": "https://www.usenix.org/system/files/nsdi23-yu.pdf"
+ },
+ {
+  "key": "cvetkovic2024dirigent",
+  "ok": false,
+  "n": 1,
+  "hit": 0,
+  "pagelen": 5250,
+  "url": "https://arxiv.org/abs/2404.16393"
+ },
+ {
+  "key": "li2022rund",
+  "ok": true,
+  "n": 2,
+  "hit": 2,
+  "pagelen": 76602,
+  "url": "https://www.usenix.org/system/files/atc22-li-zijun-rund.pdf"
+ },
+ {
+  "key": "wang2021faasnet",
+  "ok": true,
+  "n": 1,
+  "hit": 1,
+  "pagelen": 76111,
+  "url": "https://www.usenix.org/system/files/atc21-wang-ao.pdf"
+ }
+]

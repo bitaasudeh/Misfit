@@ -40,7 +40,7 @@ VIA = {"tokal2025agentx": ("firecracker", "AgentX (on Lambda)"), "kollorath2026f
 SHORT = {"aws2022security": "Lambda", "aws2026snapstart": "Lambda SnapStart", "aws2025tenant": "Lambda tenant mode",
          "aws2026managed": "Lambda Managed Instances", "brooker2023ondemand": "Lambda container images",
          "google2026execution": "Cloud Run gen1", "google2026security": "Cloud Run gen2",
-         "microsoft2024flex": "Azure Functions", "cloudflare2026security": "Cloudflare Workers",
+         "microsoft2024flex": "Azure Functions Flex Consumption", "cloudflare2026security": "Cloudflare Workers",
          "fastly2026sandbox": "Fastly Compute", "spin2026http": "Spin", "apache2026openwhisk": "OpenWhisk",
          "knative2026serving": "Knative", "openfaas2026stack": "OpenFaaS", "fission2026executor": "Fission",
          "vhive2026github": "vHive", "alibaba2026dataplane": "Alibaba Function Compute", "flyio2026architecture": "Fly.io",
@@ -56,9 +56,9 @@ SHORT = {"aws2022security": "Lambda", "aws2026snapstart": "Lambda SnapStart", "a
          "manus2026sandbox": "Manus", "openai2026codeinterpreter": "Code Interpreter",
          "openai2026codexcloud": "Codex Cloud", "runloop2026devbox": "Runloop",
          "anthropic2026codeexecution": "Claude code execution", "anthropic2026managedagents": "Claude Managed Agents",
-         "daytona2026sandboxes": "Daytona", "google2026geminicli": "Gemini CLI",
-         "openai2026codexcloudlegacy": "Codex Cloud (legacy)", "anthropic2026claudecodesandbox": "Claude Code",
-         "cursor2026runmodes": "Cursor", "github2026copilotsandboxes": "Copilot CLI",
+         "daytona2026sandboxes": "Daytona", "google2026geminicli": "Gemini CLI (container sandbox)",
+         "openai2026codexcloudlegacy": "Codex Cloud (legacy)", "anthropic2026claudecodesandbox": "Claude Code (sandboxed Bash)",
+         "cursor2026runmodes": "Cursor (agent terminal)", "github2026copilotsandboxes": "Copilot CLI (local sandbox)",
          "openai2026codexsecurity": "Codex CLI", "langchain2026sandbox": "langchain-sandbox",
          "openai2026hostedsandboxes": "OpenAI hosted sandboxes", "microsoft2026acasandboxes": "ACA Sandboxes"}
 
