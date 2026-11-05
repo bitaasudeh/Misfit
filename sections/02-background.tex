@@ -2,12 +2,8 @@
 \section{Background}
 \label{sec:background}
 
-\begin{table*}[t]\centering\scriptsize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.9}
-\input{tables/practice}
-\caption{Isolation that serverless and agent systems report using.}
-\label{tab:practice}
-\end{table*}
+\chg{This section explains how a serverless platform runs a function and how a
+coding agent runs its tool calls.}
 
 %% ------------------------------------------------------------------
 \subsection{Serverless Computing}
@@ -18,53 +14,68 @@ Function-as-a-Service (FaaS) runs stateless functions on demand
 end places it into a sandbox -- such as a microVM~\step{2} -- that runs the
 function, warm or after a cold boot~\step{3}, the function keeps state in external storage~\step{4}, and
 the client gets the reply~\step{5}. The provider keeps the sandbox warm
-for a fixed or learned time after each call and bills each call's
+for a fixed or learned time after each call and bills each call's configured
 memory for its
-duration~\cite{jonas2019cloud,shahrad2020serverless,wang2018peeking,copik2021sebs,eismann2021sizeless}.
+duration~\cite{shahrad2020serverless}\del{\cite{jonas2019cloud,wang2018peeking,copik2021sebs,eismann2021sizeless}}.
 
 %% ------------------------------------------------------------------
 \vspace{-2mm}
 \subsection{Agentic AI}
 \label{sec:bg-agentic}
 
-Agentic AI refers to systems in which an LLM does
+\delfirst{Agentic AI refers to systems in which a large language model (LLM) does
 not just answer a single prompt, but acts as an \emph{agent} that
 pursues a goal over multiple steps~\cite{wang2024survey}. An agent
 runs in a loop in which it reasons about the current state, decides on
 an action, executes it, observes the result, and repeats until the task
-is complete~\cite{yao2023react}.
+is complete~\cite{yao2023react}.}
+\chg{In agentic AI, a large language model (LLM) acts as an \emph{agent} that
+pursues a goal over several steps, in a loop that decides on an action, runs it
+and observes the result.}
 
-\paragraph{Components.} An LLM agent combines:
+\delpara{Components.}{An LLM agent combines:
 (i)~a \emph{model} that plans and reasons;
 (ii)~\emph{tools}, such as code interpreters, search, databases, or
 external APIs, that the agent invokes to act on the world, for example through
 the Model Context Protocol (MCP)~\cite{schick2023toolformer, mcp2024};
 (iii)~\emph{memory}, which keeps short-term context within a task and
 long-term state across tasks~\cite{park2023generative}; and
-(iv)~a \emph{harness} that drives the loop and handles failures.
+(iv)~an \emph{orchestrator} that drives the loop and handles failures.
 Multiple agents also cooperate, each with its own role, to solve
-larger tasks~\cite{wu2023autogen}.
+larger tasks~\cite{wu2023autogen}.}
 
 \paragraph{Coding agents and their sandboxes.} The agents we study act through
-a shell (\cref{fig:anatomy}b). In SWE-agent, OpenHands and mini-SWE-agent, the
+a shell (\cref{fig:anatomy}b). In\del{ SWE-agent, OpenHands and} mini-SWE-agent, the
 harness sends the conversation to the model server~\step{1}, which decodes the
 next command~\step{2}. The harness sends the command to a sandbox~\step{3}
 that runs it~\step{4} against the task's repository and appends its output to
-the conversation~\step{5}~\cite{yang2024sweagent,wang2025openhands,miniswe2026docs}.
+the conversation~\step{5}~\cite{miniswe2026docs}\del{\cite{yang2024sweagent,wang2025openhands}}.
 One run of this loop on one task is a \emph{session}, each pass is a
-\emph{step}, and the shell command a step runs is a \emph{tool call}, or
-\emph{command};
+\emph{step}, and the command a step runs is a \emph{tool call};
 SWE-bench Verified scores whether the final patch fixes a real
-issue~\cite{jimenez2024swebench,openai2024swebenchverified}. Claude Code and
+issue~\cite{openai2024swebenchverified}\del{\cite{jimenez2024swebench}}.\del{ Claude Code and
 Codex run the same loop on a developer's machine and confine each command within
 an OS sandbox, such as a container, macOS Seatbelt or Linux
-bubblewrap~\cite{anthropic2026claudecodesandbox,openai2026codexsecurity}.
+bubblewrap~\cite{anthropic2026claudecodesandbox,openai2026codexsecurity}.}
 
 \paragraph{Model serving.} The model runs on its own GPU server, separate from
-the sandbox and, for hosted APIs, run by another provider, with an engine such as vLLM or
-SGLang~\cite{kwon2023efficient,zheng2024sglang}. Each step re-sends the whole
-conversation. The server's \emph{prefill}, the pass over the prompt
-before the first new token, reuses the KV cache of the prefix it
+the sandbox and, for hosted APIs, run by another provider, with an engine such as vLLM\del{ or
+SGLang}~\cite{kwon2023efficient}\del{\cite{zheng2024sglang}}. Each step re-sends the whole
+conversation. Indeed, the server's \emph{prefill}, the pass over the prompt
+before the first new token, reuses the key--value (KV) cache of the prefix it
 already processed instead of recomputing it. Hosted APIs keep this cache for a
 time-to-live (TTL); Anthropic's API, for example, expires it 5 minutes after its
 last use by default~\cite{anthropic2026caching}.
+
+\delpara{Execution characteristics.}{Unlike request\slash response services
+such as web servers, agentic workloads have unpredictable, input-dependent
+control flow; \cref{sec:char} measures their other traits against the
+serverless contract.}
+
+\begin{table*}[t]\centering\scriptsize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.9}
+{\chgon\input{tables/practice}\par\vspace{2pt}
+Sources for every row are in our repository, \url{https://github.com/bitaasudeh/misfit}.\par}
+\caption{Isolation that serverless and agent systems report using.}
+\label{tab:practice}
+\end{table*}

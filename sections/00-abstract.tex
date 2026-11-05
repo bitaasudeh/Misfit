@@ -1,20 +1,39 @@
-Cloud providers run AI agents' tool calls in the sandboxes built for serverless
-functions, and a 2026 paper argues that agentic workflows are serverless
-applications. We test this claim from an operating-system (OS) view, running
-coding agents on \NumTasks{} SWE-bench Verified tasks (live, and replayed from
-three frontier models' published traces) and \NumFn{} serverless functions in
-identical Firecracker microVMs. The sandbox serves agents as well as functions.
-It boots in \AgBoot{}\,s for both, and a median tool call runs for \AgExecMs\,ms
-against \SvExecMs\,ms for a warm function call. The serverless contract does
-not. The sandbox idles \AgIdle\% of an agent session; stateless execution breaks
-\BrokenFreshLo--\BrokenFreshHi\% of a frontier model's tool calls, and
-\BrokenWsLo--\BrokenWsHi\% even with the repository and \texttt{/tmp} restored;
-the one memory size that fails no command reserves \SafeOverFloor$\times$ what
-the guest OS holds between commands; and on an 8\,GB GPU, cache hits fall from
-\HitTwo\% to \HitEight\% of prompt tokens as concurrent sessions grow from two to
-eight and their prompts outgrow its KV cache. The OS must therefore manage the
-agent session, not the function, and we outline four mechanisms to do so.
-Versioning the sandbox returns a session to an earlier command in
-\MOneRestoreMs\,ms instead of \MOneRerunS\,s, and keeping evicted KV caches in
-host DRAM cuts the median time to first token of eight sessions on that GPU from
-\MFourBaseLat\,s to \MFourOffLat\,s.
+\del{Cloud providers run AI agents' tool calls in serverless sandboxes, and a 2026
+paper argues that agentic workflows are serverless applications. We test this
+claim from an operating-system (OS) view, running \NumFn{} serverless functions
+and coding agents on \NumTasks{} SWE-bench Verified tasks (live, and replayed from
+three frontier models' published traces) in identical Firecracker microVMs. The
+sandbox fits agents. It boots in \AgBoot{}\,s for both, and a median tool call
+runs for \AgExecMs\,ms against \SvExecMs\,ms for a function call. The serverless
+contract does not. The sandbox idles \AgIdle\% of an agent session; stateless
+execution breaks \BrokenFreshLo--\BrokenFreshHi\% of a frontier model's tool
+calls, and \BrokenWsLo--\BrokenWsHi\% even with the repository and \texttt{/tmp}
+restored; a session's largest command peaks at \AgPeakTyp$\times$ the memory of
+its median one; and on an 8\,GB GPU, cache hits fall from \HitTwo\% to
+\HitEight\% of prompt tokens as concurrent sessions grow from two to eight and
+their prompts outgrow its KV cache. The OS must therefore manage the agent
+session, not the function, and we outline four mechanisms to do so. Versioning
+the sandbox returns a session to an earlier command in \MOneRestoreMs\,ms instead
+of \MOneRerunS\,s, and keeping evicted KV caches in host DRAM cuts the median time
+to first token with eight sessions from \MFourBaseLat\,s to \MFourOffLat\,s.}
+
+\chg{Cloud providers run the tool calls of AI agents in the sandboxes they built
+for serverless functions, and a 2026 paper argues that agentic workflows are
+serverless applications. To test this claim, we ran \NumFn{} serverless functions
+and coding agents on \NumTasks{} SWE-bench Verified tasks in the same Firecracker
+microVM. The agents ran live with a local model and were also replayed from the
+published traces of three frontier models. This paper makes three contributions.
+First, a survey of \NumSurvey{} serverless and agent systems shows that both use
+the same isolation technologies. Second, our measurements show that the sandbox
+fits agents, but the serverless contract does not. The sandbox is idle for
+\AgIdle\% of an agent session while the model writes the next command. Running
+each command in a new sandbox, as serverless runs a function, breaks
+\BrokenFreshLo--\BrokenFreshHi\% of a frontier model's commands. A session's
+largest command needs \AgPeakTyp$\times$ the memory of its median command, so one
+fixed memory size does not fit all commands. On a shared GPU, other sessions also
+evict the session's cached context. Third, we propose that the operating system
+(OS) manage the agent session instead of the function, through four mechanisms.
+We built the first mechanism and half of the fourth. Versioning the sandbox
+returns a session to an earlier command in \MOneRestoreMs\,ms instead of
+\MOneRerunS\,s. Keeping evicted KV caches in host memory cuts the median time to
+first token of eight sessions from \MFourBaseLat\,s to \MFourOffLat\,s.}

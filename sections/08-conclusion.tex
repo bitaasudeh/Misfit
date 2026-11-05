@@ -2,7 +2,20 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-AI agents are not functions. Agents run in sandboxes as serverless functions,
+\del{AI agents are not functions. Agents run in sandboxes as serverless functions,
 but the serverless contract does not apply to them. Serverless, as it stands, is
 a misfit for agents that act through a shell, so the OS should manage the agent
-session, not the function.
+session, not the function.}
+
+\chg{Our results explain why agent platforms give each session its own
+long-lived container or microVM, managed by an orchestrator such as Kubernetes
+Agent Sandbox~\cite{kubernetes2026agentsandbox,aws2026agentcore,e2b2026infra}.
+The sandbox keeps everything the agent changes, and the orchestrator keeps the
+session alive, or pauses and resumes it, for as long as the agent works, which in
+\AgSessOverLimit{} of our \NumPubSess{} replayed sessions is longer than the 15
+minutes that AWS Lambda allows a function. What helps agents is this long life,
+not the isolation technology, which serverless platforms share
+(\cref{sec:practice}). These platforms still fix the memory size, stop the session
+with an idle timer and leave its cached context to the model server. Serverless,
+as it stands, is therefore a misfit for agents that act through a shell, and the
+OS should manage the agent session instead of the function.}

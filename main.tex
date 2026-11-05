@@ -1,46 +1,31 @@
-%% main.tex -- "Agents Are Not Functions", formatted for WoAIS2 '26
+%% main.tex -- "Is Serverless a Misfit for Agentic AI?", camera-ready for WoAIS2 '26
 %%   Second International Workshop on AI and Serverless, co-located with
 %%   ACM/IFIP Middleware 2026 (Tarragona, Spain, December 14, 2026).
 %%   CFP:    https://www.serverlesscomputing.org/woais2/cfp/
-%%   Submit: https://woais26.hotcrp.com/  (PDF only)
+%%   HotCRP: https://woais26.hotcrp.com/  (paper #46)
 %%
-%% CFP rules this template follows:
-%%   - Deadline: October 1, 2026, AoE (notification Oct 12, camera-ready Oct 16).
-%%   - ACM SIGPLAN style, 10pt font.
-%%   - At most 6 pages of technical content, INCLUDING figures, tables, and
-%%     appendices. References do not count (any number of extra pages).
-%%   - Double-blind review (see the checklist below).
+%% Camera-ready rules: ACM SIGPLAN style, 10pt font, at most 6 pages
+%% INCLUDING references (due 6 Nov 2026).
 %%
-%% Upload the whole folder (or agents-not-functions-overleaf.zip) to Overleaf.
-%% Compiler: pdfLaTeX. Main document: main.tex. Local build: ./build.sh
+%% Two versions of the same paper, both built by ./build.sh:
+%%   main.tex       -> main.pdf        every camera-ready change marked
+%%                                     (added text blue, deleted text red and struck)
+%%   main-clean.tex -> main-clean.pdf  no marks, the version to upload
+%% Compiler: pdfLaTeX. On Overleaf, set the main document to either file.
 %% acmart.cls and ACM-Reference-Format.bst are the official ACM template
 %% files (acmart v2.20, 2026/08/16, from CTAN); keep them next to main.tex.
 %%
-%% Numbers, figures and tables are generated from the study's data (study/):
-%%   python3 gen_macros.py          -> macros.tex   (every number in the text)
-%%   python3 gen_tables.py          -> tables/*.tex (the literature survey)
+%% Numbers, figures, tables and the bibliography are generated from study/:
+%%   python3 gen_macros.py            -> macros.tex   (every number in the text)
+%%   python3 gen_tables.py            -> tables/*.tex, survey.bib (the literature survey)
+%%   python3 gen_camera_bib.py        -> camera.bib   (references.bib + survey.bib, shortened)
 %%   python3 figures/make_all_figs.py -> figures/*.pdf
 %% Never type a measured number into the text; add it to gen_macros.py.
-%% After editing, refresh the Overleaf exports (zip + single file):
-%%   python3 pack.py
-%%
-%% BEFORE YOU SUBMIT (double-blind rules from the CFP):
-%%   [ ] Set \showcommentsfalse below: the author notes print your NAMES
-%%       (it also turns blue-marked text back to black).
-%%   [ ] No names or affiliations anywhere. The "anonymous" option already
-%%       removes them from the title block, running heads, and PDF metadata.
-%%   [ ] No acknowledgments and no funding sources (add them at camera-ready).
-%%   [ ] Cite your own prior work in the third person ("X et al. showed ..."),
-%%       and do not cite tech reports or extended versions of this paper.
-%%   [ ] No links that identify you (GitHub, lab pages). Put code/data on
-%%       https://anonymous.4open.science instead.
-%%   [ ] Figures and screenshots show no names, user names, or host names.
-%%   [ ] The PDF file name does not identify you (e.g., agents-not-functions.pdf).
-%%   [ ] Technical content ends by page 6 (references may continue after).
 
-%% Submission: "review" adds line numbers (SIGPLAN strongly encourages it);
-%% "anonymous" hides authors, affiliations, emails, and the acks environment.
-\documentclass[sigplan,10pt,review,anonymous]{acmart}
+%% The submitted build (HotCRP paper #46 = commit a6f1ca4) used
+%% [sigplan,10pt,review,anonymous]: "review" adds line numbers and "anonymous"
+%% hides the authors. The camera-ready shows the names, without line numbers.
+\documentclass[sigplan,10pt]{acmart}
 %% Hide the CCS concepts and the ACM reference block to get the most space.
 \settopmatter{printfolios=true,printccs=false,printacmref=false}
 
@@ -110,6 +95,32 @@
 %% in black again, so the submitted PDF has no colored text.
 \newenvironment{marked}{\ifshowcomments\color{blue}\fi}{}
 
+%% Camera-ready changes made for the reviews and the page limit print in blue.
+%% \chg{...} marks words or whole paragraphs; {\chgon ...} marks a block.
+%% main-clean.tex sets \showchangesfalse: everything prints black, and the
+%% deleted text is left out.
+\newif\ifshowchanges
+\showchangestrue
+\ifdefined\cleanversion\showchangesfalse\fi  % \cleanversion is defined by main-clean.tex
+\newcommand{\chgon}{\ifshowchanges\color{blue}\fi\relax}% \relax keeps a leading space (\color ignores spaces)
+\newcommand{\chg}[1]{{\chgon #1}}
+%% Deleted text prints red and struck through; \showchangesfalse removes it.
+%% \del{...} strikes words or a sentence (no blank line inside);
+%% \delpara{Title.}{text} strikes a whole run-in paragraph with its title.
+\usepackage[normalem]{ulem}
+%% Write a deletion with its leading space inside and no space before it,
+%% "word\del{ old words} next", so the clean version keeps one space.
+%% \delfirst{...} strikes text at the start of a paragraph.
+%% ulem cannot strike \cref or a multi-key \cite, so \del boxes them.
+\newcommand{\delboxrefs}{\let\delcref\cref\let\delCref\Cref\let\delcite\cite
+  \renewcommand{\cref}[1]{\mbox{\delcref{##1}}}\renewcommand{\Cref}[1]{\mbox{\delCref{##1}}}%
+  \renewcommand{\cite}[1]{\mbox{\delcite{##1}}}}
+\newcommand{\del}[1]{\ifshowchanges{\color{red}\delboxrefs\sout{#1}}\fi}
+\newcommand{\delfirst}[1]{\ifshowchanges{\color{red}\delboxrefs\sout{#1}}\space\fi}
+\DeclareRobustCommand{\delhead}[1]{{\color{red}\sout{#1}}}
+\newcommand{\delpara}[2]{\ifshowchanges
+  \paragraph{\texorpdfstring{\delhead{#1}}{#1}}\del{#2}\par\fi}
+
 \begin{document}
 
 \title[Is Serverless a Misfit for Agentic AI?]{Is Serverless a Misfit for Agentic AI?}
@@ -165,8 +176,10 @@
 \input{sections/07-discussion}
 \input{sections/08-conclusion}
 
+\vspace{-2mm}% less space above References, as above each section
 \bibliographystyle{ACM-Reference-Format}
 %% references.bib: the authors' own entries; survey.bib: generated by gen_tables.py
-\bibliography{references,survey}
+%% camera.bib: references.bib + survey.bib with shorter entries (gen_camera_bib.py)
+\bibliography{camera}
 
 \end{document}
