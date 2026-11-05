@@ -1,7 +1,7 @@
 # Is Serverless a Misfit for Agentic AI?
 
-Paper and artifact for a submission to **WoAIS2 '26**, the Second International Workshop on AI and Serverless
-(co-located with ACM/IFIP Middleware 2026, Tarragona). The submission is under double-blind review.
+Paper and artifact for **WoAIS2 '26**, the Second International Workshop on AI and Serverless (co-located with
+ACM/IFIP Middleware 2026, Tarragona), where the paper was accepted.
 
 **In one sentence.** Cloud providers run AI agents' commands in the same sandboxes they built for serverless
 functions, and the sandbox carries over fine, but the serverless *contract* does not. Agents keep state between
@@ -18,12 +18,13 @@ We test this on one host, in the same Firecracker microVM, with
 
 | Path | What it is |
 |---|---|
-| `main.tex`, `sections/` | The paper (ACM SIGPLAN, 10 pt). One file per section. |
-| `references.bib`, `survey.bib` | Bibliography. `survey.bib` is generated from `study/lit/` (do not edit by hand). |
+| `main.tex`, `sections/` | The paper (ACM SIGPLAN, 10 pt). One file per section. `main.tex` builds `main.pdf`, which marks every camera-ready change (added text blue, deleted text red and struck). |
+| `main-clean.tex` | Builds `main-clean.pdf`, the same paper without the marks (the camera-ready version). |
+| `references.bib`, `survey.bib`, `camera.bib` | Bibliography. `survey.bib` is generated from `study/lit/`, and `gen_camera_bib.py` merges both files into the shorter `camera.bib` that the paper reads (do not edit the generated files by hand). |
 | `macros.tex`, `gen_macros.py` | Every number in the text is a macro computed from the data by `gen_macros.py`. |
 | `tables/`, `gen_tables.py` | Table 1 (isolation survey), generated from `study/lit/`. |
 | `figures/` | Figure scripts (`make_*.py`), shared style (`paper_style.py`) and data access (`paper_data.py`). |
-| `build.sh`, `pack.py` | Build `main.pdf`; make the Overleaf zip and a single-file `.tex`. |
+| `build.sh`, `pack.py` | Build `main.pdf` and `main-clean.pdf`; make a zip to upload to Overleaf. |
 | `study/bench/` | Experiment and analysis scripts. |
 | `study/fc/` | Firecracker driver (`fcvm.py`) and the guest agent that runs each command (`fc-agent.c`). |
 | `study/serverless/` | The 14 functions, their HTTP handler and Dockerfile. |
@@ -40,14 +41,15 @@ We test this on one host, in the same Firecracker microVM, with
 Needs TeX Live (pdflatex, bibtex) and Python 3 with matplotlib.
 
 ```bash
-python3 gen_macros.py              # numbers   -> macros.tex
-python3 gen_tables.py              # Table 1   -> tables/, survey.bib
-python3 figures/make_all_figs.py   # figures   -> figures/*.pdf
-./build.sh                         # paper     -> main.pdf
-python3 pack.py                    # optional: Overleaf zip and single-file .tex
+python3 gen_macros.py              # numbers      -> macros.tex
+python3 gen_tables.py              # Table 1      -> tables/, survey.bib
+python3 gen_camera_bib.py          # bibliography -> camera.bib
+python3 figures/make_all_figs.py   # figures      -> figures/*.pdf
+./build.sh                         # paper        -> main.pdf (changes marked) and main-clean.pdf
+python3 pack.py                    # optional: misfit-overleaf.zip to upload to Overleaf
 ```
 
-The first three steps read `study/results/`, so the paper can be rebuilt from the repository alone.
+The first four steps read only files in this repository, so both PDFs can be rebuilt from it alone.
 
 ## Rerun the experiments
 
@@ -87,4 +89,4 @@ These are too large for GitHub or can be rebuilt or downloaded:
 
 ## Status and citation
 
-Submitted to WoAIS2 '26 (notification on 12 October 2026). Citation details will be added if the paper is accepted.
+Accepted at WoAIS2 '26. Citation details will be added when the proceedings are published.

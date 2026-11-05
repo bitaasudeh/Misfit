@@ -6,6 +6,8 @@
 *.out
 # Python caches
 __pycache__/
+# The Overleaf upload zip that pack.py writes
+/*-overleaf.zip
 
 # Simulated PC reviews written under real committee members' names: never publish
 reviews/
