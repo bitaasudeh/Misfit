@@ -13,20 +13,21 @@ systems. Dougherty et al.\ go further and argue that agentic workflows are
 serverless applications and should be deployed as such, with pre-warming
 policies that cut idle resources and start-up latency~\cite{dougherty2026agentic}.
 
-We test this claim, quantitatively and qualitatively. Serverless
+We test this claim, quantitatively and qualitatively, focusing on Function as a Service.  FaaS
 platforms\ifshowchanges\footnote{\del{We focus on Function-as-a-Service (FaaS) and, as related work
 does, call it serverless throughout the paper.}}\fi{} run code under a contract with
-five clauses:
-\textbf{(C1)} a call runs for a bounded time (at most 15 minutes on AWS
+five Properties: 
+
+\textbf{(P1)} a call runs for a bounded time (at most 15 minutes on AWS
 Lambda~\cite{aws2026quotas}) and is independent of other calls;
-\textbf{(C2)} no state is guaranteed to survive a call, so the application
+\textbf{(P2)} no state is guaranteed to survive a call, so the application
 stores what it needs elsewhere;
-\textbf{(C3)} every call of a function gets the same memory and CPU, fixed when
+\textbf{(P3)} every call of a function gets the same memory and CPU, fixed when
 the function is deployed;
-\textbf{(C4)} the only cold start is booting the sandbox and starting the
+\textbf{(P4)} the initialization time includes booting the sandbox, the runtime, and starting the
 function; and
-\textbf{(C5)} one platform owns the whole
-call~\cite{shahrad2020serverless}\del{\cite{jonas2019cloud,castro2019rise,hellerstein2019serverless}}.
+\textbf{(P5)} one platform owns the whole
+call~\cite{shahrad2020serverless}\del{\cite{jonas2019cloud,castro2019rise,hellerstein2019serverless}}\hl{WHAT IS the platform IN THIS CONTEXT??? WHAT own the whole call MEANS? do you mean that a call runs at a single cloud provider? WHY is this important?}
 \delfirst{Each clause lets the operating system (OS) and the runtime take a shortcut.
 Because no call relies on state, the platform discards or reuses a sandbox at
 will, a timer decides how long to keep a sandbox
@@ -34,41 +35,45 @@ warm, sizing is a configuration setting, snapshots hide cold starts, and one
 owner schedules everything. If agents honor this contract, these techniques
 carry over to them. If they do not, the OS and the runtime need new
 abstractions.}
-\chg{These clauses keep the work of the operating system (OS) and the serverless
-runtime simple, since they can discard or reuse a sandbox at will, keep it warm
-with a timer, fix its memory size once, hide cold starts with snapshots and let
-one owner schedule everything. If agents follow these clauses, the same
-techniques work for them, and if they do not, the OS and the runtime need new
-abstractions.}
+\chg{These properties keep the work of the provider simple; for example, it can discard \st{or reuse}\hl{REUSE? HOW? WHY?} a sandbox at will, keep it warm for a specific amount of time, fix its memory size once, hide initialization latencies (cold starts) with snapshots, and let one \st{owner}\hl{WHAT IS THE OWNER??? THE FaaS PROVIDER? THE user that sends the request? } schedule everything.\hl{THE PROVIDER IS SCHEDULING! actually, its own serverless routine}
+%
+Are agentic workflows -- specifically, tool execution, compatible with such properties or no?}
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/anatomy.pdf}
-\caption{Serving a serverless function (a) and an agent tool call (b).}
+\caption{Serving a serverless function (a) and an agent tool call (b).
+\hl{the amount of information in this image is too much, why you need to indicate the number of owners? what is an owner? one node? session? steps? median of it? why? I would simplify}
+}
 \label{fig:anatomy}
 \end{figure*}
 
 We study the question at the OS level\ifshowchanges\footnote{\del{Our measurements leave out
 in-process isolation (V8 isolates, WebAssembly), which suits single-language
-functions rather than shell commands; \cref{sec:practice} still surveys it.}}\fi,
-because each clause is a promise about what the
-OS and its sandbox manage for a call, namely its lifetime, state, memory,
-start-up and owner. We study it on the sandbox both worlds already share.
-Firecracker microVMs~\cite{agache2020firecracker} isolate AWS Lambda
+functions rather than shell commands; \cref{sec:practice} still surveys it.}}
+\hl{YOU CAN SAY THAT FOR SIMPLICITY YOU DON'T CONSIDER WebAssembly LIKE RUNTIME}
+\fi,
+%% This is not english technical writing, this is just like novel writing ... or extreme high-level BS you need to try rewriting
+specifically looking at a sandbox lifetime, state, memory,
+start-up and owner\hl{PLEASE BEFORE this paragraph make clear what owner is}. We study it on the sandbox both \st{worlds}\hl{technologies???} already share
+Firecracker microVMs~\cite{agache2020firecracker} \hl{. you already have Lambda in the next sentence!!!!!!!!} isolate AWS Lambda
 functions\del{~\cite{aws2022security,aws2026snapstart} and Fly.io
-machines~\cite{flyio2026architecture}}. The same microVMs
+machines~\cite{flyio2026architecture}}. 
+\hl{THE LAST SENTENCES ARE NOT CLEAR, NOT CORRELATED! Maybe you want to write that you would like to focus your study on the sandbox, and specifically microVM? Why not containers?}
+The same microVMs
 isolate agent sessions in Amazon Bedrock AgentCore~\cite{aws2026agentcore}, AWS
 Lambda MicroVMs~\cite{aws2026lambdamicrovms}\del{,}\chg{ and} E2B~\cite{e2b2026infra}\del{ and Vercel
 Sandbox~\cite{vercel2026sandbox}}, and serverless agent systems run their tools as
 Lambda functions~\cite{tokal2025agentx}\del{\cite{kollorath2026fame}}. We therefore run a
-representative serverless workload and a representative agentic workload in the
+representative FaaS workload and a representative agentic workload in the
 same Firecracker microVM, so any difference comes from the workload, not the
-sandbox. The serverless workload is \NumFn{} functions from FunctionBench and
+sandbox.
+The FaaS workload is \NumFn{} functions from FunctionBench and
 vSwarm~\cite{kim2019functionbench,vswarm2026github}. The agentic workload
 is coding agents solving SWE-bench Verified
 tasks~\cite{openai2024swebenchverified}\del{\cite{jimenez2024swebench}}, run live with a
 local model and replayed from the published traces of three frontier models. We
-run the agents' commands under serverless state and memory policies and check\del{,
-clause by clause, whether the contract holds}\chg{ the contract clause by clause}.
+run the agents' commands under FaaS state and memory policies and check\del{,
+clause by clause, whether the contract holds}\chg{ if the properties that characterize FaaS hold for agentic tools}.
 
 \delfirst{The sandbox fits agents as well as it fits functions. The same microVM boots in
 \AgBoot{}\,s for both, and a tool call is even shorter than a function call
@@ -89,10 +94,13 @@ cache hits fall from \HitTwo\% to \HitEight\% of prompt tokens as concurrent
 sessions grow from two to eight and their contexts outgrow the GPU's KV cache.
 \textbf{C5, one owner.} The model server, the harness and the sandbox each keep
 their own idle timer.}
-\chg{The sandbox fits agents as well as it fits functions, since the same
-microVM boots equally fast for both and a tool call runs even shorter than a
-function call (\cref{sec:time}). The serverless contract, however, does not hold
-for agents, and each of its five clauses breaks.
+%
+\chg{The sandbox fits tool agents as well as it fits FaaS functions, since the same
+microVM boots equally fast for both and a tool call may run even faster than a
+function call (\cref{sec:time}). The FaaS \hl{THE SERVERLESS CONTRACT is DIFFERENT than FaaS contract; the serverless contract just say you don't need to run the infrastructure, you don't need to autoscale -- finished}
+contract, however, does not hold
+for agents, and each of its five FaaS properties breaks.
+\hl{WHAT ARE THOSE C1 ... C5 ??? there is no text that introduces those!!!}
 \textbf{C1, short and standalone.} A tool call is one dependent step of a long
 session, and the sandbox idles \AgIdle\% of the session while the model writes
 the next command.
@@ -104,9 +112,9 @@ largest command needs \AgPeakTyp$\times$ the memory of its median one.
 \textbf{C4, one cold start.} The GPU adds a second cold start, because other
 sessions evict a session's cached context. On our 8\,GB GPU, the share of prompt
 tokens served from the cache falls from \HitTwo\% with two sessions to
-\HitEight\% with eight.
+\HitEight\% with eight. \hl{GPU?!?!?!?! are we running tools or what??????????? tools shouldn't need a GPU }
 \textbf{C5, one owner.} The model server, the harness and the sandbox each keep
-their own idle timer.}
+their own idle timer. \hl{what is the relation with the ownser and the idle timer? what an owner is? what an idle timer is???????????}}
 
 We show that the serverless function contract is a \textbf{misfit} for agents
 that act through a shell, and while we acknowledge the

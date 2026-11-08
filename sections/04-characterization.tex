@@ -15,12 +15,15 @@
 \subsection{Methodology}
 \label{sec:method}
 
+\hl{after reading this I still don't understand how you did run the experiments, why GPU is important etc...}
+
 \paragraph{Host.} One host (dual AMD EPYC 9255, 512\,GB DDR5 DRAM, an RTX~3070
 with 8\,GB, Linux 6.8) runs every workload in a Firecracker v1.16.1 microVM with
 two vCPUs and 4.3\,GB of memory, booted from a Docker image (guest Linux
 6.1.141); a guest daemon runs each command in a fresh control group (cgroup)
 and reports its time and memory peak (\texttt{memory.peak}, which counts the
 page cache).
+
 
 \paragraph{Serverless workload.} \NumFn{} Python functions from FunctionBench and
 vSwarm~\cite{kim2019functionbench,vswarm2026github}, with code unchanged and

@@ -31,7 +31,7 @@ an action, executes it, observes the result, and repeats until the task
 is complete~\cite{yao2023react}.}
 \chg{In agentic AI, a large language model (LLM) acts as an \emph{agent} that
 pursues a goal over several steps, in a loop that decides on an action, runs it
-and observes the result.}
+and observes the result.}\hl{is this really the definition? }
 
 \delpara{Components.}{An LLM agent combines:
 (i)~a \emph{model} that plans and reasons;
@@ -45,11 +45,11 @@ Multiple agents also cooperate, each with its own role, to solve
 larger tasks~\cite{wu2023autogen}.}
 
 \paragraph{Coding agents and their sandboxes.} The agents we study act through
-a shell (\cref{fig:anatomy}b). In\del{ SWE-agent, OpenHands and} mini-SWE-agent, the
+a shell (\cref{fig:anatomy}b).\hl{why it is important to say shell here?} In\del{ SWE-agent, OpenHands and} mini-SWE-agent, the
 harness sends the conversation to the model server~\step{1}, which decodes the
 next command~\step{2}. The harness sends the command to a sandbox~\step{3}
 that runs it~\step{4} against the task's repository and appends its output to
-the conversation~\step{5}~\cite{miniswe2026docs}\del{\cite{yang2024sweagent,wang2025openhands}}.
+the conversation~\step{5}~\cite{miniswe2026docs}\del{\cite{yang2024sweagent,wang2025openhands}}.\hl{maybe you can have a quick draw of this?}
 One run of this loop on one task is a \emph{session}, each pass is a
 \emph{step}, and the command a step runs is a \emph{tool call};
 SWE-bench Verified scores whether the final patch fixes a real
