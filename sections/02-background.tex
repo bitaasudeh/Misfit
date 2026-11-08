@@ -23,33 +23,16 @@ duration~\cite{shahrad2020serverless}\del{\cite{jonas2019cloud,wang2018peeking,c
 \subsection{Agentic AI}
 \label{sec:bg-agentic}
 
-\delfirst{Agentic AI refers to systems in which a large language model (LLM) does
-not just answer a single prompt, but acts as an \emph{agent} that
-pursues a goal over multiple steps~\cite{wang2024survey}. An agent
-runs in a loop in which it reasons about the current state, decides on
-an action, executes it, observes the result, and repeats until the task
-is complete~\cite{yao2023react}.}
 \chg{In agentic AI, a large language model (LLM) acts as an \emph{agent} that
-pursues a goal over several steps, in a loop that decides on an action, runs it
-and observes the result.}\hl{is this really the definition? }
-
-\delpara{Components.}{An LLM agent combines:
-(i)~a \emph{model} that plans and reasons;
-(ii)~\emph{tools}, such as code interpreters, search, databases, or
-external APIs, that the agent invokes to act on the world, for example through
-the Model Context Protocol (MCP)~\cite{schick2023toolformer, mcp2024};
-(iii)~\emph{memory}, which keeps short-term context within a task and
-long-term state across tasks~\cite{park2023generative}; and
-(iv)~an \emph{orchestrator} that drives the loop and handles failures.
-Multiple agents also cooperate, each with its own role, to solve
-larger tasks~\cite{wu2023autogen}.}
+pursues a goal over several steps. At each step, it decides on an action, such as
+a tool call, runs it and observes the result~\cite{wang2024survey,yao2023react}.}\del{is this really the definition?}
 
 \paragraph{Coding agents and their sandboxes.} The agents we study act through
-a shell (\cref{fig:anatomy}b).\hl{why it is important to say shell here?} In\del{ SWE-agent, OpenHands and} mini-SWE-agent, the
+a shell (\cref{fig:anatomy}b).\hl{why it is important to say shell here?}\chg{ (Through a shell, a tool call can run any program and change any file in the sandbox, which is why agents need a full OS sandbox and lose work in a fresh one, and it limits our scope to coding agents.)} In\del{ SWE-agent, OpenHands and} mini-SWE-agent, the
 harness sends the conversation to the model server~\step{1}, which decodes the
 next command~\step{2}. The harness sends the command to a sandbox~\step{3}
 that runs it~\step{4} against the task's repository and appends its output to
-the conversation~\step{5}~\cite{miniswe2026docs}\del{\cite{yang2024sweagent,wang2025openhands}}.\hl{maybe you can have a quick draw of this?}
+the conversation~\step{5}~\cite{miniswe2026docs}\del{\cite{yang2024sweagent,wang2025openhands}}.\hl{maybe you can have a quick draw of this?}\chg{ (Figure~1b already draws this loop, and the numbers 1 to 5 in the text are its steps.)}
 One run of this loop on one task is a \emph{session}, each pass is a
 \emph{step}, and the command a step runs is a \emph{tool call};
 SWE-bench Verified scores whether the final patch fixes a real
