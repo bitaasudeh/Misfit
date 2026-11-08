@@ -26,8 +26,7 @@ stores what it needs elsewhere;
 the function is deployed;
 \textbf{(P4)} the initialization time includes booting the sandbox, the runtime, and starting the
 function; and
-\textbf{(P5)} one platform owns the whole
-call~\cite{shahrad2020serverless}\del{\cite{jonas2019cloud,castro2019rise,hellerstein2019serverless}}\hl{WHAT IS the platform IN THIS CONTEXT??? WHAT own the whole call MEANS? do you mean that a call runs at a single cloud provider? WHY is this important?}
+\textbf{(P5)} one owner, the provider that runs the platform (AWS for Lambda), runs every part of the call, from the front end to the sandbox and storage, and decides with one keep-alive timer when its sandbox stops ~\cite{shahrad2020serverless}\del{\cite{jonas2019cloud,castro2019rise,hellerstein2019serverless}}\hl{WHAT IS the platform IN THIS CONTEXT??? WHAT own the whole call MEANS? do you mean that a call runs at a single cloud provider? WHY is this important?}
 \delfirst{Each clause lets the operating system (OS) and the runtime take a shortcut.
 Because no call relies on state, the platform discards or reuses a sandbox at
 will, a timer decides how long to keep a sandbox
@@ -35,7 +34,7 @@ warm, sizing is a configuration setting, snapshots hide cold starts, and one
 owner schedules everything. If agents honor this contract, these techniques
 carry over to them. If they do not, the OS and the runtime need new
 abstractions.}
-\chg{These properties keep the work of the provider simple; for example, it can discard \st{or reuse}\hl{REUSE? HOW? WHY?} a sandbox at will, keep it warm for a specific amount of time, fix its memory size once, hide initialization latencies (cold starts) with snapshots, and let one \st{owner}\hl{WHAT IS THE OWNER??? THE FaaS PROVIDER? THE user that sends the request? } schedule everything.\hl{THE PROVIDER IS SCHEDULING! actually, its own serverless routine}
+\chg{These properties keep the work of the Faas provider simple; for example, it can discard \st{or reuse}\hl{REUSE? HOW? WHY?} a sandbox at will, keep it warm for a specific amount of time, fix its memory size once, hide initialization latencies (cold starts) with snapshots, \hl{and schedule every call itself.} 
 %
 Are agentic workflows -- specifically, tool execution, compatible with such properties or no?}
 
@@ -54,7 +53,7 @@ functions rather than shell commands; \cref{sec:practice} still surveys it.}}
 \fi,
 %% This is not english technical writing, this is just like novel writing ... or extreme high-level BS you need to try rewriting
 specifically looking at a sandbox lifetime, state, memory,
-start-up and owner\hl{PLEASE BEFORE this paragraph make clear what owner is}. We study it on the sandbox both \st{worlds}\hl{technologies???} already share
+start-up and owner. We study it on the sandbox that FaaS platforms and agent platforms already share
 Firecracker microVMs~\cite{agache2020firecracker} \hl{. you already have Lambda in the next sentence!!!!!!!!} isolate AWS Lambda
 functions\del{~\cite{aws2022security,aws2026snapstart} and Fly.io
 machines~\cite{flyio2026architecture}}. 
