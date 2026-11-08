@@ -2,14 +2,6 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\delpara{Trust and ownership.}{The model writes each command after reading
-untrusted content, so permissions should differ per command, yet today's
-defenses act above the
-OS~\cite{debenedetti2025defeating,shi2025progent,wu2025isolategpt}. Copies of
-session memory and of the KV cache carry secrets and the
-conversation~\cite{brooker2021uniqueness,wu2025promptpeek}, so both need the
-sandbox's isolation.}
-
 \vspace{-2mm}
 \paragraph{\chg{Other kinds of agents.}} \chg{We tested only coding agents, which run
 shell commands in their own microVM. Many other agents only call web services or
@@ -22,12 +14,7 @@ context on a shared GPU (\cref{sec:gpu}), and three parts with their own timers
 too, but we did not measure them.}
 
 \vspace{-2mm}
-\paragraph{Limitations.} \delfirst{We measure one host, one 8\,GB GPU and one
-4-billion-parameter model, which decodes for \AgDecode\,s before each command
-(median); faster models shorten the gaps M3 exploits. All three owners share
-that host, so our timings include no network round trip, and we study only
-coding agents. Replays show where a broken call diverges, not what the agent
-would do next, and for M2 and M3 we report motivating costs, not gains.}
+\paragraph{Limitations.} 
 \chg{We ran all tests on one machine with an 8\,GB GPU and a
 small model with 4 billion parameters, which needs \AgDecode\,s (median) to write
 each command. Faster models leave M3 less idle time to use. The model server,

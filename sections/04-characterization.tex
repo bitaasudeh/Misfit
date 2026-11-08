@@ -24,7 +24,6 @@ two vCPUs and 4.3\,GB of memory, booted from a Docker image (guest Linux
 and reports its time and memory peak (\texttt{memory.peak}, which counts the
 page cache).
 
-
 \paragraph{Serverless workload.} \NumFn{} Python functions from FunctionBench and
 vSwarm~\cite{kim2019functionbench,vswarm2026github}, with code unchanged and
 storage calls redirected to local files, each behind an HTTP handler and called
@@ -60,7 +59,7 @@ serverless practice to every command.
 \emph{Fresh+files} also saves the repository's changes (except files that
 \texttt{git} ignores) and the files in \texttt{/tmp} after each command and
 restores them before the next, as serverless agent systems keep their files in
-external storage~\cite{tokal2025agentx}\del{\cite{kollorath2026fame}}. \emph{Reset} keeps one
+external storage~\cite{tokal2025agentx}. \emph{Reset} keeps one
 microVM but rolls it back to its initial snapshot after each command, as
 Groundhog does between requests~\cite{alzayat2023groundhog}. A fourth policy
 gives each command a fixed memory limit of \CapAMB, \CapBMB, \CapCMB{} or
@@ -69,9 +68,7 @@ megabytes), as a function has. A command is \emph{broken} when, under a policy, 
 differs from the published run's or its output shares fewer than 90\% of its
 characters with the published output, with digits masked. We count only the
 \NumPubComparable{} \emph{comparable} commands, which the control run reproduces
-by this test, so\del{ that} every difference comes from the policy\del{ and
-none}\chg{, not} from replay.\del{ \Cref{sec:time,sec:state,sec:memory,sec:lifecycle,sec:owners}
-test clauses C1 to C5 in order.}
+by this test, so every difference comes from the policy\chg{, not} from replay.
 
 \vspace{-2mm}
 \subsection{A tool call is one step of a dependent loop}
@@ -79,16 +76,13 @@ test clauses C1 to C5 in order.}
 
 The sandbox is not what differs. The same microVM boots in \SvBootMs\,ms for a
 function and \AgBootMs\,ms for an agent (\cref{fig:char}a; bars span the 10th to
-90th percentiles, p10--p90)\del{, and our HTTP handler adds
-\SvOverheadMs\,ms to a warm function call while the harness adds
-\AgHarnessMs\,ms to a tool call}. Tool calls are even shorter than functions. The
+90th percentiles, p10--p90). Tool calls are even shorter than functions. The
 median replayed command runs for \AgExecMs\,ms, against \SvExecMs\,ms for a warm
 function, and the slowest 1\% stay under \AgExecPnn\,s (\cref{fig:char}b).
 
 What differs is what surrounds the call. Before each command the live model
 decodes for \AgDecode\,s at the median, and in the frontier models' runs
-consecutive commands are \AgGap\,s apart at the median\del{ and \AgGapPnn\,s at the
-99th percentile}. From a live session's first command to its last, the sandbox
+consecutive commands are \AgGap\,s apart at the median. From a live session's first command to its last, the sandbox
 runs commands \AgBusy\% of the time and idles \AgIdle\% (medians over the
 \NumLiveSess{} live sessions). A function call
 ends when it returns. A tool call is one of \AgStepsPub{} steps in a session
@@ -97,8 +91,7 @@ sessions), and each step depends on the previous one's output. In one live
 session, the sandbox runs \TLCalls{} commands but is busy
 for \TLBusy\% of the \TLMin{} minutes, and the microVM's host memory reaches 95\% of
 its \TLHostMB\,MB peak within \TLHostRiseS\,s and stays at \TLHostLowMB\,MB or more
-until the session ends.\del{ Other agent characterizations report the same
-idleness~\cite{kondrashov2026rethinking,chang2026llm}.}
+until the session ends.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/state.pdf}
@@ -121,9 +114,7 @@ median time to first token above each bar.}
 \subsection{Agent state is the whole sandbox}
 \label{sec:state}
 
-\delfirst{A serverless platform guarantees no state from one call to the next. It is free
-to run each call in a new sandbox, whether a container or a microVM, so any
-state that must survive lives in external storage. For agents this breaks commands.}\chg{P2 lets a
+\chg{P2 lets a
 platform run each call in a new sandbox, but for agents this breaks commands.} Running
 each replayed command in a fresh microVM breaks \BrokenFresh\% of them, in all
 \SessFresh{} sessions (\cref{fig:state}a, whiskers span the three models).
@@ -147,14 +138,12 @@ sandbox then accumulates the session's changes. In \CenOutside{} of the
 bytecode caches excluded), and \CenTmp{} sessions leave files in \texttt{/tmp}
 (\cref{fig:state}b). A platform that reused such a sandbox for the next session,
 as serverless reuses a warm sandbox for the next call, would hand one session's
-files to the next.\del{ The SAND serverless platform shares a sandbox among one
-application's functions only because they trust each other~\cite{akkus2018sand}. Commands written by a model
-that reads untrusted input earn no such trust,}\chg{ Commands written by a model that reads untrusted
+files to the next.\chg{ Commands written by a model that reads untrusted
 input must not see the files of another session,} so a sandbox can serve only one
 session.
 
-\insight{2}{Agent state is the whole sandbox, not only the repository, so\del{ each}\chg{ a}
-session must keep its\del{ own} sandbox\del{ whole} between commands.}
+\insight{2}{Agent state is the whole sandbox, not only the repository, so\chg{ a}
+session must keep its sandbox between commands.}
 
 \vspace{-2mm}
 \subsection{One memory size fits no session}
@@ -166,28 +155,23 @@ size fits every call (\cref{fig:char}c). A session's commands are different
 programs, each in its own cgroup, and a session's largest command peaks at
 \AgPeakTyp$\times$ the memory of its median command (median over sessions). A
 serverless-style fixed limit must therefore be sized for the largest
-command\del{, making such an approach limited}. We rerun every replayed command under each fixed limit and count
+command. We rerun every replayed command under each fixed limit and count
 it as failed when the kernel's out-of-memory (OOM) killer kills one of its
 processes or, for a comparable command, the command breaks. A \CapAMB\,MB limit
 fails \CapAFail\% of all \CapCalls{} replayed commands and \CapBMB\,MB
 \CapBFail\%, and even \CapCMB\,MB fails
 \CapCFailN{} of them (\cref{fig:char}d). Only \CapDMB\,MB fails none,
 \SafeOverFloor$\times$ the \GuestFloorMB\,MB that the guest OS holds between
-commands (median over live sessions).\del{ Others report tool-call memory peaking at
-up to 15.4$\times$ its average~\cite{zheng2026agentcgroup}.}
+commands (median over live sessions).
 
-\insight{3}{\delfirst{A session's largest command peaks at \AgPeakTyp$\times$ its median
-command, so a fixed size either fails commands or reserves \SafeOverFloor$\times$
-what the guest OS holds between commands.}\chg{A session's largest command needs \AgPeakTyp$\times$
+\insight{3}{\chg{A session's largest command needs \AgPeakTyp$\times$
 its median one, so a fixed size fails commands or wastes memory.}}
 
 \vspace{-2mm}
 \subsection{Cold starts in the sandbox and on the GPU}
 \label{sec:lifecycle}\label{sec:gpu}
 
-\delfirst{Serverless platforms keep a sandbox warm after each call, for a fixed TTL or for
-a time learned from each application's idle
-times~\cite{shahrad2020serverless}.}Inside an agent session\del{ such a timer}\chg{, the timer that
+Inside an agent session\chg{, the timer that
 keeps a sandbox warm after each call (\cref{sec:bg-serverless})} never
 needs to expire. In the frontier models' runs, \AgGapUnderMin\% of the gaps between
 commands are under a minute and the longest is \AgGapMax\,s, so with any TTL
@@ -200,10 +184,7 @@ so tearing it down means saving its memory or losing the session. Saving the
 memory of a \SnapMemGB\,GB function microVM, the size of our agent sandboxes,
 took \SnapSave\,s, and resuming from the snapshot file, still in the host's page
 cache, took \SnapRestoreMs\,ms (medians over the \NumFn{} functions), after
-which the microVM loads its pages on first access.\del{ Aries, an experimentation
-framework for agentic serving infrastructure, finds that
-tearing sandboxes down after each call, with snapshots, raises total cost
-4.9-fold~\cite{kondrashov2026rethinking}.}
+which the microVM loads its pages on first access.
 Yet a TTL that never expires holds the microVM through every pause in which the
 model thinks.
 
@@ -213,14 +194,7 @@ server, for which serverless has no word. Each step re-sends the conversation,
 \AgCacheHit\% of prompt tokens over the live runs. On a shared GPU, other sessions evict
 that prefix between steps. We replay the conversations of 1, 2, 4, 6 and 8 live
 sessions at the same time, with their recorded gaps, generating one token per step to
-isolate prefill, and we empty the cache before each run.\del{ With one and two
-sessions, \HitOne\% and \HitTwo\% of prompt tokens hit the cache (each recorded
-reply misses it, since the replay generates one token per step) and the median
-time to first token (TTFT) is \LatOne{} and \LatTwo\,s; at four, six and eight, whose largest
-prompts sum to \CtxCapFour, \CtxCapSix{} and \CtxCapEight$\times$ the
-\KVCapTok-token KV cache, hits fall to \HitFour\%, \HitSix\% and \HitEight\% and
-the median TTFT, which includes waiting for the GPU, rises to \LatFour,
-\LatSix{} and \LatEight\,s (printed above each bar in \cref{fig:lifecycle}).}\chg{ With two sessions, \HitTwo\% of prompt tokens hit
+isolate prefill, and we empty the cache before each run.\chg{ With two sessions, \HitTwo\% of prompt tokens hit
 the cache (each recorded reply misses it, since the replay generates one token
 per step) and the median time to first token (TTFT) is \LatTwo\,s. With eight
 sessions, whose largest prompts sum to \CtxCapEight$\times$ the
@@ -230,8 +204,8 @@ all five runs.} On
 datacenter GPUs, Yuan et al.\ measure hits collapsing to
 16--26\%~\cite{yuan2026agentic}.
 
-\insight{4}{\delfirst{An agent}\chg{A} session starts cold twice, in the sandbox and on the GPU,
-once\del{ the sessions'} contexts outgrow the\del{ GPU's} KV cache.}
+\insight{4}{\chg{A} session starts cold twice, in the sandbox and on the GPU,
+once contexts outgrow the KV cache.}
 
 \vspace{-2mm}
 \subsection{Three owners, three timers}
@@ -242,8 +216,7 @@ with its own timer (\cref{fig:anatomy}b). The harness and the sandbox are
 separate on purpose. The harness is trusted code that holds the conversation and
 the user's credentials, while the sandbox runs the untrusted commands, and the
 two can run on different machines, for example a harness on a laptop driving
-a cloud sandbox~\cite{e2b2026infra}.\del{ Anthropic's API keeps the context
-cached for 5 minutes after its last use~\cite{anthropic2026caching},}\chg{ The model server drops
+a cloud sandbox~\cite{e2b2026infra}.\chg{ The model server drops
 the cached context after its TTL (\cref{sec:bg-agentic}),} the harness ends the session,
 and the sandbox service stops an idle sandbox~\cite{aws2026agentcore,e2b2026infra}. None knows whether the model is
 thinking, a command is running or the user has left.

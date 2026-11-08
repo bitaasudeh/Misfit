@@ -5,7 +5,7 @@ AI agents act through tools. In a coding agent such as Claude Code, Codex or
 OpenHands, a large language model (LLM) writes a shell command, the agent's
 \emph{harness} (the program that drives the loop around the model) runs it in a
 sandbox, and the output returns to the model's context for its next
-decision\del{~\cite{yao2023react,wang2024survey,wang2025openhands}}. Because the model,
+decision. Because the model,
 not a developer, writes each command, the sandbox must isolate it, and cloud
 providers build these sandboxes from serverless machinery; \cref{sec:practice}
 finds the same isolation technologies across \NumSurvey{} serverless and agent
@@ -52,12 +52,12 @@ functions\chg{ and the} agent sessions\chg{ of} Amazon Bedrock AgentCore~\cite{a
 Lambda MicroVMs~\cite{aws2026lambdamicrovms}\chg{ and} E2B~\cite{e2b2026infra}, and serverless agent systems run their tools as
 Lambda functions~\cite{tokal2025agentx}. We therefore run a
 representative FaaS workload and a representative agentic workload in the
-same\del{ Firecracker} microVM, so any difference comes from the workload, not the
+same microVM, so any difference comes from the workload, not the
 sandbox.
 The FaaS workload is \NumFn{} functions from FunctionBench and
 vSwarm~\cite{kim2019functionbench,vswarm2026github}. The agentic workload
 is coding agents solving SWE-bench Verified
-tasks~\cite{openai2024swebenchverified}\del{\cite{jimenez2024swebench}}, run live with a
+tasks~\cite{openai2024swebenchverified}, run live with a
 local model and replayed from the published traces of three frontier models. We
 run the agents' commands under FaaS state and memory policies and check\chg{ if the properties that characterize FaaS hold for agentic tools}.
 
@@ -98,5 +98,5 @@ mechanisms that realize it, and a build of the first and half of the fourth.}
 \chg{\Cref{sec:background} gives background on serverless functions and coding
 agents, \cref{sec:discussion} discusses other kinds of agents and our
 limitations, and \cref{sec:conclusion} concludes.}
-\delfirst{We will release our framework, data and scripts.}\chg{Our framework, data
+\chg{Our framework, data
 and scripts are available at \url{https://github.com/bitaasudeh/misfit}.}

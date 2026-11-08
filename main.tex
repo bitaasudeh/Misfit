@@ -7,11 +7,9 @@
 %% Camera-ready rules: ACM SIGPLAN style, 10pt font, at most 6 pages
 %% INCLUDING references (due 6 Nov 2026).
 %%
-%% Two versions of the same paper, both built by ./build.sh:
-%%   main.tex       -> main.pdf        every camera-ready change marked
-%%                                     (added text blue, deleted text red and struck)
-%%   main-clean.tex -> main-clean.pdf  no marks, the version to upload
-%% Compiler: pdfLaTeX. On Overleaf, set the main document to either file.
+%% main.tex -> main.pdf (./build.sh). Camera-ready changes print in blue;
+%% set \showchangesfalse below for the final upload (everything black).
+%% Compiler: pdfLaTeX. On Overleaf, the main document is main.tex.
 %% acmart.cls and ACM-Reference-Format.bst are the official ACM template
 %% files (acmart v2.20, 2026/08/16, from CTAN); keep them next to main.tex.
 %%
@@ -96,31 +94,13 @@
 %% in black again, so the submitted PDF has no colored text.
 \newenvironment{marked}{\ifshowcomments\color{blue}\fi}{}
 
-%% Camera-ready changes made for the reviews and the page limit print in blue.
-%% \chg{...} marks words or whole paragraphs; {\chgon ...} marks a block.
-%% main-clean.tex sets \showchangesfalse: everything prints black, and the
-%% deleted text is left out.
+%% Camera-ready changes print in blue: \chg{...} marks words or whole
+%% paragraphs, {\chgon ...} marks a block. Set \showchangesfalse for the
+%% final upload, so everything prints black.
 \newif\ifshowchanges
 \showchangestrue
-\ifdefined\cleanversion\showchangesfalse\fi  % \cleanversion is defined by main-clean.tex
 \newcommand{\chgon}{\ifshowchanges\color{blue}\fi\relax}% \relax keeps a leading space (\color ignores spaces)
 \newcommand{\chg}[1]{{\chgon #1}}
-%% Deleted text prints red and struck through; \showchangesfalse removes it.
-%% \del{...} strikes words or a sentence (no blank line inside);
-%% \delpara{Title.}{text} strikes a whole run-in paragraph with its title.
-\usepackage[normalem]{ulem}
-%% Write a deletion with its leading space inside and no space before it,
-%% "word\del{ old words} next", so the clean version keeps one space.
-%% \delfirst{...} strikes text at the start of a paragraph.
-%% ulem cannot strike \cref or a multi-key \cite, so \del boxes them.
-\newcommand{\delboxrefs}{\let\delcref\cref\let\delCref\Cref\let\delcite\cite
-  \renewcommand{\cref}[1]{\mbox{\delcref{##1}}}\renewcommand{\Cref}[1]{\mbox{\delCref{##1}}}%
-  \renewcommand{\cite}[1]{\mbox{\delcite{##1}}}}
-\newcommand{\del}[1]{\ifshowchanges{\color{red}\delboxrefs\sout{#1}}\fi}
-\newcommand{\delfirst}[1]{\ifshowchanges{\color{red}\delboxrefs\sout{#1}}\space\fi}
-\DeclareRobustCommand{\delhead}[1]{{\color{red}\sout{#1}}}
-\newcommand{\delpara}[2]{\ifshowchanges
-  \paragraph{\texorpdfstring{\delhead{#1}}{#1}}\del{#2}\par\fi}
 
 \begin{document}
 

@@ -18,13 +18,12 @@ We test this on one host, in the same Firecracker microVM, with
 
 | Path | What it is |
 |---|---|
-| `main.tex`, `sections/` | The paper (ACM SIGPLAN, 10 pt). One file per section. `main.tex` builds `main.pdf`, which marks every camera-ready change (added text blue, deleted text red and struck). |
-| `main-clean.tex` | Builds `main-clean.pdf`, the same paper without the marks (the camera-ready version). |
+| `main.tex`, `sections/` | The paper (ACM SIGPLAN, 10 pt). One file per section. `main.tex` builds `main.pdf`, where camera-ready changes print in blue (`\showchangesfalse` prints everything black). |
 | `references.bib`, `survey.bib`, `camera.bib` | Bibliography. `survey.bib` is generated from `study/lit/`, and `gen_camera_bib.py` merges both files into the shorter `camera.bib` that the paper reads (do not edit the generated files by hand). |
 | `macros.tex`, `gen_macros.py` | Every number in the text is a macro computed from the data by `gen_macros.py`. |
 | `tables/`, `gen_tables.py` | Table 1 (isolation survey), generated from `study/lit/`. |
 | `figures/` | Figure scripts (`make_*.py`), shared style (`paper_style.py`) and data access (`paper_data.py`). |
-| `build.sh`, `pack.py` | Build `main.pdf` and `main-clean.pdf`; make a zip to upload to Overleaf. |
+| `build.sh`, `pack.py` | Build `main.pdf`; make a zip to upload to Overleaf. |
 | `study/bench/` | Experiment and analysis scripts. |
 | `study/fc/` | Firecracker driver (`fcvm.py`) and the guest agent that runs each command (`fc-agent.c`). |
 | `study/serverless/` | The 14 functions, their HTTP handler and Dockerfile. |
@@ -45,11 +44,11 @@ python3 gen_macros.py              # numbers      -> macros.tex
 python3 gen_tables.py              # Table 1      -> tables/, survey.bib
 python3 gen_camera_bib.py          # bibliography -> camera.bib
 python3 figures/make_all_figs.py   # figures      -> figures/*.pdf
-./build.sh                         # paper        -> main.pdf (changes marked) and main-clean.pdf
+./build.sh                         # paper        -> main.pdf (changes in blue)
 python3 pack.py                    # optional: misfit-overleaf.zip to upload to Overleaf
 ```
 
-The first four steps read only files in this repository, so both PDFs can be rebuilt from it alone.
+The first four steps read only files in this repository, so the paper can be rebuilt from it alone.
 
 ## Rerun the experiments
 

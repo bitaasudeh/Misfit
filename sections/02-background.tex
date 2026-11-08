@@ -16,7 +16,7 @@ function, warm or after a cold boot~\step{3}, the function keeps state in extern
 the client gets the reply~\step{5}. The provider keeps the sandbox warm
 for a fixed or learned time after each call and bills each call's configured
 memory for its
-duration~\cite{shahrad2020serverless}\del{\cite{jonas2019cloud,wang2018peeking,copik2021sebs,eismann2021sizeless}}.
+duration~\cite{shahrad2020serverless}.
 
 %% ------------------------------------------------------------------
 \vspace{-2mm}
@@ -25,35 +25,26 @@ duration~\cite{shahrad2020serverless}\del{\cite{jonas2019cloud,wang2018peeking,c
 
 \chg{In agentic AI, a large language model (LLM) acts as an \emph{agent} that
 pursues a goal over several steps. At each step, it decides on an action, such as
-a tool call, runs it and observes the result~\cite{wang2024survey,yao2023react}.}\del{is this really the definition?}
+a tool call, runs it and observes the result~\cite{wang2024survey,yao2023react}.}
 
 \paragraph{Coding agents and their sandboxes.} The agents we study act through
-a shell (\cref{fig:anatomy}b).\hl{why it is important to say shell here?}\chg{ (Through a shell, a tool call can run any program and change any file in the sandbox, which is why agents need a full OS sandbox and lose work in a fresh one, and it limits our scope to coding agents.)} In\del{ SWE-agent, OpenHands and} mini-SWE-agent, the
+a shell (\cref{fig:anatomy}b).\hl{why it is important to say shell here?}\chg{ (Through a shell, a tool call can run any program and change any file in the sandbox, which is why agents need a full OS sandbox and lose work in a fresh one, and it limits our scope to coding agents.)} In mini-SWE-agent, the
 harness sends the conversation to the model server~\step{1}, which decodes the
 next command~\step{2}. The harness sends the command to a sandbox~\step{3}
 that runs it~\step{4} against the task's repository and appends its output to
-the conversation~\step{5}~\cite{miniswe2026docs}\del{\cite{yang2024sweagent,wang2025openhands}}.\hl{maybe you can have a quick draw of this?}\chg{ (Figure~1b already draws this loop, and the numbers 1 to 5 in the text are its steps.)}
+the conversation~\step{5}~\cite{miniswe2026docs}.\hl{maybe you can have a quick draw of this?}\chg{ (Figure~1b already draws this loop, and the numbers 1 to 5 in the text are its steps.)}
 One run of this loop on one task is a \emph{session}, each pass is a
 \emph{step}, and the command a step runs is a \emph{tool call};
 SWE-bench Verified scores whether the final patch fixes a real
-issue~\cite{openai2024swebenchverified}\del{\cite{jimenez2024swebench}}.\del{ Claude Code and
-Codex run the same loop on a developer's machine and confine each command within
-an OS sandbox, such as a container, macOS Seatbelt or Linux
-bubblewrap~\cite{anthropic2026claudecodesandbox,openai2026codexsecurity}.}
+issue~\cite{openai2024swebenchverified}.
 
 \paragraph{Model serving.} The model runs on its own GPU server, separate from
-the sandbox and, for hosted APIs, run by another provider, with an engine such as vLLM\del{ or
-SGLang}~\cite{kwon2023efficient}\del{\cite{zheng2024sglang}}. Each step re-sends the whole
+the sandbox and, for hosted APIs, run by another provider, with an engine such as vLLM~\cite{kwon2023efficient}. Each step re-sends the whole
 conversation. Indeed, the server's \emph{prefill}, the pass over the prompt
 before the first new token, reuses the key--value (KV) cache of the prefix it
 already processed instead of recomputing it. Hosted APIs keep this cache for a
 time-to-live (TTL); Anthropic's API, for example, expires it 5 minutes after its
 last use by default~\cite{anthropic2026caching}.
-
-\delpara{Execution characteristics.}{Unlike request\slash response services
-such as web servers, agentic workloads have unpredictable, input-dependent
-control flow; \cref{sec:char} measures their other traits against the
-serverless contract.}
 
 \begin{table*}[t]\centering\scriptsize
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.9}

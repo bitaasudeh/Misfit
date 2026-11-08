@@ -6,20 +6,15 @@
 and agent systems use today, and how long they keep them.}
 \Cref{tab:practice} lists the isolation that \NumSurvey{} serverless and agent
 systems report using, grouped by the boundary between tenants. We kept each system from the serverless and agent literature and from
-platform documentation \del{whose paper or documentation states}\chg{that states} its isolation\del{
-(Table~1 sources retrieved 29 September to 1 October 2026), counting each
-documented offering once and a product's variants, such as Lambda's, separately}.
+platform documentation \chg{that states} its isolation.
 Products and open-source platforms are named, other systems are
-counted\del{ and cited}, and bold technologies serve both sides. The technologies are
-the same on both sides\del{. Besides Firecracker (\cref{sec:intro}), gVisor isolates Cloud Run's
-first-generation instances~\cite{google2026execution} and Modal and GKE's Agent
-Sandbox; light VMs such as Kata Containers, Hyper-V and containers serve both.
-Research}\chg{, and research} follows suit, as
+counted, and bold technologies serve both sides. The technologies are
+the same on both sides\chg{, and research} follows suit, as
 \NumSvResearchDocker{} of \NumSvResearch{} serverless prototypes and
 \NumAgResearchDocker{} of \NumAgResearch{} agent frameworks, benchmarks, research
-systems and studies run in containers\chg{, and only the extremes differ}.\del{ Only the extremes differ.} In-process
+systems and studies run in containers\chg{, and only the extremes differ}. In-process
 isolation (V8 isolates, WebAssembly) suits single-language functions rather
-than shell commands, so only one agent framework uses it\del{~\cite{langchain2026sandbox}},
+than shell commands, so only one agent framework uses it,
 and the OS-level sandboxes (bubblewrap, Seatbelt) that
 coding agents apply on a developer's machine have no serverless counterpart.
 
@@ -27,9 +22,6 @@ What differs is the lifecycle around the sandbox. A Lambda function runs at
 most 15 minutes with one memory size from 128\,MB to 10\,GB~\cite{aws2026quotas}. Agent
 platforms add the session serverless lacks, each its own way. AgentCore
 stops a session after 15 idle minutes or 8 hours~\cite{aws2026agentcore}, Lambda
-MicroVMs suspend it with memory and disk~\cite{aws2026lambdamicrovms}\del{,}\chg{ and} E2B
-pauses and resumes it~\cite{e2b2026infra}\del{, Daytona stops it after 15 idle
-minutes and drops its memory~\cite{daytona2026sandboxes}, and Azure deletes it
-after a 5--60 minute cooldown~\cite{microsoft2026dynamicsessions}}. All of them keep
-the function sandbox and end the session with a fixed timer, which\del{
-\cref{sec:char} shows} is not enough\chg{ (\cref{sec:char})}.
+MicroVMs suspend it with memory and disk~\cite{aws2026lambdamicrovms}\chg{ and} E2B
+pauses and resumes it~\cite{e2b2026infra}. All of them keep
+the function sandbox and end the session with a fixed timer, which is not enough\chg{ (\cref{sec:char})}.
