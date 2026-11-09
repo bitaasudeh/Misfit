@@ -20,7 +20,7 @@ coding agents apply on a developer's machine have no serverless counterpart.
 
 What differs is the lifecycle around the sandbox. A Lambda function runs at
 most 15 minutes with one memory size from 128\,MB to 10\,GB~\cite{aws2026quotas}. Agent
-platforms add the session serverless lacks, each its own way. AgentCore
+platforms add the session\chg{ that FaaS} lacks, each\chg{ in} its own way. AgentCore
 stops a session after 15 idle minutes or 8 hours~\cite{aws2026agentcore}, Lambda
 MicroVMs suspend it with memory and disk~\cite{aws2026lambdamicrovms}\chg{ and} E2B
 pauses and resumes it~\cite{e2b2026infra}. All of them keep

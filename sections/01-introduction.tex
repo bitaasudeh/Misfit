@@ -14,7 +14,7 @@ serverless applications and should be deployed as such, with pre-warming
 policies that cut idle resources and start-up latency~\cite{dougherty2026agentic}.
 
 We test this claim, quantitatively and qualitatively, focusing on Function as a Service.  FaaS
-platforms\chg{, such as AWS Lambda,} run code under a contract with
+platforms, such as AWS Lambda, run code under a contract with
 five Properties: 
 
 \textbf{(P1)} a call runs for a bounded time (at most 15 minutes on AWS
@@ -25,31 +25,29 @@ stores what it needs elsewhere;
 the function is deployed;
 \textbf{(P4)} the initialization time includes booting the sandbox, the runtime, and starting the
 function; and
-\textbf{(P5)}\chg{ one owner, the provider that runs the
+\textbf{(P5)} one owner, the provider that runs the
 platform (AWS for Lambda), runs every part of the call, from the front end to the
 sandbox and storage, and decides with one keep-alive timer when its sandbox
-stops}~\cite{shahrad2020serverless}\chg{.}
-\chg{These properties keep the work of the FaaS provider simple; for example, it can discard \st{or reuse}\hl{REUSE? HOW? WHY?} a sandbox at will, keep it warm for a specific amount of time, fix its memory size once, hide initialization latencies (cold starts) with snapshots, and schedule every call itself.
+stops~\cite{shahrad2020serverless}.
+These properties keep the work of the FaaS provider simple; for example, it can discard \st{or reuse}\hl{REUSE? HOW? WHY?} a sandbox at will, keep it warm for a specific amount of time, fix its memory size once, hide initialization latencies (cold starts) with snapshots, and schedule every call itself.
 %
-Are agentic workflows -- specifically, tool execution, compatible with such properties or no?}
+Are agentic workflows -- specifically, tool execution, compatible with such properties or no?
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/anatomy.pdf}
-\caption{Serving a serverless function (a) and an agent tool call (b).
-\hl{the amount of information in this image is too much, why you need to indicate the number of owners? what is an owner? one node? session? steps? median of it? why? I would simplify}
-}
+\caption{Serving a FaaS function (a) and an agent tool call (b).}
 \label{fig:anatomy}
 \end{figure*}
 
 We study the question at the OS level,
 %% This is not english technical writing, this is just like novel writing ... or extreme high-level BS you need to try rewriting
 specifically looking at a sandbox lifetime, state, memory,
-start-up and owner.\chg{ For simplicity, we do
-not consider WebAssembly-like runtimes.}\chg{ We focus on the sandbox, specifically the Firecracker
-microVM}~\cite{agache2020firecracker}\chg{, because FaaS and agent platforms
-already share it.}\chg{ It isolates} AWS Lambda
-functions\chg{ and the} agent sessions\chg{ of} Amazon Bedrock AgentCore~\cite{aws2026agentcore}, AWS
-Lambda MicroVMs~\cite{aws2026lambdamicrovms}\chg{ and} E2B~\cite{e2b2026infra}, and serverless agent systems run their tools as
+start-up and owner. For simplicity, we do
+not consider WebAssembly-like runtimes. We focus on the sandbox, specifically the Firecracker
+microVM~\cite{agache2020firecracker}, because FaaS and agent platforms
+already share it. It isolates AWS Lambda
+functions and the agent sessions of Amazon Bedrock AgentCore~\cite{aws2026agentcore}, AWS
+Lambda MicroVMs~\cite{aws2026lambdamicrovms} and E2B~\cite{e2b2026infra}, and serverless agent systems run their tools as
 Lambda functions~\cite{tokal2025agentx}. We therefore run a
 representative FaaS workload and a representative agentic workload in the
 same microVM, so any difference comes from the workload, not the
@@ -59,14 +57,15 @@ vSwarm~\cite{kim2019functionbench,vswarm2026github}. The agentic workload
 is coding agents solving SWE-bench Verified
 tasks~\cite{openai2024swebenchverified}, run live with a
 local model and replayed from the published traces of three frontier models. We
-run the agents' commands under FaaS state and memory policies and check\chg{ if the properties that characterize FaaS hold for agentic tools}.
+run the agents' commands under FaaS state and memory policies and check if the properties that characterize FaaS hold for agentic tools.
 
 %
-\chg{The sandbox fits tool agents as well as it fits FaaS functions, since the same
+The sandbox fits tool agents as well as it fits FaaS functions, since the same
 microVM boots equally fast for both and a tool call may run even faster than a
 function call (\cref{sec:time}). The FaaS
 contract, however, does not hold
-for agents, and each of its five FaaS properties breaks.
+for agents, and four of its five FaaS properties break, all
+but P4.
 \textbf{P1, short and standalone.} A tool call is one dependent step of a long
 session, and the sandbox idles \AgIdle\% of the session while the model writes
 the next command.
@@ -75,28 +74,28 @@ repository, so running each command in a new sandbox breaks
 \BrokenFreshLo--\BrokenFreshHi\% of a frontier model's tool calls.
 \textbf{P3, one size.} A session's commands are different programs, and its
 largest command needs \AgPeakTyp$\times$ the memory of its median one.
-\textbf{P4, one cold start.} The GPU adds a second cold start, because other
-sessions evict a session's cached context. On our 8\,GB GPU, the share of prompt
-tokens served from the cache falls from \HitTwo\% with two sessions to
-\HitEight\% with eight. \hl{GPU?!?!?!?! are we running tools or what??????????? tools shouldn't need a GPU }
-\textbf{P5, one owner.} The model server, the harness and the sandbox each keep
-their own idle timer. \hl{what is the relation with the ownser and the idle timer? what an owner is? what an idle timer is???????????}}
+ 
+\textbf{P5, three owners instead of one.} The model server, the harness and the sandbox service each free their part
+of the session on their own, without knowing what the others are doing. The sandbox
+service, for example, stops an idle sandbox even while the model is still thinking,
+and the model server drops a session's cached context when other sessions need the
+GPU. On our 8\,GB GPU, the share of prompt tokens served from the cache falls from
+\HitTwo\% with two sessions to \HitEight\% with eight. 
 
-We show that the serverless function contract is a \textbf{misfit} for agents
+We show that the FaaS contract is a \textbf{misfit} for agents
 that act through a shell, and while we acknowledge the
-similarity~\cite{dougherty2026agentic}, we urge rethinking serverless for agentic
+similarity~\cite{dougherty2026agentic}, we urge rethinking FaaS for agentic
 AI by moving from the function abstraction to the \emph{agent session}
 abstraction.
-\chg{This paper makes three contributions. \textbf{Analysis} (\cref{sec:practice})
+This paper makes three contributions. \textbf{Analysis} (\cref{sec:practice})
 surveys \NumSurvey{} serverless and agent systems, which use the same isolation
 technologies under different lifecycle contracts. \textbf{Characterization}
-(\cref{sec:char}) measures serverless functions and agent tool calls side by side
-in the same microVM, showing how each of the five clauses breaks for agents and
-measuring four of the breaks. \textbf{Direction} (\cref{sec:contract}) proposes
+(\cref{sec:char}) measures FaaS functions and agent tool calls side by side
+in the same microVM, showing that four of the five FaaS properties break for agents. \textbf{Direction} (\cref{sec:contract}) proposes
 the session, not the function, as the unit the OS and runtime manage, four
-mechanisms that realize it, and a build of the first and half of the fourth.}
-\chg{\Cref{sec:background} gives background on serverless functions and coding
+mechanisms that realize it, and a build of the first and half of the fourth.
+\Cref{sec:background} gives background on serverless functions and coding
 agents, \cref{sec:discussion} discusses other kinds of agents and our
-limitations, and \cref{sec:conclusion} concludes.}
-\chg{Our framework, data
-and scripts are available at \url{https://github.com/bitaasudeh/misfit}.}
+limitations, and \cref{sec:conclusion} concludes.
+Our framework, data
+and scripts are available at \url{https://github.com/bitaasudeh/misfit}.

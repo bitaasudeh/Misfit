@@ -101,6 +101,16 @@
 \showchangestrue
 \newcommand{\chgon}{\ifshowchanges\color{blue}\fi\relax}% \relax keeps a leading space (\color ignores spaces)
 \newcommand{\chg}[1]{{\chgon #1}}
+%% \org{...}: new text on deploying agents on FaaS, in orange for the co-authors.
+\newcommand{\orgon}{\ifshowchanges\color{orange}\fi\relax}
+\newcommand{\org}[1]{{\orgon #1}}
+%% Deleted text prints red and struck through; \showchangesfalse leaves it out.
+%% Write a deletion with its leading space inside: "word\del{ old words} next".
+\usepackage[normalem]{ulem}
+%% ulem cannot strike \cref or a multi-key \cite, so \del boxes them.
+\newcommand{\delboxrefs}{\let\delcref\cref\let\delcite\cite
+  \renewcommand{\cref}[1]{\mbox{\delcref{##1}}}\renewcommand{\cite}[1]{\mbox{\delcite{##1}}}}
+\DeclareRobustCommand{\del}[1]{\ifshowchanges{\color{red}\delboxrefs\sout{#1}}\fi}% robust: works in captions
 
 \begin{document}
 

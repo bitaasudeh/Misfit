@@ -8,14 +8,20 @@
 \label{fig:char}
 \end{figure*}
 
-\chg{This section tests the five clauses one by one. We first describe our setup
-(\cref{sec:method}) and then show where agents break each clause
+\chg{This section tests the five FaaS properties one by one. We first describe our
+setup (\cref{sec:method}) and then test P1 to P5 in order
 (\cref{sec:time,sec:state,sec:memory,sec:gpu,sec:owners}).}
 
 \subsection{Methodology}
 \label{sec:method}
 
 \hl{after reading this I still don't understand how you did run the experiments, why GPU is important etc...}
+
+\paragraph{\texorpdfstring{\chg{Setup.}}{Setup.}} \chg{Everything runs on one host. The model runs on the GPU, the
+harness on the host CPU, and each session's tool calls in a Firecracker microVM on
+the CPU (\cref{fig:anatomy}b). Tool calls never use the GPU. Only the model does,
+and the GPU matters because concurrent sessions share its KV cache
+(\cref{sec:gpu}).}
 
 \paragraph{Host.} One host (dual AMD EPYC 9255, 512\,GB DDR5 DRAM, an RTX~3070
 with 8\,GB, Linux 6.8) runs every workload in a Firecracker v1.16.1 microVM with
@@ -24,7 +30,7 @@ two vCPUs and 4.3\,GB of memory, booted from a Docker image (guest Linux
 and reports its time and memory peak (\texttt{memory.peak}, which counts the
 page cache).
 
-\paragraph{Serverless workload.} \NumFn{} Python functions from FunctionBench and
+\paragraph{\chg{FaaS} workload.} \NumFn{} Python functions from FunctionBench and
 vSwarm~\cite{kim2019functionbench,vswarm2026github}, with code unchanged and
 storage calls redirected to local files, each behind an HTTP handler and called
 with its default input. Each
@@ -41,34 +47,33 @@ weights with activation-aware weight quantization (AWQ), on vLLM
 steps). \emph{Replayed sessions} re-execute, in order and without any model, the
 shell commands that Claude Sonnet 4.5, GPT-5 mini and GLM-5 issued on the same
 tasks in their published SWE-bench traces (\NumPubSess{} sessions, \NumPubCalls{}
-commands). Under the policies below, the local model's first session per task
-(\LocalSess{} replayed) breaks only \LocalBrokenFresh\% of its commands in a
-fresh microVM and \LocalBrokenWs\% with the repository and \texttt{/tmp}
-restored, against \BrokenFreshLo--\BrokenFreshHi\% and
-\BrokenWsLo--\BrokenWsHi\% per frontier model, so state and memory results come
-from the frontier models and GPU results from the live sessions. Frontier
+commands).\chg{ The local model's
+commands break less often under the policies below (\LocalBrokenFresh\% in a fresh
+microVM, against \BrokenFreshLo--\BrokenFreshHi\% per frontier model), so the live
+sessions give the time and GPU results and the frontier replays give the state and
+memory results.} Frontier
 timings come from the published traces' timestamps.
 
-\paragraph{Policies.} To test the serverless contract on agent commands, we run
-each replayed session once as a control and once under each policy below. The
-\emph{control} run executes the session's commands in order in one microVM, as
-the agent did and as agent sandbox
-services do~\cite{aws2026agentcore,e2b2026infra}. Three policies then apply
-serverless practice to every command.
-\emph{Fresh} runs each command in a new microVM, as a stateless function runs.
-\emph{Fresh+files} also saves the repository's changes (except files that
-\texttt{git} ignores) and the files in \texttt{/tmp} after each command and
-restores them before the next, as serverless agent systems keep their files in
-external storage~\cite{tokal2025agentx}. \emph{Reset} keeps one
-microVM but rolls it back to its initial snapshot after each command, as
-Groundhog does between requests~\cite{alzayat2023groundhog}. A fourth policy
-gives each command a fixed memory limit of \CapAMB, \CapBMB, \CapCMB{} or
-\CapDMB\,MB (Lambda's 128 to 1,024\,MB sizes, which Lambda counts in binary
-megabytes), as a function has. A command is \emph{broken} when, under a policy, its exit code
-differs from the published run's or its output shares fewer than 90\% of its
-characters with the published output, with digits masked. We count only the
-\NumPubComparable{} \emph{comparable} commands, which the control run reproduces
-by this test, so every difference comes from the policy\chg{, not} from replay.
+\paragraph{Policies.} \chg{We rerun each replayed session's commands under a baseline
+and four policies, and check which commands give a different result. The
+baseline, \textbf{control}, runs all of a session's commands in order in one
+microVM, as the agent did and as agent sandbox services do with one sandbox per
+session~\cite{aws2026agentcore,e2b2026infra}. The four policies copy FaaS
+practice. \textbf{Fresh} runs each command in a new microVM, as if each tool
+call were its own FaaS function (P2). \textbf{Fresh+files} also copies the
+repository's changes (except files that \texttt{git} ignores) and the files in
+\texttt{/tmp} from each command to the next, as serverless agent systems keep
+their files in external storage~\cite{tokal2025agentx} (P2). \textbf{Reset}
+keeps one microVM but rolls it back to its initial snapshot after each command,
+as Groundhog does between requests~\cite{alzayat2023groundhog} (P2).
+\textbf{Memory limit} gives each command a fixed limit of \CapAMB, \CapBMB,
+\CapCMB{} or \CapDMB\,MB, Lambda's 128 to 1,024\,MB sizes, which Lambda counts
+in binary megabytes (P3). A command is \emph{broken} when, under a policy, its
+exit code differs from the published run's or its output shares fewer than
+90\% of its characters with the published output, with digits masked. We count
+only the \NumPubComparable{} \emph{comparable} commands, which the control run
+reproduces by this test, so every difference comes from the policy, not from
+replay.}
 
 \vspace{-2mm}
 \subsection{A tool call is one step of a dependent loop}

@@ -89,7 +89,7 @@ def arrow(p0, p1, both=False):
 
 
 # ---------------------------------------------------------------- (a) serverless function
-t(0, 159, "(a) Serverless function, one owner", FS["title"], SB, ha="left")
+t(0, 159, "(a) FaaS function", FS["title"], SB, ha="left")
 comp(0, 98, 66, 134, "Client")
 region(82, 88, 700, 150, "cloud provider", "keep-alive timer", CLOUD)
 comp(98, 98, 196, 134, "Front end", ec=CLOUD[1])
@@ -102,8 +102,7 @@ arrow((580, 116), (616, 116), both=True); num(598, 125, 4)
 arrow((98, 106), (66, 106)); num(90, 97.5, 5)
 
 # ---------------------------------------------------------------- (b) agent tool call
-t(0, 79, f"(b) Agent tool call, three owners, one of {D.rnd(D.published()['steps']['p50'])} steps per session (median)",
-  FS["title"], SB, ha="left")
+t(0, 79, "(b) Agent tool call", FS["title"], SB, ha="left")
 region(0, 4, 196, 66, "model provider", "cache TTL", MODEL)
 rect(8, 10, 188, 52, ec=MODEL[1])
 t(98, 45, "Model server (GPU)", FS["name"], SB)
@@ -113,8 +112,7 @@ for x0, x1, s_ in ((16, 96, "LLM"), (104, 180, "KV cache")):
 region(220, 4, 364, 66, "agent host", "session end", HOST)
 comp(240, 10, 344, 44, "Harness", "agent loop", ec=HOST[1])
 region(388, 4, 700, 66, "sandbox service", "idle timeout", CLOUD)
-microvm(396, 10, 692, 52, "Firecracker microVM", ["guest kernel", "repository", "shell command"],
-        note=f"idle {D.rnd(100 * L['sandbox_idle']['p50'], 1)}%")
+microvm(396, 10, 692, 52, "Firecracker microVM", ["guest kernel", "repository", "shell command"])
 arrow((240, 36), (188, 36)); num(208, 44.5, 1)
 arrow((188, 20), (240, 20)); num(208, 11.5, 2)
 arrow((344, 36), (404, 36)); num(376, 44.5, 3)
