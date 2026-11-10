@@ -2,74 +2,62 @@
 \section{Proposed Solution}
 \label{sec:contract}\label{sec:potential}
 
-\chg{This section explains why today's fixes are not enough and proposes the
-agent session as the unit that the OS manages.}
-One sandbox per session, as in our control runs and today's agent sandbox
-services, repairs only \chg{P2}; the other four clauses still break.
+One sandbox per session is what our session policy and today's agent
+platforms provide. It lifts P1 and P2, because a session may run long and its
+state stays. It gives up what P3 and P5 gave the provider. The sandbox must
+fit the largest command of its session, and it cannot be discarded while the
+model thinks.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/gaps.pdf}
-\caption{Cost today and with each session mechanism, measured on our host.}
+\caption{Measured cost today and with each mechanism.}
 \label{fig:gaps}
 \end{figure}
 
-\paragraph{Why today's fixes fall short.} Each fix repairs one clause for one
-owner.\chg{ Serverless agent systems keep only the agent's
-files~\cite{tokal2025agentx}, and per-call rollback discards the agent's
-work~\cite{alzayat2023groundhog} (\cref{sec:state}). Agent sandboxes can
-pause~\cite{e2b2026infra,aws2026lambdamicrovms}, and research systems save a
-checkpoint after every step~\cite{dong2026deltabox}, but their idle timers do
-not know what the model is doing. Serving systems keep or offload KV
-caches~\cite{abhyankar2024infercept}, but they do not see the sandbox. No layer
-manages the whole session.}
+\paragraph{Why today's fixes fall short.} Agent platforms can suspend a
+sandbox~\cite{e2b2026infra,aws2026lambdamicrovms}, but a sandbox service that
+is separate from the harness cannot tell a thinking model from a user who has
+left. No layer manages the whole session.
 
-\paragraph{The session as the unit.} The session is already an OS abstraction,
-since UNIX groups the processes a login shell starts into one session. We
-propose that the OS manage an \emph{agent session} as it manages a process,
-as one object that bundles the sandbox, the session's context on the model
-server and its place in the harness's loop. By the OS we mean the host kernel, the
-virtual machine monitor, the sandbox service and the model server; the session
-object lives with the sandbox service, and the harness reports the session's
-phase to it. The session, not the call, is then
-scheduled, sized, versioned and torn down, through the four mechanisms below.
-We built M1 and the KV half of M4; for the others we give the measured costs
-that motivate them (\cref{fig:gaps}).
+\paragraph{The session as the unit.} We propose that the OS manage an
+\emph{agent session} as it manages a process. A session is one object that
+bundles the sandbox and its place in the harness's loop. By the OS we mean
+the host kernel, the virtual machine monitor and the sandbox service. The
+session object lives with the sandbox service, and the harness reports the
+session's phase to it, as agents do to the workflow manager that Dougherty et
+al.\ sketch~\cite{dougherty2026agentic}. The session, and not the call, is then scheduled, sized, versioned and torn
+down through three mechanisms. Each mechanism exists in some form today. The
+session lets one layer apply them at the right moment. We built M1, and for
+M2 and M3 we give the measured costs that motivate them (\cref{fig:gaps}).
 
-\emph{M1, versioned state.} Snapshot the session's memory and disk,
-copy-on-write, after each command, so the session keeps the whole environment
-that stateless execution lost (\cref{sec:state}) and can return to an earlier
-command to retry a step or try another path, as DeltaBox\chg{ does}~\cite{dong2026deltabox}. We built M1 with Firecracker diff
-snapshots and a copy-on-write (reflink) copy of the disk and replayed all
-\MOneSess{} sessions. A version took \MOneVersionMs\,ms after each command at the
-median (\MOneVersionPnn\,ms at the 90th percentile) and wrote \MOneDiffMB\,MB.
-Returning to a session's middle command took \MOneRestoreMs\,ms, against
-\MOneRerunS\,s to re-run its commands in a fresh microVM (\cref{fig:gaps}a), and
-the next command reproduced in all \MOneRestoreOk{} sessions.
+\emph{M1, versioned state (P2).} A session sandbox keeps the state only while
+it runs. M1 takes a copy-on-write snapshot of the session's memory and disk
+after each command. The whole environment, with its running processes
+(\cref{sec:state}), then outlives the sandbox. The session can also return to
+an earlier command to retry a step or to try another path, as DeltaBox
+does~\cite{dong2026deltabox}. We built M1 with Firecracker diff snapshots and
+a copy-on-write (reflink) copy of the disk, and we replayed the \MOneSess{}
+published sessions with it. At the median, a version took \MOneVersionMs\,ms
+after each command and wrote \MOneDiffMB\,MB. Returning to the middle command
+of a session took \MOneRestoreMs\,ms from a full snapshot, against
+\MOneRerunS\,s to re-run its commands in a fresh microVM
+(\cref{fig:gaps}a). The next command reproduced
+in all \MOneRestoreOk{} sessions.
 
-\emph{M2, elastic memory.} Give each session a memory envelope, a floor
-between commands that grows for the command that needs it (ballooning,
-hot-plug or a cgroup limit) and shrinks after.\chg{ A fixed size that fails no command reserves
-\SafeOverFloor$\times$ the memory that the guest OS uses between commands
-(\cref{sec:memory}, \cref{fig:gaps}b).}
+\emph{M2, elastic memory (P3).} M2 gives each session a memory envelope. The
+envelope has a floor between commands. It grows for a command that needs
+more, through ballooning, hot-plug or a cgroup limit, and it shrinks
+afterwards. On SWE-bench, a fixed size that fails no command is
+\CapDMB\,MB, which is \HmSafeOverIdle$\times$ the memory that the guest holds
+between commands. On Terminal-Bench, \TbCapDFail{} sessions fail even with
+this size (\cref{sec:memory}, \cref{fig:gaps}b).
 
-\emph{M3, suspension while the model thinks.} Replace the three timers with one
-that knows the session's phase (model decoding, command running, waiting for
-the user), snapshot the sandbox once the model has decoded for an idle period
-that the platform sets, and restore it when the next command arrives. Lambda
-MicroVMs suspend a sandbox after a configured idle window, but their timer does
-not know the phase~\cite{aws2026lambdamicrovms}.\chg{ Saving and resuming a
-microVM takes less time than the model's decode before each command
-(\cref{sec:time,sec:gpu}, \cref{fig:gaps}a).}
-
-\emph{M4, joint residency.} Move the sandbox and the GPU context together, so a
-suspended session's KV cache goes to host DRAM instead of being dropped and
-streams back while the sandbox restores, as serving systems already offload KV
-caches across a tool call~\cite{abhyankar2024infercept}. We built
-the KV half with vLLM's existing CPU KV offloading, configured with a
-\MFourOffGB\,GB host-DRAM buffer shared by the eight sessions, and reran the
-eight-session replay of \cref{sec:gpu} from an empty cache. The median TTFT fell
-from \MFourBaseLat\,s to \MFourOffLat\,s, as \MFourOffHit\% of
-prompt tokens came from the GPU or host DRAM instead of \MFourBaseHit\%
-(\cref{fig:gaps}a), although the offload buffers shrank the GPU's KV cache from
-\MFourBaseKV{} to \MFourOffKV{} tokens. Restoring the sandbox while the KV cache
-streams back remains to be built.
+\emph{M3, suspension while the model thinks (P5).} M3 replaces the sandbox's
+timeout with a decision that knows the session's phase. The phase says
+whether the session waits for the model, runs a command or waits for the
+user. M3 snapshots the sandbox once a wait has lasted an idle period that the
+sandbox service sets, and it restores the sandbox when the next command
+arrives. A full save and resume takes \HmSaveResume\,s, which is about as
+long as a median reply of \HmReply\,s (\cref{sec:owners}, \cref{fig:gaps}a).
+Suspension therefore pays in the waits that the phase marks as long, such as
+a turn that waits for the user.

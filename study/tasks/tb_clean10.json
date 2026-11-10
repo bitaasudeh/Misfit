@@ -1,0 +1,1085 @@
+{
+ "seed": 2026,
+ "eligible": 80,
+ "of": 89,
+ "tasks": [
+  {
+   "name": "mailman",
+   "difficulty": "medium",
+   "category": "system-administration",
+   "expert_min": 60.0,
+   "image": "alexgshaw/mailman:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 1800.0,
+   "verifier_timeout": 1800.0,
+   "image_mb": 154.32719326019287,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-mailman.ext4",
+   "rootfs_mb": 440.05078125
+  },
+  {
+   "name": "regex-log",
+   "difficulty": "medium",
+   "category": "data-processing",
+   "expert_min": 45.0,
+   "image": "alexgshaw/regex-log:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 28.346290588378906,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-regex-log.ext4",
+   "rootfs_mb": 152.45703125
+  },
+  {
+   "name": "constraints-scheduling",
+   "difficulty": "medium",
+   "category": "personal-assistant",
+   "expert_min": 15.0,
+   "image": "alexgshaw/constraints-scheduling:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 1200.0,
+   "verifier_timeout": 1200.0,
+   "image_mb": 47.54038333892822,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-constraints-scheduling.ext4",
+   "rootfs_mb": 219.125
+  },
+  {
+   "name": "fix-git",
+   "difficulty": "easy",
+   "category": "software-engineering",
+   "expert_min": 5.0,
+   "image": "alexgshaw/fix-git:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 150.729398727417,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app/personal-site",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-fix-git.ext4",
+   "rootfs_mb": 377.5078125
+  },
+  {
+   "name": "sqlite-with-gcov",
+   "difficulty": "medium",
+   "category": "system-administration",
+   "expert_min": 30.0,
+   "image": "alexgshaw/sqlite-with-gcov:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 40.31760215759277,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-sqlite-with-gcov.ext4",
+   "rootfs_mb": 164.52734375
+  },
+  {
+   "name": "sqlite-db-truncate",
+   "difficulty": "medium",
+   "category": "debugging",
+   "expert_min": 60.0,
+   "image": "alexgshaw/sqlite-db-truncate:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 42.11881065368652,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-sqlite-db-truncate.ext4",
+   "rootfs_mb": 196.01171875
+  },
+  {
+   "name": "query-optimize",
+   "difficulty": "medium",
+   "category": "data-science",
+   "expert_min": 60.0,
+   "image": "alexgshaw/query-optimize:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 1800.0,
+   "image_mb": 114.90852355957031,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-query-optimize.ext4",
+   "rootfs_mb": 266.20703125
+  },
+  {
+   "name": "gcode-to-text",
+   "difficulty": "medium",
+   "category": "file-operations",
+   "expert_min": 60.0,
+   "image": "alexgshaw/gcode-to-text:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 42.95023155212402,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-gcode-to-text.ext4",
+   "rootfs_mb": 197.59375
+  },
+  {
+   "name": "code-from-image",
+   "difficulty": "medium",
+   "category": "software-engineering",
+   "expert_min": 30.0,
+   "image": "alexgshaw/code-from-image:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 1200.0,
+   "verifier_timeout": 1200.0,
+   "image_mb": 42.19507884979248,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-code-from-image.ext4",
+   "rootfs_mb": 196.1015625
+  },
+  {
+   "name": "count-dataset-tokens",
+   "difficulty": "medium",
+   "category": "model-training",
+   "expert_min": 30,
+   "image": "alexgshaw/count-dataset-tokens:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 42.11854267120361,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-count-dataset-tokens.ext4",
+   "rootfs_mb": 196.0078125
+  },
+  {
+   "name": "large-scale-text-editing",
+   "difficulty": "medium",
+   "category": "file-operations",
+   "expert_min": 40.0,
+   "image": "alexgshaw/large-scale-text-editing:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 1200.0,
+   "verifier_timeout": 1200.0,
+   "image_mb": 69.91234111785889,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-large-scale-text-editing.ext4",
+   "rootfs_mb": 326.28125
+  },
+  {
+   "name": "configure-git-webserver",
+   "difficulty": "hard",
+   "category": "system-administration",
+   "expert_min": 15.0,
+   "image": "alexgshaw/configure-git-webserver:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 68.98741149902344,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-configure-git-webserver.ext4",
+   "rootfs_mb": 215.53125
+  },
+  {
+   "name": "train-fasttext",
+   "difficulty": "hard",
+   "category": "model-training",
+   "expert_min": 30,
+   "image": "alexgshaw/train-fasttext:20251031",
+   "cpus": 1,
+   "memory_mb": 4096,
+   "gpus": 0,
+   "agent_timeout": 3600.0,
+   "verifier_timeout": 3600.0,
+   "image_mb": 485.42752265930176,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-train-fasttext.ext4",
+   "rootfs_mb": 876.47265625
+  },
+  {
+   "name": "prove-plus-comm",
+   "difficulty": "easy",
+   "category": "software-engineering",
+   "expert_min": 5.0,
+   "image": "alexgshaw/prove-plus-comm:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 468.68309688568115,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/workspace",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-prove-plus-comm.ext4",
+   "rootfs_mb": 1330.6171875
+  },
+  {
+   "name": "merge-diff-arc-agi-task",
+   "difficulty": "medium",
+   "category": "debugging",
+   "expert_min": 20.0,
+   "image": "alexgshaw/merge-diff-arc-agi-task:20251031",
+   "cpus": 1,
+   "memory_mb": 4096,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 28.348533630371094,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-merge-diff-arc-agi-task.ext4",
+   "rootfs_mb": 152.47265625
+  },
+  {
+   "name": "git-leak-recovery",
+   "difficulty": "medium",
+   "category": "software-engineering",
+   "expert_min": 30.0,
+   "image": "alexgshaw/git-leak-recovery:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 91.28968811035156,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-git-leak-recovery.ext4",
+   "rootfs_mb": 294.2265625
+  },
+  {
+   "name": "pypi-server",
+   "difficulty": "medium",
+   "category": "software-engineering",
+   "expert_min": 60.0,
+   "image": "alexgshaw/pypi-server:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 79.83922386169434,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-pypi-server.ext4",
+   "rootfs_mb": 287.6640625
+  },
+  {
+   "name": "tune-mjcf",
+   "difficulty": "medium",
+   "category": "scientific-computing",
+   "expert_min": 30.0,
+   "image": "alexgshaw/tune-mjcf:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 76.5371961593628,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-tune-mjcf.ext4",
+   "rootfs_mb": 335.68359375
+  },
+  {
+   "name": "custom-memory-heap-crash",
+   "difficulty": "medium",
+   "category": "debugging",
+   "expert_min": 30.0,
+   "image": "alexgshaw/custom-memory-heap-crash:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 1800.0,
+   "verifier_timeout": 1800.0,
+   "image_mb": 1209.2509469985962,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-custom-memory-heap-crash.ext4",
+   "rootfs_mb": 2005.61328125
+  },
+  {
+   "name": "extract-moves-from-video",
+   "difficulty": "hard",
+   "category": "file-operations",
+   "expert_min": 120.0,
+   "image": "alexgshaw/extract-moves-from-video:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 1800.0,
+   "verifier_timeout": 1800.0,
+   "image_mb": 28.346290588378906,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-extract-moves-from-video.ext4",
+   "rootfs_mb": 152.45703125
+  },
+  {
+   "name": "nginx-request-logging",
+   "difficulty": "medium",
+   "category": "system-administration",
+   "expert_min": 20.0,
+   "image": "alexgshaw/nginx-request-logging:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 64.16101264953613,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-nginx-request-logging.ext4",
+   "rootfs_mb": 234.296875
+  },
+  {
+   "name": "git-multibranch",
+   "difficulty": "medium",
+   "category": "system-administration",
+   "expert_min": 180.0,
+   "image": "alexgshaw/git-multibranch:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 211.83965587615967,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-git-multibranch.ext4",
+   "rootfs_mb": 706.44921875
+  },
+  {
+   "name": "build-pmars",
+   "difficulty": "medium",
+   "category": "software-engineering",
+   "expert_min": 90.0,
+   "image": "alexgshaw/build-pmars:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 58.308162689208984,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-build-pmars.ext4",
+   "rootfs_mb": 217.578125
+  },
+  {
+   "name": "caffe-cifar-10",
+   "difficulty": "medium",
+   "category": "machine-learning",
+   "expert_min": null,
+   "image": "alexgshaw/caffe-cifar-10:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 1200.0,
+   "verifier_timeout": 1200.0,
+   "image_mb": 199.82905673980713,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-caffe-cifar-10.ext4",
+   "rootfs_mb": 589.77734375
+  },
+  {
+   "name": "kv-store-grpc",
+   "difficulty": "medium",
+   "category": "software-engineering",
+   "expert_min": 15.0,
+   "image": "alexgshaw/kv-store-grpc:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 42.11854267120361,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-kv-store-grpc.ext4",
+   "rootfs_mb": 196.0078125
+  },
+  {
+   "name": "install-windows-3.11",
+   "difficulty": "hard",
+   "category": "system-administration",
+   "expert_min": 300.0,
+   "image": "alexgshaw/install-windows-3.11:20251031",
+   "cpus": 2,
+   "memory_mb": 4096,
+   "gpus": 0,
+   "agent_timeout": 3600.0,
+   "verifier_timeout": 3600.0,
+   "image_mb": 546.8094329833984,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "USER=root",
+    "PASSWORD=password1",
+    "DEBIAN_FRONTEND=noninteractive",
+    "DEBCONF_NONINTERACTIVE_SEEN=true",
+    "XKB_DEFAULT_RULES=base"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "supervisord",
+    "-c",
+    "/etc/supervisor/supervisord.conf"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-install-windows-3.11.ext4",
+   "rootfs_mb": 1627.88671875
+  },
+  {
+   "name": "distribution-search",
+   "difficulty": "medium",
+   "category": "machine-learning",
+   "expert_min": 120.0,
+   "image": "alexgshaw/distribution-search:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 3600.0,
+   "verifier_timeout": 3600.0,
+   "image_mb": 172.70653247833252,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-distribution-search.ext4",
+   "rootfs_mb": 485.37890625
+  },
+  {
+   "name": "multi-source-data-merger",
+   "difficulty": "medium",
+   "category": "data-processing",
+   "expert_min": 30.0,
+   "image": "alexgshaw/multi-source-data-merger:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 210.63946723937988,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "LANG=C.UTF-8",
+    "GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D",
+    "PYTHON_VERSION=3.11.14",
+    "PYTHON_SHA256=8d3ed8ec5c88c1c95f5e558612a725450d2452813ddad5e58fdb1a53b1209b78",
+    "PYTHONPATH=/app:"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-multi-source-data-merger.ext4",
+   "rootfs_mb": 612.46875
+  },
+  {
+   "name": "bn-fit-modify",
+   "difficulty": "hard",
+   "category": "scientific-computing",
+   "expert_min": 480.0,
+   "image": "alexgshaw/bn-fit-modify:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 3600.0,
+   "verifier_timeout": 3600.0,
+   "image_mb": 250.08317470550537,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-bn-fit-modify.ext4",
+   "rootfs_mb": 734.046875
+  },
+  {
+   "name": "headless-terminal",
+   "difficulty": "medium",
+   "category": "software-engineering",
+   "expert_min": 120.0,
+   "image": "alexgshaw/headless-terminal:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 59.39206314086914,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-headless-terminal.ext4",
+   "rootfs_mb": 222.19921875
+  },
+  {
+   "name": "llm-inference-batching-scheduler",
+   "difficulty": "hard",
+   "category": "machine-learning",
+   "expert_min": 45.0,
+   "image": "alexgshaw/llm-inference-batching-scheduler:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 1800.0,
+   "verifier_timeout": 1800.0,
+   "image_mb": 42.134297370910645,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-llm-inference-batching-scheduler.ext4",
+   "rootfs_mb": 196.1328125
+  },
+  {
+   "name": "raman-fitting",
+   "difficulty": "medium",
+   "category": "scientific-computing",
+   "expert_min": 5.0,
+   "image": "alexgshaw/raman-fitting:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 42.157508850097656,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-raman-fitting.ext4",
+   "rootfs_mb": 196.09375
+  },
+  {
+   "name": "log-summary-date-ranges",
+   "difficulty": "medium",
+   "category": "data-processing",
+   "expert_min": 75.0,
+   "image": "alexgshaw/log-summary-date-ranges:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 42.77958583831787,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-log-summary-date-ranges.ext4",
+   "rootfs_mb": 202.1328125
+  },
+  {
+   "name": "db-wal-recovery",
+   "difficulty": "medium",
+   "category": "file-operations",
+   "expert_min": 45.0,
+   "image": "alexgshaw/db-wal-recovery:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 167.1528558731079,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-db-wal-recovery.ext4",
+   "rootfs_mb": 578.4453125
+  },
+  {
+   "name": "build-cython-ext",
+   "difficulty": "medium",
+   "category": "debugging",
+   "expert_min": 60.0,
+   "image": "alexgshaw/build-cython-ext:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 289.16770458221436,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-build-cython-ext.ext4",
+   "rootfs_mb": 878.92578125
+  },
+  {
+   "name": "qemu-alpine-ssh",
+   "difficulty": "medium",
+   "category": "system-administration",
+   "expert_min": 30.0,
+   "image": "alexgshaw/qemu-alpine-ssh:20251031",
+   "cpus": 1,
+   "memory_mb": 4096,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 1247.930500984192,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-qemu-alpine-ssh.ext4",
+   "rootfs_mb": 1814.57421875
+  },
+  {
+   "name": "torch-pipeline-parallelism",
+   "difficulty": "hard",
+   "category": "software-engineering",
+   "expert_min": 240.0,
+   "image": "alexgshaw/torch-pipeline-parallelism:20251031",
+   "cpus": 1,
+   "memory_mb": 4096,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 28.346290588378906,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-torch-pipeline-parallelism.ext4",
+   "rootfs_mb": 152.45703125
+  },
+  {
+   "name": "torch-tensor-parallelism",
+   "difficulty": "hard",
+   "category": "software-engineering",
+   "expert_min": 240.0,
+   "image": "alexgshaw/torch-tensor-parallelism:20251031",
+   "cpus": 1,
+   "memory_mb": 4096,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 28.346290588378906,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-torch-tensor-parallelism.ext4",
+   "rootfs_mb": 152.45703125
+  },
+  {
+   "name": "portfolio-optimization",
+   "difficulty": "medium",
+   "category": "optimization",
+   "expert_min": 120.0,
+   "image": "alexgshaw/portfolio-optimization:20251031",
+   "cpus": 1,
+   "memory_mb": 4096,
+   "gpus": 0,
+   "agent_timeout": 3600.0,
+   "verifier_timeout": 3600.0,
+   "image_mb": 187.35005569458008,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-portfolio-optimization.ext4",
+   "rootfs_mb": 635.05859375
+  },
+  {
+   "name": "financial-document-processor",
+   "difficulty": "medium",
+   "category": "data-processing",
+   "expert_min": 30.0,
+   "image": "alexgshaw/financial-document-processor:20251031",
+   "cpus": 1,
+   "memory_mb": 4096,
+   "gpus": 0,
+   "agent_timeout": 1200.0,
+   "verifier_timeout": 1200.0,
+   "image_mb": 49.39085578918457,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "/bin/bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-financial-document-processor.ext4",
+   "rootfs_mb": 200.1796875
+  },
+  {
+   "name": "video-processing",
+   "difficulty": "hard",
+   "category": "video-processing",
+   "expert_min": 400.0,
+   "image": "alexgshaw/video-processing:20251031",
+   "cpus": 1,
+   "memory_mb": 2048,
+   "gpus": 0,
+   "agent_timeout": 3600.0,
+   "verifier_timeout": 3600.0,
+   "image_mb": 297.42229652404785,
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+    "PYTHON_VERSION=3.13.7",
+    "PYTHON_SHA256=5462f9099dfd30e238def83c71d91897d8caa5ff6ebc7a50f14d4802cdaaa79a"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "python3"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-video-processing.ext4",
+   "rootfs_mb": 771.93359375
+  },
+  {
+   "name": "qemu-startup",
+   "difficulty": "medium",
+   "category": "system-administration",
+   "expert_min": 30.0,
+   "image": "alexgshaw/qemu-startup:20251031",
+   "cpus": 1,
+   "memory_mb": 4096,
+   "gpus": 0,
+   "agent_timeout": 900.0,
+   "verifier_timeout": 900.0,
+   "image_mb": 1247.930500984192,
+   "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ],
+   "workdir": "/app",
+   "user": "",
+   "cmd": [
+    "bash"
+   ],
+   "entrypoint": null,
+   "rootfs": "/tmp/fcxfs/run/images/tb10-qemu-startup.ext4",
+   "rootfs_mb": 1814.57421875
+  }
+ ],
+ "free_mb": 10240
+}

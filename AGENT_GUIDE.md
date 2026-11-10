@@ -3,6 +3,29 @@
 Read this first. It explains what the project is, where everything is, how to run each piece, what the data
 files contain, what has already been learned the hard way, and what is still open.
 
+## 0. Current state (10 November 2026): read this before the rest
+
+The paper was rewritten after acceptance, and Sections 1 to 7 below describe the project as it was before.
+What changed:
+
+- **Story.** The paper states the FaaS contract as five properties (P1 to P5) and tests each one. Section 4 of
+  the paper has one subsection per property, in this order, and every other section follows the same order.
+- **Evidence.** The agent side is now a coding agent run live with a hosted model (Claude Opus 5.5) on SWE-bench
+  Verified and Terminal-Bench 2.0, under policies for what survives a command (`session`, `fresh_disk`,
+  `fresh_files`, `fresh`), graded by each benchmark's own tests. The published traces of three other models remain
+  as replays. The local-model sessions, the GPU cache experiment (E6), the keep-alive simulation (E3) and M4 are
+  no longer in the paper; their scripts and results stay in `study/`.
+- **Where to look.** `study/FINDINGS.md`, section "Live sessions with a hosted model", has the numbers and the
+  list of scripts (`bench/agent_run_api.py`, `grade_live.py`, `replay_live.py`, `tb_prepare.py`, `tb_run.py`,
+  `tb_replay_mem.py`, `analyze_tb.py`, `findings_live.py`). Each script's docstring is its documentation.
+  `figures/paper_data.py` (`hosted*()`, `tb*()`) is where the paper's numbers come from.
+- **Hosted model.** The API key comes from `MISFIT_API_KEY` and is never written to disk. A model provider's safety
+  filter can end sessions and, when it fires often, block the account. `tb_run.py` therefore stops a session at its
+  first filtered reply and every run at the third. Leave the security, cryptanalysis and biology tasks of
+  Terminal-Bench out before running it through a hosted model.
+- **Writing rules for the paper.** Every number is a macro from `gen_macros.py`. No colon or semicolon inside a
+  sentence of running text. Short, plain sentences, each term defined before its first use, 6 pages with references.
+
 ## 1. What the project is
 
 A paper (working name **Misfit**) on the *characterization gap between serverless computing and agentic AI,
