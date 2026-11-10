@@ -2,14 +2,14 @@
 \section{Background}
 \label{sec:background}
 
-This section explains how a FaaS platform runs a function and how a
-coding agent runs its tool calls.
+\chg{This section explains how a FaaS platform runs a function and how a
+coding agent runs its tool calls.}
 
 %% ------------------------------------------------------------------
-\subsection{\texorpdfstring{Function-as-a-Service (FaaS)}{Function-as-a-Service (FaaS)}}
+\subsection{\texorpdfstring{\chg{Function-as-a-Service (FaaS)}}{Function-as-a-Service (FaaS)}}
 \label{sec:bg-serverless}
 
-FaaS runs stateless functions on demand
+\chg{FaaS} runs stateless functions on demand
 (\cref{fig:anatomy}a). A client sends a request~\step{1}, the provider's front
 end places it into a sandbox -- such as a microVM~\step{2} -- that runs the
 function, warm or after a cold boot~\step{3}, the function keeps state in external storage~\step{4}, and
@@ -17,7 +17,7 @@ the client gets the reply~\step{5}. The provider keeps the sandbox warm
 for a fixed or learned time after each call and bills each call's configured
 memory for its
 duration~\cite{shahrad2020serverless}.
-An agent can use FaaS in three ways. First, the whole agent can run in one
+\org{An agent can use FaaS in three ways. First, the whole agent can run in one
 function, which stops at the FaaS platform's time limit (15 minutes on AWS Lambda)
 and keeps no state between invocations~\cite{aws2026quotas}. Second, each tool call
 can run as its own function, as AgentX runs its tools~\cite{tokal2025agentx}, so a
@@ -27,23 +27,23 @@ result and replay the code after a pause~\cite{aws2026durable}, but each step
 still runs as a regular function, without the files of the previous one. Agent
 platforms instead give each session one sandbox for its whole
 life~\cite{aws2026agentcore,e2b2026infra}, which is not FaaS. \Cref{sec:method}
-tests the second way against this one.
+tests the second way against this one.}
 
 %% ------------------------------------------------------------------
 \vspace{-2mm}
 \subsection{Agentic AI}
 \label{sec:bg-agentic}
 
-In agentic AI, a large language model (LLM) acts as an \emph{agent} that
+\chg{In agentic AI, a large language model (LLM) acts as an} \emph{\chg{agent}} \chg{that
 pursues a goal over several steps. At each step, it decides on an action, such as
-a tool call, runs it and observes the result~\cite{wang2024survey,yao2023react}.
+a tool call, runs it and observes the result~\cite{wang2024survey,yao2023react}.}
 
 \paragraph{Coding agents and their sandboxes.} The agents we study act through
-a shell (\cref{fig:anatomy}b).\hl{why it is important to say shell here?} (Through a shell, a tool call can run any program and change any file in the sandbox, which is why agents need a full OS sandbox and lose work in a fresh one, and it limits our scope to coding agents.) In mini-SWE-agent (steps 1 to 5 in \cref{fig:anatomy}b), the
+a shell (\cref{fig:anatomy}b).\hl{why it is important to say shell here?} \chg{(Through a shell, a tool call can run any program and change any file in the sandbox, which is why agents need a full OS sandbox and lose work in a fresh one, and it limits our scope to coding agents.)} In \chg{mini-SWE-agent (steps 1 to 5 in \cref{fig:anatomy}b),} the
 harness sends the conversation to the model server~\step{1}, which decodes the
 next command~\step{2}. The harness sends the command to a sandbox~\step{3}
 that runs it~\step{4} against the task's repository and appends its output to
-the conversation~\step{5}~\cite{miniswe2026docs}.\hl{maybe you can have a quick draw of this?} (Figure~1b already draws this loop, and the numbers 1 to 5 in the text are its steps.)
+the conversation~\step{5}~\cite{miniswe2026docs}.\hl{maybe you can have a quick draw of this?} \chg{(Figure~1b already draws this loop, and the numbers 1 to 5 in the text are its steps.)}
 One run of this loop on one task is a \emph{session}, each pass is a
 \emph{step}, and the command a step runs is a \emph{tool call};
 SWE-bench Verified scores whether the final patch fixes a real
