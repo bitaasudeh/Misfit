@@ -5,7 +5,7 @@
     Firecracker microVM; state lives in external storage, and one keep-alive timer decides how long
     the microVM stays warm.
 (b) One step of a coding agent across three owners, each with its own timer: the model provider's
-    GPU server (LLM and KV cache), the harness on the agent host, and the sandbox service's microVM.
+    server (LLM and prompt cache), the harness on the agent host, and the sandbox service's microVM.
 
 Numbered steps are explained in the text (Section 2), so the figure carries names only. Colour is
 paper_style's palette: one tint per owner (serverless blue, model purple, agent orange), the same
@@ -16,7 +16,6 @@ from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 import paper_data as D
 from paper_style import FULL, R, M, SB, INK, DARK, AG_INK, SV_INK, GPU_INK
 
-L = D.live()
 W, H, Y0 = 700.0, 166.0, 0.0                          # one unit is 0.01 in
 # the saved PDF is 506.88 pt wide and set at \textwidth (504 pt), so 6.5 pt prints at 6.46 pt (>= 6.4)
 FS = {"title": 7.4, "region": 6.5, "name": 7.0, "item": 6.6, "num": 6.5}
@@ -105,14 +104,14 @@ arrow((98, 106), (66, 106)); num(90, 97.5, 5)
 t(0, 79, "(b) Agent tool call", FS["title"], SB, ha="left")
 region(0, 4, 196, 66, "model provider", "cache TTL", MODEL)
 rect(8, 10, 188, 52, ec=MODEL[1])
-t(98, 45, "Model server (GPU)", FS["name"], SB)
-for x0, x1, s_ in ((16, 96, "LLM"), (104, 180, "KV cache")):
+t(98, 45, "Model server", FS["name"], SB)
+for x0, x1, s_ in ((16, 96, "LLM"), (104, 180, "prompt cache")):
     rect(x0, 15, x1, 36, fc="white", ec=MODEL[1], lw=0.6, r=2)
     t((x0 + x1) / 2, 25.5, s_, FS["item"], R)
 region(220, 4, 364, 66, "agent host", "session end", HOST)
 comp(240, 10, 344, 44, "Harness", "agent loop", ec=HOST[1])
-region(388, 4, 700, 66, "sandbox service", "idle timeout", CLOUD)
-microvm(396, 10, 692, 52, "Firecracker microVM", ["guest kernel", "repository", "shell command"])
+region(388, 4, 700, 66, "sandbox service", "timeout", CLOUD)
+microvm(396, 10, 692, 52, "Firecracker microVM", ["guest kernel", "task files", "shell command"])
 arrow((240, 36), (188, 36)); num(208, 44.5, 1)
 arrow((188, 20), (240, 20)); num(208, 11.5, 2)
 arrow((344, 36), (404, 36)); num(376, 44.5, 3)

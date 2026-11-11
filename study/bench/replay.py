@@ -15,7 +15,7 @@ Policies
 For every call we record rc, output, timing, and whether it diverges from the baseline recording.
 """
 import argparse, difflib, hashlib, json, os, shutil, sys, time
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("MISFIT_STUDY") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "fc"))
 import fcvm  # noqa: E402
 
@@ -24,6 +24,24 @@ SAVE_CMD = ("cd /testbed && git add -A . >/dev/null 2>&1; git diff --cached --bi
             "! -name '.ws.patch' ! -name 'svc.log' -printf '%p ' 2>/dev/null) 2>/dev/null | base64 -w0")
 RESTORE_TMPL = ("echo '{b64}' | base64 -d | tar xzf - -C / 2>/dev/null; cd /testbed && "
                 "[ -s /tmp/.ws.patch ] && git apply --binary --whitespace=nowarn /tmp/.ws.patch 2>/dev/null; true")
+# Linux passes at most 131,071 bytes in one argument of a command, and the guest agent runs `bash -c <command>`.
+# A saved workspace longer than that (never the case for the published sessions, whose largest is 24 KB) is
+# written to a file in pieces and restored from there; without this the restore fails without a message.
+RESTORE_BIG = ("base64 -d /tmp/.ws.b64 | tar xzf - -C / 2>/dev/null; rm -f /tmp/.ws.b64; cd /testbed && "
+               "[ -s /tmp/.ws.patch ] && git apply --binary --whitespace=nowarn /tmp/.ws.patch 2>/dev/null; true")
+ARG_MAX = 120_000
+
+
+def restore_state(vm, b64):
+    """Put the saved workspace (base64 text from SAVE_CMD) back into a fresh microVM."""
+    if len(b64) + len(RESTORE_TMPL) < ARG_MAX:
+        return vm.exec(RESTORE_TMPL.format(b64=b64), cwd="/", timeout=120)
+    vm.exec(": > /tmp/.ws.b64", cwd="/", timeout=60)
+    for i in range(0, len(b64), 100_000):
+        vm.exec(f"printf %s '{b64[i:i + 100_000]}' >> /tmp/.ws.b64", cwd="/", timeout=60)
+    return vm.exec(RESTORE_BIG, cwd="/", timeout=120)
+
+
 SUBMIT = "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
 # E5 leakage census inside the shared session sandbox: state a later call can see that no-one declared
 CENSUS = ("cat /sys/fs/cgroup/leftover/cgroup.procs 2>/dev/null | wc -l; "
@@ -139,7 +157,7 @@ def run_policy(iid, rows, policy, timeout=60, vcpus=2, mem=4096, env_prefix=""):
                 rec["copy_disk_s"] = 0.0
                 if policy == "fresh_extstate" and ext_state:
                     t1 = time.perf_counter()
-                    vm.exec(RESTORE_TMPL.format(b64=ext_state), cwd="/", timeout=120)
+                    restore_state(vm, ext_state)
                     rec["state_restore_s"] = time.perf_counter() - t1
             elif policy == "reset":
                 t1 = time.perf_counter()

@@ -2,15 +2,15 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-\chg{Our results explain why agent platforms give each session its own
-long-lived container or microVM, managed by an orchestrator such as Kubernetes
-Agent Sandbox~\cite{kubernetes2026agentsandbox,aws2026agentcore,e2b2026infra}.
-The sandbox keeps everything the agent changes, and the orchestrator keeps the
-session alive, or pauses and resumes it, for as long as the agent works, which in
-\AgSessOverLimit{} of our \NumPubSess{} replayed sessions is longer than the 15
-minutes that AWS Lambda allows a function. What helps agents is this long life,
-not the isolation technology, which serverless platforms share
-(\cref{sec:practice}). These platforms still fix the memory size, stop the session
-with an idle timer and leave its cached context to the model server. Serverless,
-as it stands, is therefore a misfit for agents that act through a shell, and the
-OS should manage the agent session instead of the function.}
+Is serverless a misfit for agentic AI? Its sandbox is not, because agents
+boot it about as fast as functions do and most tool calls are as short as
+function calls. Its contract is a misfit. An agent's state is its
+whole sandbox, with its disk and its running processes. A new sandbox for
+every call therefore loses tasks, even when the working directory or the
+whole disk is kept. Agents need a sandbox that lives as long as the session,
+and agent platforms now provide
+one~\cite{aws2026agentcore,e2b2026infra}. In return, the session gives up
+what the contract gave the provider, namely one memory size that fits every
+call and an idle sandbox that can be discarded. The OS should therefore
+manage the agent session instead of the function. It should size memory per
+command and free the sandbox while the model thinks, without losing state.

@@ -1,27 +1,15 @@
 \vspace{-2mm}
-\section{Discussion}
+\section{Limitations}
 \label{sec:discussion}
 
-\vspace{-2mm}
-\paragraph{\chg{Other kinds of agents.}} \chg{We tested only coding agents, which run
-shell commands in their own microVM. Many other agents only call web services or
-chat with a user. They do not change files or run commands, so our results on
-state (\cref{sec:state}) and memory (\cref{sec:memory}) hold only for coding
-agents. Our other three results come from the loop that every agent runs:
-waiting while the model writes the next step (\cref{sec:time}), losing cached
-context on a shared GPU (\cref{sec:gpu}), and three parts with their own timers
-(\cref{sec:owners}). We expect these three results to hold for other agents
-too, but we did not measure them.}
-
-\vspace{-2mm}
-\paragraph{Limitations.} 
-\chg{We ran all tests on one machine with an 8\,GB GPU and a
-small model with 4 billion parameters, which needs \AgDecode\,s (median) to write
-each command. Faster models leave M3 less idle time to use. The model server,
-the harness and the sandbox shared this machine, so our times include no network
-delay and no other tenants. In a cloud, the model runs on a separate GPU server,
-and the network delay of each step makes the sandbox wait even longer.
-Datacenter GPUs have larger KV caches, but Yuan et al.\ still measure cache hits
-falling to 16--26\% on them~\cite{yuan2026agentic}. A replay shows where a
-command first breaks, but not what the agent would do next, and for M2 and M3 we
-report only the costs that motivate them, not their gains.}
+We tested only agents that run shell commands. Agents that only call web
+services change no files, so our results on state and memory do not apply to
+them. The live sessions use one model at one provider, so their waits include
+the provider's network. The published
+sessions of three other models support only the command-level results. The
+provider's safety filter ended \TbFilterStopped{} of our \TbRan{}
+Terminal-Bench sessions in session sandboxes. It left \TbNeverGraded{} tasks
+ungraded, including all cryptanalysis, DNA and protein tasks. The tasks that
+we compare are therefore not a random sample, and some of them rest on one
+session per policy. Finally, a replay shows where a command first breaks, but
+not what the agent would do next.

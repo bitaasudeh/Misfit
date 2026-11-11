@@ -7,8 +7,8 @@
 %% Camera-ready rules: ACM SIGPLAN style, 10pt font, at most 6 pages
 %% INCLUDING references (due 6 Nov 2026).
 %%
-%% main.tex -> main.pdf (./build.sh). Camera-ready changes print in blue;
-%% set \showchangesfalse below for the final upload (everything black).
+%% main.tex -> main.pdf (./build.sh). Everything prints black: the change
+%% colouring is off (\showchangesfalse below) and the sections carry no \chg marks.
 %% Compiler: pdfLaTeX. On Overleaf, the main document is main.tex.
 %% acmart.cls and ACM-Reference-Format.bst are the official ACM template
 %% files (acmart v2.20, 2026/08/16, from CTAN); keep them next to main.tex.
@@ -32,13 +32,15 @@
 %% commands from ACM's rights-form email.
 % \documentclass[sigplan,10pt,screen]{acmart}
 
-%% Venue information for the review copy (page header and first-page footer)
-\setcopyright{none}
-\acmConference[WoAIS2 '26]{Second International Workshop on AI and
-  Serverless}{December 14, 2026}{Tarragona, Spain}
+%% Rights and venue block from ACM's rights-form email (page header and first-page footer)
+\copyrightyear{2026}
 \acmYear{2026}
-\acmISBN{}
-\acmDOI{}
+\setcopyright{cc}
+\setcctype{by}
+\acmConference[WoAIS '26]{Workshop on AI and Serverless }{December 14--18, 2026}{Tarragona, Spain}
+\acmBooktitle{Workshop on AI and Serverless (WoAIS '26), December 14--18, 2026, Tarragona, Spain}
+\acmDOI{10.1145/3861043.3861050}
+\acmISBN{979-8-4007-3108-2/2026/12}
 %% Optional: your HotCRP paper number, printed as "Submission Id"
 % \acmSubmissionID{123}
 
@@ -98,7 +100,7 @@
 %% paragraphs, {\chgon ...} marks a block. Set \showchangesfalse for the
 %% final upload, so everything prints black.
 \newif\ifshowchanges
-\showchangestrue
+\showchangesfalse
 \newcommand{\chgon}{\ifshowchanges\color{blue}\fi\relax}% \relax keeps a leading space (\color ignores spaces)
 \newcommand{\chg}[1]{{\chgon #1}}
 %% \org{...}: new text on deploying agents on FaaS, in orange for the co-authors.
