@@ -8,7 +8,7 @@
 \label{fig:char}
 \end{figure*}
 
-We describe our setup and then test the five properties in order.
+We describe our setup and then test the five properties.
 
 \subsection{Methodology}
 \label{sec:method}
@@ -16,14 +16,16 @@ We describe our setup and then test the five properties in order.
 \paragraph{Host.} One host with two AMD EPYC 9255 processors, 512\,GB of DDR5
 DRAM and Linux 6.8 runs every workload. Each workload runs in a Firecracker
 v1.16.1 microVM with two vCPUs, 4.3\,GB of memory, a Linux 6.1.141 guest
-kernel and a disk that we build from the workload's Docker image. A guest
+kernel and a disk that we build from the workload's Docker image. Both
+workloads therefore face the same sources of virtualization overhead, such
+as nested address translation~\cite{noohi2026sagepte}. A guest
 daemon runs each command in a fresh control group (cgroup) and
 reports its run time and its memory peak, which counts the page cache. The
 harness runs on the host, outside the microVM (\cref{fig:anatomy}b).
 
 \paragraph{FaaS workload.} We run \NumFn{} Python functions from FunctionBench
 and vSwarm~\cite{kim2019functionbench,vswarm2026github}. Their code is
-unchanged, except that storage calls go to local files, and each function
+unchanged, but storage calls go to local files and each function
 sits behind an HTTP handler. Each function boots cold \NumSvColdPer{} times,
 serves \NumSvWarmPer{} warm calls and is restored once from a snapshot.
 
@@ -211,8 +213,8 @@ prefix after its TTL (\cref{sec:bg-agentic}). The harness ends the session.
 The sandbox service stops a sandbox after a
 timeout~\cite{aws2026agentcore,e2b2026infra}. The harness is kept separate
 because it holds the user's credentials, while the sandbox runs untrusted
-commands. When the parties are separate, only the harness
-knows whether the model is thinking or the user has left, and the harness
+commands. Only the harness then
+knows whether the model is thinking or the user has left, and it
 owns neither the cache nor the sandbox.
 
 \insight{5 (P5)}{The sandbox idles while the model thinks, but freeing it

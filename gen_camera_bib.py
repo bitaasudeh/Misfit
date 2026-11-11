@@ -6,11 +6,17 @@ entry, and shortens each one so the reference list fits one column:
   - drops "Accessed YYYY-MM-DD" from notes (a note left empty is removed);
   - drops the url and any "Preprint: ..." note of an entry that has a DOI;
   - drops the url of an entry that has an arXiv identifier (eprint), which already locates the paper;
-  - keeps the first three authors of a longer list and adds "others" (printed "et al.");
+  - drops the url of a paper in proceedings or in a journal, which its venue and pages locate (a web page,
+    a blog post or a repository keeps its url);
+  - keeps the first three authors of a list of five or more and adds "others" (printed "et al."), so that
+    "et al." never stands for a single name;
   - drops publisher and address, and the series and volume of a proceedings paper;
   - drops every note except an arXiv identifier (notes name the blog, the date or "GitHub repository");
   - shortens the titles in TITLE, which repeat the venue or the repository name;
-  - drops "Proceedings of the " at the start of a booktitle.
+  - prints a proceedings venue by its acronym when the booktitle ends with one in parentheses
+    ("17th USENIX Symposium on ... (NSDI 20)" becomes "NSDI"; the entry's year stays), or by its name in VENUE;
+  - drops "Proceedings of the " at the start of a booktitle that has no acronym;
+  - shortens the institutions in INSTITUTION, whose report number already names the department.
 The two source files are not changed. main.tex reads camera.bib; to go back, use \\bibliography{references,survey}.
 Standard library only.
 """
@@ -22,6 +28,8 @@ TITLE = {"aws2026agentcore": "Use Isolated Sessions for Agents ({Amazon Bedrock 
          "e2b2026infra": "{E2B} Runtime",
          "kubernetes2026agentsandbox": "Agent Sandbox",
          "miniswe2026docs": "mini-{SWE}-agent Documentation"}
+VENUE = {"kim2019functionbench": "IEEE CLOUD"}          # "CLOUD" alone would not name the conference
+INSTITUTION = {"jonas2019cloud": "UC Berkeley"}
 ACCESSED = re.compile(r"\.?\s*Accessed \d{4}-\d{2}-\d{2}\.?")
 
 
@@ -60,9 +68,22 @@ def split_and(value):
 def short_authors(line):
     m = re.match(r"(\s*author\s*=\s*\{)(.*)(\},?\s*)$", line)
     names = split_and(m.group(2))
-    if len(names) <= 3:
+    if len(names) <= 4:
         return line
     return m.group(1) + " and ".join(names[:3] + ["others"]) + m.group(3)
+
+
+def acronym(line, key):
+    """The booktitle line with only the venue's acronym: 'Some Conference on X (ACR 20)' -> 'ACR'."""
+    m = re.match(r"(\s*booktitle\s*=\s*\{)(.*)(\},?\s*)$", line)
+    a = re.search(r"\(([^()]+)\)\s*$", m.group(2))
+    if key in VENUE:
+        short = VENUE[key]
+    elif a:
+        short = re.sub(r"\s*'?\d{2,4}$", "", a.group(1)).strip()      # without the year: "NSDI 20", "SoCC '26"
+    else:
+        return line
+    return m.group(1) + short + m.group(3)
 
 
 def shorten(entry):
@@ -70,17 +91,20 @@ def shorten(entry):
     has_arxiv = any(field(l) == "eprint" for l in entry)
     key = entry[0].split("{", 1)[1].rstrip(",").strip()
     proceedings = entry[0].lower().startswith("@inproceedings")
+    paper = proceedings or entry[0].lower().startswith("@article")
     out = []
     for l in entry:
         f = field(l)
         if f is not None:
             assert l.count("{") == l.count("}"), f"field spans several lines: {entry[0]} {l}"
-        if (has_doi or has_arxiv) and f == "url":
+        if (has_doi or has_arxiv or paper) and f == "url":
             continue
         if f in ("publisher", "address") or (proceedings and f in ("series", "volume")):
             continue
         if f == "booktitle":
-            l = re.sub(r"=\s*\{Proceedings of the ", "= {", l)
+            l = re.sub(r"=\s*\{Proceedings of the ", "= {", acronym(l, key))
+        if f == "institution" and key in INSTITUTION:
+            l = re.sub(r"=\s*\{.*\}", "= {" + INSTITUTION[key] + "}", l)
         if f == "title" and key in TITLE:
             l = re.sub(r"=\s*\{.*\}", "= {" + TITLE[key].replace("\\", "\\\\") + "}", l)
         if f == "note" and "arXiv" not in l:

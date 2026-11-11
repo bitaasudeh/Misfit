@@ -46,7 +46,7 @@ Each pass of the loop is a \emph{step}, and it runs one tool call.
 \paragraph{Model serving.} The model runs on a separate server, which
 another provider runs for hosted APIs. Each step re-sends the whole
 conversation, so the provider caches the prefix that it already processed.
-A cached prefix has a time-to-live (TTL), which is 5 minutes by default on
+A cached prefix has a time-to-live (TTL) of 5 minutes by default on
 Anthropic's API~\cite{anthropic2026caching}.
 
 \begin{table*}[t]\centering\scriptsize

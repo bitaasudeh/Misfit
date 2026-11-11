@@ -2,7 +2,7 @@
 \section{Proposed Solution}
 \label{sec:contract}\label{sec:potential}
 
-One sandbox per session is what our session policy and today's agent
+One sandbox per session is what our session policy and agent
 platforms provide. It lifts P1 and P2, because a session may run long and its
 state stays. It gives up what P3 and P5 gave the provider. The sandbox must
 fit the largest command of its session, and it cannot be discarded while the
@@ -20,15 +20,17 @@ is separate from the harness cannot tell a thinking model from a user who has
 left. No layer manages the whole session.
 
 \paragraph{The session as the unit.} We propose that the OS manage an
-\emph{agent session} as it manages a process. A session is one object that
+\emph{agent session} as it manages a process. Our earlier work makes the
+same case for the memory of model training and
+serving~\cite{noohi2025rmai,noohi2026ntsm,noohi2026solution}. A session is one object that
 bundles the sandbox and its place in the harness's loop. By the OS we mean
 the host kernel, the virtual machine monitor and the sandbox service. The
 session object lives with the sandbox service, and the harness reports the
 session's phase to it, as agents do to the workflow manager that Dougherty et
 al.\ sketch~\cite{dougherty2026agentic}. The session, and not the call, is then scheduled, sized, versioned and torn
 down through three mechanisms. Each mechanism exists in some form today. The
-session lets one layer apply them at the right moment. We built M1, and for
-M2 and M3 we give the measured costs that motivate them (\cref{fig:gaps}).
+session lets one layer apply them at the right moment. We built M1 and
+measured the costs that motivate M2 and M3 (\cref{fig:gaps}).
 
 \emph{M1, versioned state (P2).} A session sandbox keeps the state only while
 it runs. M1 takes a copy-on-write snapshot of the session's memory and disk
@@ -36,7 +38,7 @@ after each command. The whole environment, with its running processes
 (\cref{sec:state}), then outlives the sandbox. The session can also return to
 an earlier command to retry a step or to try another path, as DeltaBox
 does~\cite{dong2026deltabox}. We built M1 with Firecracker diff snapshots and
-a copy-on-write (reflink) copy of the disk, and we replayed the \MOneSess{}
+a reflink copy of the disk, and we replayed the \MOneSess{}
 published sessions with it. At the median, a version took \MOneVersionMs\,ms
 after each command and wrote \MOneDiffMB\,MB. Returning to the middle command
 of a session took \MOneRestoreMs\,ms from a full snapshot, against

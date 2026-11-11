@@ -8,7 +8,9 @@ systems report in their papers and documentation, grouped by the boundary
 between tenants. The technologies are the same on both sides, in products and
 in research. Only the extremes differ. In-process isolation, such as V8
 isolates and WebAssembly, serves functions and only one agent framework. The
-OS-level sandboxes on a developer's machine serve only agents.
+OS-level sandboxes on a developer's machine serve only agents. Sharing a
+sandbox technology across workloads is not new. Virtualization also hosts
+network functions that are deployed on demand~\cite{khater2024nfv}.
 
 What differs is the lifecycle around the sandbox. A Lambda function runs for
 at most 15 minutes with one memory size between 128\,MB and

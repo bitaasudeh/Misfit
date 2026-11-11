@@ -34,7 +34,7 @@ We provide this measurement. Function-as-a-Service (FaaS) is the form of
 serverless computing that AWS Lambda offers, and it is more than a sandbox.
 The provider runs code under a contract, which we state as five properties.
 \textbf{(P1)}~A call is short and independent. It runs for a bounded time, at
-most 15 minutes on AWS Lambda~\cite{aws2026quotas}, and relies on no other
+most 15 minutes on Lambda~\cite{aws2026quotas}, and relies on no other
 call.
 \textbf{(P2)}~No state is guaranteed to survive a call, so the application
 stores what it needs later in external
@@ -49,8 +49,8 @@ front end to the sandbox and the storage, and decides alone how long an idle
 sandbox stays warm~\cite{shahrad2020serverless}.
 This contract makes FaaS cheap to operate. The provider can discard any idle
 sandbox, pack sandboxes by their declared sizes, hide cold starts behind
-snapshots and warm pools, and place every call itself. We ask whether the
-tool calls of an agent can run under this contract.
+snapshots and warm pools, and place every call itself. We ask whether an
+agent's tool calls can run under this contract.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figures/anatomy.pdf}
