@@ -3,7 +3,7 @@
 \label{sec:contract}\label{sec:potential}
 
 One sandbox per session is what our session policy and agent
-platforms provide. It lifts P1 and P2, because a session may run long and its
+platforms provide. \hl{can you highlight how your work is newer than existing works??? where is the catch?} It lifts P1 and P2, because a session may run long and its
 state stays. It gives up what P3 and P5 gave the provider. The sandbox must
 fit the largest command of its session, and it cannot be discarded while the
 model thinks.
@@ -17,7 +17,7 @@ model thinks.
 \paragraph{Why today's fixes fall short.} Agent platforms can suspend a
 sandbox~\cite{e2b2026infra,aws2026lambdamicrovms}, but a sandbox service that
 is separate from the harness cannot tell a thinking model from a user who has
-left. No layer manages the whole session.
+left.\hl{so what? what is the catch here?} No layer manages the whole session.
 
 \paragraph{The session as the unit.} We propose that the OS manage an
 \emph{agent session} as it manages a process. Our earlier work makes the
@@ -46,9 +46,9 @@ of a session took \MOneRestoreMs\,ms from a full snapshot, against
 (\cref{fig:gaps}a). The next command reproduced
 in all \MOneRestoreOk{} sessions.
 
-\emph{M2, elastic memory (P3).} M2 gives each session a memory envelope. The
-envelope has a floor between commands. It grows for a command that needs
-more, through ballooning, hot-plug or a cgroup limit, and it shrinks
+\emph{M2, elastic memory (P3).} M2 gives each session a memory envelope. \hl{WHAT DOES THIS MEAN? The
+envelope has a floor between commands.} It grows for a command that needs
+more, through memory ballooning, hot-plug or a cgroup limit, and it shrinks
 afterwards. On SWE-bench, a fixed size that fails no command is
 \CapDMB\,MB, which is \HmSafeOverIdle$\times$ the memory that the guest holds
 between commands. On Terminal-Bench, \TbCapDFail{} sessions fail even with
@@ -59,7 +59,7 @@ timeout with a decision that knows the session's phase. The phase says
 whether the session waits for the model, runs a command or waits for the
 user. M3 snapshots the sandbox once a wait has lasted an idle period that the
 sandbox service sets, and it restores the sandbox when the next command
-arrives. A full save and resume takes \HmSaveResume\,s, which is about as
+arrives. A full save and resume takes \HmSaveResume\,s,\hl{FOR WHAT SPECIFICALLY? IT DEPENDS ON THE VM SIZE, right?} which is about as
 long as a median reply of \HmReply\,s (\cref{sec:owners}, \cref{fig:gaps}a).
 Suspension therefore pays in the waits that the phase marks as long, such as
 a turn that waits for the user.

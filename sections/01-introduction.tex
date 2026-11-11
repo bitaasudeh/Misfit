@@ -2,35 +2,34 @@
 \label{sec:intro}
 
 AI agents act through tools~\cite{yao2023react}. In a coding agent such as
-Claude Code, Codex or OpenHands, a large language model (LLM) writes a shell
-command. The agent's \emph{harness}, the program that drives the loop around
+Claude Code, Codex or OpenHands, a large language model (LLM) writes \st{a} shell
+command\hl{s}. The agent's \emph{harness}, the program that drives the loop around
 the model, runs the command in a sandbox and returns its output to the model
 for the next decision. Each such command is a \emph{tool call}. The model, not
 a developer, writes each command, so the sandbox must isolate it. For this
-purpose, cloud providers reuse the sandboxes that they built for serverless
-functions. The Firecracker microVM~\cite{agache2020firecracker} that isolates
+purpose, cloud providers reuse the sandboxes that they built for serverless and more recently Function as a Service (FaaS). The Firecracker microVM~\cite{agache2020firecracker} that isolates
 AWS Lambda functions also isolates the agent sessions of Amazon Bedrock
 AgentCore~\cite{aws2026agentcore}, AWS Lambda
-MicroVMs~\cite{aws2026lambdamicrovms} and E2B~\cite{e2b2026infra}. More
-broadly, the \NumSurvey{} serverless and agent systems that we survey use the
-same microVMs, user-space kernels and containers (\cref{sec:practice}).
+MicroVMs~\cite{aws2026lambdamicrovms} and E2B~\cite{e2b2026infra}. 
 
-If agents run in serverless sandboxes, should they also run as serverless
-functions? Dougherty et al.\ argue that agentic workflows \emph{are}
+This paper surveys \NumSurvey{} serverless and agent systems running on the
+same microVMs, user-space kernels and containers (\cref{sec:practice}).
+We ask if agents run in serverless sandboxes, should they also run as FaaS?
+Dougherty et al.\ argue that agentic workflows \emph{are}
 serverless applications~\cite{dougherty2026agentic}. In their view, the agent
 logic, the tools and the model work in turn, so an agent-aware serverless
 platform that loads each stage independently would use resources more
 efficiently. They note that agents keep state while functions do not. They
 call this mismatch ``not a fundamental design blocker'' and leave the design
 unevaluated. Practice suggests that the mismatch matters. AgentX runs agent
-tools as AWS Lambda functions. It replaces its file-system tool with object
+tools as AWS Lambda functions. It replaces its file-system \st{tool}\hl{service?} with object
 storage, because Lambda functions ``lack persistent local storage'', and it
-installs every package in advance, because a function cannot install one at
-run time~\cite{tokal2025agentx}. Agent platforms go further and keep one
-sandbox for a whole session~\cite{aws2026agentcore,e2b2026infra}. No
-measurement shows who is right.
+installs every package in advance \hl{on the file system}, because a function cannot install one at
+run time~\cite{tokal2025agentx}. More recent agent platforms go further and keep one
+sandbox for a whole session~\cite{aws2026agentcore,e2b2026infra}. As of today, no
+work measured what approach is best.
 
-We provide this measurement. Function-as-a-Service (FaaS) is the form of
+We provide such measurement analysis. FaaS is the form of
 serverless computing that AWS Lambda offers, and it is more than a sandbox.
 The provider runs code under a contract, which we state as five properties.
 \textbf{(P1)}~A call is short and independent. It runs for a bounded time, at
@@ -47,6 +46,7 @@ function~\cite{jonas2019cloud}.
 \textbf{(P5)}~One owner, the provider, runs every part of a call, from the
 front end to the sandbox and the storage, and decides alone how long an idle
 sandbox stays warm~\cite{shahrad2020serverless}.
+\hl{P5 is fishy! first, not true, e.g., a FaaS can access S3 on any other provider. Maybe we should refocus this saying that the provider can run stuff and control stuff as he/she wants?}
 This contract makes FaaS cheap to operate. The provider can discard any idle
 sandbox, pack sandboxes by their declared sizes, hide cold starts behind
 snapshots and warm pools, and place every call itself. We ask whether an
@@ -58,7 +58,8 @@ agent's tool calls can run under this contract.
 \label{fig:anatomy}
 \end{figure*}
 
-We test the contract one property at a time and hold the sandbox fixed. A
+\hl{THE FIRST TWO SENTENCES MAKES FEW SENSE!what is the point about the sandbox, the sandbox just provides protection -- which you didn't consider but just assume is OK. What is the outcome? you want to test the execution model, not just the sandbox? correct? TRY REWRITING} 
+We test the contract one property at a time atop the same sandbox. A
 FaaS workload and an agent workload run in the same Firecracker microVM, so
 any difference comes from the workload. The FaaS workload is \NumFn{}
 benchmark functions. The agent workload is a
@@ -91,11 +92,13 @@ fails commands or wastes memory.
 \SvBootMs\,ms for a function.
 \textbf{P5 breaks.} The sandbox waits for the model
 \TbWaitShare--\HmWaitShare\% of a session, but freeing it means saving its
-memory, which takes \SnapSave\,s. In addition, up to three parties run a
+memory, which takes \SnapSave\,s.
+\hl{I can see the problem, and this is solved by durable functions -- here I mean the problem is keeping the state between invocations. Also, FaaS is by invocation, so any person that will read this will be shocked by such sentece: wait for the model 81-91\% of a session, FaaS is a good fit! BTW I don't know I understand this correctly -- so, do you mean the session is invoking an LLM? It shouldn't be it should be the harness that does that?} \hl{BOTTOM LINE: I don't understand this clearly -- if an architecture let you wait without paying that is what you want? }
+In addition, up to three parties run a
 session, and only the harness knows whether the session goes on.
 
 The FaaS contract is therefore a misfit for agents that act through a shell,
-although the FaaS sandbox is not. This explains why agent platforms keep one
+although the FaaS sandbox is not. This confirms what recent agent platforms chose to do: keep one
 sandbox per \emph{session} rather than per call. This paper makes three
 contributions. First, we survey \NumSurvey{} serverless and agent systems and
 find that they share their isolation technologies but not their lifecycles

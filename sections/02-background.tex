@@ -8,35 +8,25 @@
 
 FaaS runs stateless functions on demand. The path of a call shows where each
 property of the contract applies (\cref{fig:anatomy}a). A client sends a
-request~\step{1}, which is one short and independent call (P1). The
+request~\step{1}, which is one (relatively) short and independent call (P1). The
 provider's front end places the request into a sandbox~\step{2}, such as a
 microVM. The sandbox runs the function~\step{3}, either warm or after a cold
 start (P4). The function keeps its state in external storage~\step{4} (P2),
 and the client gets the reply~\step{5}. The provider bills the call's
-configured memory for its duration (P3). After the call, the provider keeps
-the sandbox warm for a fixed or learned time, which is the keep-alive timer
+configured memory/CPU for its duration (P3). After the call, the provider keeps
+the sandbox warm for a fixed or a learned time, which is the keep-alive timer
 (P5)~\cite{shahrad2020serverless}.
 
-An agent can use FaaS in three ways. First, the whole agent can run in one
-function, which stops at the provider's time limit~\cite{aws2026quotas}.
-Second, each tool call can run as its own function, as AgentX runs its
-tools~\cite{tokal2025agentx}. Its outputs and changed files must then pass
-through external storage. Third, durable functions can chain the agent's
-steps. They checkpoint each step's result~\cite{aws2026durable}, but each step
-still runs as a regular function. Agent platforms instead give each session
-one sandbox for its whole life~\cite{aws2026agentcore,e2b2026infra}.
-\Cref{sec:char} tests the second way against this one.
-
 %% ------------------------------------------------------------------
-\vspace{-2mm}
+%\vspace{-2mm}
 \subsection{Agentic AI}
 \label{sec:bg-agentic}
 
-\paragraph{Coding agents and their sandboxes.} The agents that we study act
-through a shell (\cref{fig:anatomy}b). A tool call can run any program and
-change any file. These agents therefore need a full OS sandbox, and they are
-the scope of this paper. In
-mini-SWE-agent~\cite{miniswe2026docs}, the harness sends the conversation to
+\paragraph{Agents and their sandboxes.} This paper focuses on coding agents, which act
+through a shell (\cref{fig:anatomy}b). \hl{honestly, it is unclear to me what acting through a shell means, but you know better than me ...}
+A tool call may run any program and
+change any file. These agents therefore need a full OS sandbox.
+In mini-SWE-agent~\cite{miniswe2026docs}, the harness sends the conversation to
 the model server~\step{1}, which returns the next command~\step{2}. The
 harness sends the command to a sandbox~\step{3}, which runs it against the
 task's files~\step{4}. The harness then appends the command's output to the
@@ -47,7 +37,7 @@ Each pass of the loop is a \emph{step}, and it runs one tool call.
 another provider runs for hosted APIs. Each step re-sends the whole
 conversation, so the provider caches the prefix that it already processed.
 A cached prefix has a time-to-live (TTL) of 5 minutes by default on
-Anthropic's API~\cite{anthropic2026caching}.
+Anthropic's API~\cite{anthropic2026caching}. \hl{is this relevant here? maybe only the first sentences? This can even be confusing? so far you talk about time to leave of a sandbox and here you talk about cached content?! It is ok to say that the model serving runs somewhere else}
 
 \begin{table*}[t]\centering\scriptsize
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.9}
@@ -56,3 +46,18 @@ Sources for every row are in our repository, \url{https://github.com/bitaasudeh/
 \caption{Isolation that serverless and agent systems report using. Bold technologies appear on both sides.}
 \label{tab:practice}
 \end{table*}
+
+
+\subsection{FaaS and Agentic AI}
+\label{sec:bg-faas-agentic}
+%%AB: this should be after the Agentic AI, otherwise the reader has no background
+
+An agent can use FaaS in three ways. First, the whole agent \hl{what it a WHOLE AGENT? } can run in one
+function, which stops at the provider's time limit~\cite{aws2026quotas}.
+Second, each tool call can run as its own function, as AgentX runs its
+tools~\cite{tokal2025agentx}. Its outputs and changed files must then pass
+through external storage. Third, durable functions can chain the agent's
+steps. They checkpoint each step's result~\cite{aws2026durable}, but each step
+still runs as a regular function. Agent platforms instead give each session
+one sandbox for its whole life~\cite{aws2026agentcore,e2b2026infra}.
+\Cref{sec:char} tests the last twos.

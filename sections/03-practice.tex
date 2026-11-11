@@ -2,12 +2,12 @@
 \section{One Sandbox, Two Lifecycles}
 \label{sec:practice}
 
-Before we measure, we check what both sides run on today.
+Before we measure, we check what FaaS and Agentic run on today.
 \Cref{tab:practice} lists the isolation that \NumSurvey{} serverless and agent
 systems report in their papers and documentation, grouped by the boundary
 between tenants. The technologies are the same on both sides, in products and
 in research. Only the extremes differ. In-process isolation, such as V8
-isolates and WebAssembly, serves functions and only one agent framework. The
+isolates and WebAssembly, serves functions and only one agent framework. \hl{I don't understand the next sentences}The
 OS-level sandboxes on a developer's machine serve only agents. Sharing a
 sandbox technology across workloads is not new. Virtualization also hosts
 network functions that are deployed on demand~\cite{khater2024nfv}.

@@ -2,14 +2,14 @@
 \section{Limitations}
 \label{sec:discussion}
 
-We tested only agents that run shell commands. Agents that only call web
+We tested only agents that run shell commands. \hl{the two sentences are uncorrelated, MUST REWRITING!} Agents that only call web
 services change no files, so our results on state and memory do not apply to
 them. The live sessions use one model at one provider, so their waits include
 the provider's network. The published
 sessions of three other models support only the command-level results. The
-provider's safety filter ended \TbFilterStopped{} of our \TbRan{}
+provider's \hl{WHAT? safety filter} ended \TbFilterStopped{} of our \TbRan{}
 Terminal-Bench sessions in session sandboxes. It left \TbNeverGraded{} tasks
-ungraded, including all cryptanalysis, DNA and protein tasks. The tasks that
+ungraded, including all cryptanalysis, DNA and protein tasks.\hl{???????????} The tasks that
 we compare are therefore not a random sample, and some of them rest on one
 session per policy. Finally, a replay shows where a command first breaks, but
 not what the agent would do next.

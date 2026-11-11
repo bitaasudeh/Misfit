@@ -28,6 +28,7 @@ and vSwarm~\cite{kim2019functionbench,vswarm2026github}. Their code is
 unchanged, but storage calls go to local files and each function
 sits behind an HTTP handler. Each function boots cold \NumSvColdPer{} times,
 serves \NumSvWarmPer{} warm calls and is restored once from a snapshot.
+\hl{WHY IS THIS NECESSARY? WHAT NEW DID YOU LEARN HERE??? WE MUST justify why this is necessary, probably only to give a comparative characterization vs agentic, this is the only point}
 
 \paragraph{Agent workload.} \emph{Live sessions} run
 mini-SWE-agent 2.4.6~\cite{miniswe2026docs} with \HmName{} through its hosted
@@ -97,15 +98,14 @@ session sandbox (b).}
 \end{figure}
 
 \insight{1 (P1)}{A tool call is one step of a dependent loop. The steps are
-short, but only the session is independent, and a session can outlast a
-function's time limit.}
+short, but only the session is independent\hl{independent of what?}, and a session can outlast a function's time limit.}
 
 \vspace{-2mm}
 \subsection{Agent state is the whole sandbox (P2)}
 \label{sec:state}
 
 P2 lets the provider run each call in a new sandbox. For agents, this is the
-property that matters most (\cref{fig:state}a). With nothing kept and the environment active,
+property that matters most (\cref{fig:state}a). With no state kept and the environment active\hl{REWRITE},
 \HmOkNone{} of \HmOkNoneOf{} SWE-bench sessions solve their task, against all
 \HmOkSessPrep{} sessions in a session sandbox. The agent must redo its edits
 inside every command, and \HmNoneLimit{} sessions use up the
@@ -117,7 +117,7 @@ commands.
 
 Keeping the directory is enough when the work stays in it. The agent then
 solves \HmOkWs{} of \HmOkWsOf{} SWE-bench sessions, against \HmOkSess{} of
-\HmOkSessOf{} in a session sandbox. It pays \HmWsOverheadMs\,ms per command to
+\HmOkSessOf{} in a session sandbox\hl{maybe say in its own sandbox? I don't understand}. It pays \HmWsOverheadMs\,ms per command to
 boot, restore and save. Keeping the directory is not enough once the agent
 changes the system. Of the published sessions, \InstSess{} of \NumPubSess{}
 install a package. After the install, \WsPostInstRate\% of their commands
@@ -211,7 +211,8 @@ There is also no single owner. Up to three parties run a session, and each
 has its own timer (\cref{fig:anatomy}b). The model provider drops the cached
 prefix after its TTL (\cref{sec:bg-agentic}). The harness ends the session.
 The sandbox service stops a sandbox after a
-timeout~\cite{aws2026agentcore,e2b2026infra}. The harness is kept separate
+timeout~\cite{aws2026agentcore,e2b2026infra}. \hl{COMING TO THIS POINT I NEVER READ ANY PART OF THE TEXT THAT IS DISCUSSING HOW TO ARCHITECT THE AGENTIC AI ... only in background we have a discussion in which we talk only about toool calls -- nothing else! YOU MUST BE MORE EXPLICIT WITH THE ARCHITECTURE and the question you want to ask! I think the questions is now: can every piece of an AGENT be embedded into FaaS? this is even more interesting to answer ... again ARCHITECTURE should be clear since the beginning of the paper}
+The harness is kept separate
 because it holds the user's credentials, while the sandbox runs untrusted
 commands. Only the harness then
 knows whether the model is thinking or the user has left, and it
