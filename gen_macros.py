@@ -149,6 +149,7 @@ M.update(HmName=D.HOSTED_NAME, HmSess=r(HM["sessions"]), HmTasks=r(HM["tasks"]),
          HmReplyUnderMin=pct(HM["replies_under_min"]), HmReplyUnderSave=pct(HM["replies_under_save"], 0),
          HmSaveResume=r(HM["save_resume_s"], 1),
          HmBootMs=ms(HM["vm_boot_s"]["p50"]), HmExecMs=ms(HM["exec_s"]["p50"]),
+         HmHarnessMs=ms(HM["harness_s"]["p50"], 1),          # the harness's own time per step, without model and command
          HmIdleMB=r(HM["guest_idle_mb"]["p50"] * MB), HmHostPeakMB=r(HM["vmm_peak_mb"]["p50"] * MB),
          HmHostEndMB=r(HM["vmm_end_mb"]["p50"] * MB), HmInstSess=r(HM["installs"]),
          HmFilteredReplies=r(HM["filtered_replies"]), HmFilterStopped=r(HM["filter_stopped"]))

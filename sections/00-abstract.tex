@@ -1,22 +1,23 @@
 AI agents run model-written commands in the sandboxes that were built for
-serverless functions, and the \NumSurvey{} systems that we survey isolate
-both with the same microVMs and containers. It is disputed whether agents
-also fit the serverless model. One proposal treats agentic workflows as serverless
-applications, while agent platforms keep one sandbox per session. We measure
-it. We state the Function-as-a-Service (FaaS) contract as five properties and
-test each one on live and published sessions of frontier models on SWE-bench
-Verified and Terminal-Bench, in the Firecracker microVM that also runs
-\NumFn{} functions. The sandbox fits, because it boots in about the same time
-and most tool calls are as short as function calls. The contract does not fit,
-because of state. With a new sandbox for every command, an agent solves
-\HmOkNone{} of \HmOkNoneOf{} SWE-bench tasks instead of all \HmTasks. Keeping
-the working directory repairs code edits, but the agent loses \TbLostWs{} of
-the \TbLadderBase{} Terminal-Bench tasks that it solves with one sandbox per
-session. Keeping the whole disk still loses \TbLostDisk{} tasks, and
-\TbLostDiskProcs{} of them leave a server running. A session's sandbox,
-however, waits for the model \TbWaitShare--\HmWaitShare\% of the time, and
-freeing it means saving its memory, which takes \SnapSave\,s. These results
-explain why agent platforms manage sessions and not calls. They also show
-what sessions leave open, namely memory sized per command and idle time
-reclaimed without losing state. We propose that the OS manage the session
-through three mechanisms, and we measure their costs.
+serverless functions. The \NumSurveyAg{} agent systems that we survey use the
+same microVMs and containers as \NumSurveySv{} serverless systems. It is
+disputed whether an agent's tool calls should also run as functions. One
+proposal treats agentic workflows as serverless applications, while agent
+platforms keep one sandbox per session. We measure it. We state the
+Function-as-a-Service (FaaS) contract as five properties and test each one on
+live and published sessions of frontier models on SWE-bench Verified and
+Terminal-Bench, with \NumFn{} functions in the same Firecracker microVM as a
+reference. The sandbox is not the obstacle, because it boots in about the same
+time and most tool calls are as short as function calls. The contract is the
+obstacle, because of state. With a new sandbox for every command, an agent
+solves \HmOkNone{} of \HmOkNoneOf{} SWE-bench tasks instead of all \HmTasks.
+Keeping the working directory repairs code edits, but the agent loses
+\TbLostWs{} of the \TbLadderBase{} Terminal-Bench tasks that it solves with
+one sandbox per session. Keeping the whole disk still loses \TbLostDisk{}
+tasks, and \TbLostDiskProcs{} of them leave a server running. A session's
+sandbox, however, is idle for \TbWaitShare--\HmWaitShare\% of the session
+while the model replies, and freeing it means saving its memory, which takes
+\SnapSave\,s. These results explain why agent platforms manage sessions and
+not calls. Sessions leave open how to size memory per command and how to
+reclaim idle time without losing state. We propose three mechanisms and
+measure their costs.

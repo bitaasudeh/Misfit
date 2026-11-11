@@ -17,6 +17,7 @@ entry, and shortens each one so the reference list fits one column:
     ("17th USENIX Symposium on ... (NSDI 20)" becomes "NSDI"; the entry's year stays), or by its name in VENUE;
   - drops "Proceedings of the " at the start of a booktitle that has no acronym;
   - shortens the institutions in INSTITUTION, whose report number already names the department.
+  - abbreviates the journal names in JOURNAL.
 The two source files are not changed. main.tex reads camera.bib; to go back, use \\bibliography{references,survey}.
 Standard library only.
 """
@@ -30,6 +31,7 @@ TITLE = {"aws2026agentcore": "Use Isolated Sessions for Agents ({Amazon Bedrock 
          "miniswe2026docs": "mini-{SWE}-agent Documentation"}
 VENUE = {"kim2019functionbench": "IEEE CLOUD"}          # "CLOUD" alone would not name the conference
 INSTITUTION = {"jonas2019cloud": "UC Berkeley"}
+JOURNAL = {"ACM SIGOPS Operating Systems Review": "ACM SIGOPS Oper. Syst. Rev."}     # ISO 4 abbreviation
 ACCESSED = re.compile(r"\.?\s*Accessed \d{4}-\d{2}-\d{2}\.?")
 
 
@@ -103,6 +105,9 @@ def shorten(entry):
             continue
         if f == "booktitle":
             l = re.sub(r"=\s*\{Proceedings of the ", "= {", acronym(l, key))
+        if f == "journal":
+            for full, short in JOURNAL.items():
+                l = l.replace("{" + full + "}", "{" + short + "}")
         if f == "institution" and key in INSTITUTION:
             l = re.sub(r"=\s*\{.*\}", "= {" + INSTITUTION[key] + "}", l)
         if f == "title" and key in TITLE:

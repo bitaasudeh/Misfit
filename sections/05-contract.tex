@@ -2,11 +2,12 @@
 \section{Proposed Solution}
 \label{sec:contract}\label{sec:potential}
 
-One sandbox per session is what our session policy and agent
-platforms provide. \hl{can you highlight how your work is newer than existing works??? where is the catch?} It lifts P1 and P2, because a session may run long and its
+Agent platforms, like our session policy, give each session one sandbox.
+This lifts P1 and P2, because a session may run long and its
 state stays. It gives up what P3 and P5 gave the provider. The sandbox must
-fit the largest command of its session, and it cannot be discarded while the
-model thinks.
+fit its session's largest command, and it cannot be discarded while the
+model thinks. No mechanism below is new. We add the measured cost of each gap
+and the signal that is missing today, the session's phase.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/gaps.pdf}
@@ -14,27 +15,29 @@ model thinks.
 \label{fig:gaps}
 \end{figure}
 
-\paragraph{Why today's fixes fall short.} Agent platforms can suspend a
-sandbox~\cite{e2b2026infra,aws2026lambdamicrovms}, but a sandbox service that
-is separate from the harness cannot tell a thinking model from a user who has
-left.\hl{so what? what is the catch here?} No layer manages the whole session.
+\runin{Why today's fixes fall short.} Agent platforms can suspend a
+sandbox~\cite{e2b2026infra,aws2026lambdamicrovms}. However, a sandbox service
+that is separate from the harness cannot tell a thinking model from a user
+who has left, so it must use a timeout. A short one pays \HmSaveResume\,s to
+suspend during a reply of \HmReply\,s, and a long one holds \HmHostEndMB\,MB
+through every wait.
 
-\paragraph{The session as the unit.} We propose that the OS manage an
-\emph{agent session} as it manages a process. Our earlier work makes the
-same case for the memory of model training and
-serving~\cite{noohi2025rmai,noohi2026ntsm,noohi2026solution}. A session is one object that
-bundles the sandbox and its place in the harness's loop. By the OS we mean
-the host kernel, the virtual machine monitor and the sandbox service. The
-session object lives with the sandbox service, and the harness reports the
-session's phase to it, as agents do to the workflow manager that Dougherty et
-al.\ sketch~\cite{dougherty2026agentic}. The session, and not the call, is then scheduled, sized, versioned and torn
-down through three mechanisms. Each mechanism exists in some form today. The
-session lets one layer apply them at the right moment. We built M1 and
+\runin{The session as the unit.} We propose that the sandbox service
+manage an \emph{agent session} as an OS manages a process. A session is one
+object that bundles the sandbox and its place in the harness's loop. The
+harness reports the session's phase to the sandbox service, as agents do to
+the workflow manager that Dougherty et
+al.\ sketch~\cite{dougherty2026agentic}. The service then schedules, sizes,
+versions and tears down the session, and not the call, through three
+mechanisms. They rest on primitives of the host kernel and the virtual
+machine monitor (VMM), like those that our earlier work builds for the memory
+of model training and
+serving~\cite{noohi2025rmai,noohi2026ntsm,noohi2026solution}. We built M1 and
 measured the costs that motivate M2 and M3 (\cref{fig:gaps}).
 
-\emph{M1, versioned state (P2).} A session sandbox keeps the state only while
-it runs. M1 takes a copy-on-write snapshot of the session's memory and disk
-after each command. The whole environment, with its running processes
+\emph{M1, versioned state (P2).} A session's sandbox keeps the state only
+while it runs. M1 takes a copy-on-write snapshot of the session's memory and
+disk after each command. The whole environment, with its running processes
 (\cref{sec:state}), then outlives the sandbox. The session can also return to
 an earlier command to retry a step or to try another path, as DeltaBox
 does~\cite{dong2026deltabox}. We built M1 with Firecracker diff snapshots and
@@ -43,13 +46,13 @@ published sessions with it. At the median, a version took \MOneVersionMs\,ms
 after each command and wrote \MOneDiffMB\,MB. Returning to the middle command
 of a session took \MOneRestoreMs\,ms from a full snapshot, against
 \MOneRerunS\,s to re-run its commands in a fresh microVM
-(\cref{fig:gaps}a). The next command reproduced
-in all \MOneRestoreOk{} sessions.
+(\cref{fig:gaps}a). The next command reproduced in all \MOneRestoreOk{}
+sessions.
 
-\emph{M2, elastic memory (P3).} M2 gives each session a memory envelope. \hl{WHAT DOES THIS MEAN? The
-envelope has a floor between commands.} It grows for a command that needs
-more, through memory ballooning, hot-plug or a cgroup limit, and it shrinks
-afterwards. On SWE-bench, a fixed size that fails no command is
+\emph{M2, elastic memory (P3).} M2 sizes the sandbox's memory per command.
+Between commands, the sandbox keeps a small base size. It grows for a command
+that needs more, through memory ballooning, hot-plug or a cgroup limit, and
+it shrinks afterwards. On SWE-bench, a fixed size that fails no command is
 \CapDMB\,MB, which is \HmSafeOverIdle$\times$ the memory that the guest holds
 between commands. On Terminal-Bench, \TbCapDFail{} sessions fail even with
 this size (\cref{sec:memory}, \cref{fig:gaps}b).
@@ -59,7 +62,8 @@ timeout with a decision that knows the session's phase. The phase says
 whether the session waits for the model, runs a command or waits for the
 user. M3 snapshots the sandbox once a wait has lasted an idle period that the
 sandbox service sets, and it restores the sandbox when the next command
-arrives. A full save and resume takes \HmSaveResume\,s,\hl{FOR WHAT SPECIFICALLY? IT DEPENDS ON THE VM SIZE, right?} which is about as
-long as a median reply of \HmReply\,s (\cref{sec:owners}, \cref{fig:gaps}a).
-Suspension therefore pays in the waits that the phase marks as long, such as
-a turn that waits for the user.
+arrives. A full snapshot and resume of our \SnapMemGB\,GB microVM takes
+\HmSaveResume\,s and grows with the guest's memory. This is about as long as
+a median reply of \HmReply\,s (\cref{sec:owners}, \cref{fig:gaps}a).
+Suspension therefore pays in waits that the phase marks as long, such as a
+wait for the user.

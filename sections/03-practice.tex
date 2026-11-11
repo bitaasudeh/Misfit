@@ -2,15 +2,16 @@
 \section{One Sandbox, Two Lifecycles}
 \label{sec:practice}
 
-Before we measure, we check what FaaS and Agentic run on today.
-\Cref{tab:practice} lists the isolation that \NumSurvey{} serverless and agent
-systems report in their papers and documentation, grouped by the boundary
-between tenants. The technologies are the same on both sides, in products and
-in research. Only the extremes differ. In-process isolation, such as V8
-isolates and WebAssembly, serves functions and only one agent framework. \hl{I don't understand the next sentences}The
-OS-level sandboxes on a developer's machine serve only agents. Sharing a
-sandbox technology across workloads is not new. Virtualization also hosts
-network functions that are deployed on demand~\cite{khater2024nfv}.
+Before we measure, we check what FaaS and agent platforms run on today.
+\Cref{tab:practice} lists the isolation that \NumSurveyAg{} agent systems and
+\NumSurveySv{} serverless systems report in their papers and documentation.
+The technologies are the same on
+both sides, in products and in research. This is no surprise, since virtual
+machines serve many workloads, including network
+functions~\cite{khater2024nfv}. Only the extremes differ. In-process
+isolation, such as V8 isolates, serves almost only functions. The operating
+system's own sandboxing on a developer's machine, such as Seatbelt, serves
+only agents.
 
 What differs is the lifecycle around the sandbox. A Lambda function runs for
 at most 15 minutes with one memory size between 128\,MB and
@@ -18,6 +19,5 @@ at most 15 minutes with one memory size between 128\,MB and
 AgentCore by default stops a session after 15 idle minutes or after 8
 hours~\cite{aws2026agentcore}. Lambda MicroVMs suspend a session with its
 memory and disk~\cite{aws2026lambdamicrovms}, and E2B pauses and resumes
-it~\cite{e2b2026infra}. Practice has therefore already left the FaaS contract
-and kept only its sandbox. \Cref{sec:char} measures why agents need the
-session, and \cref{sec:contract} discusses what the session leaves open.
+it~\cite{e2b2026infra}. Practice has thus left the FaaS contract
+and kept only its sandbox. \Cref{sec:char} measures why.

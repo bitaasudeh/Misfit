@@ -7,57 +7,59 @@
 \label{sec:bg-serverless}
 
 FaaS runs stateless functions on demand. The path of a call shows where each
-property of the contract applies (\cref{fig:anatomy}a). A client sends a
-request~\step{1}, which is one (relatively) short and independent call (P1). The
+property applies (\cref{fig:anatomy}a). A client sends a
+request~\step{1}, which is one short and independent call (P1). The
 provider's front end places the request into a sandbox~\step{2}, such as a
 microVM. The sandbox runs the function~\step{3}, either warm or after a cold
 start (P4). The function keeps its state in external storage~\step{4} (P2),
-and the client gets the reply~\step{5}. The provider bills the call's
-configured memory/CPU for its duration (P3). After the call, the provider keeps
-the sandbox warm for a fixed or a learned time, which is the keep-alive timer
-(P5)~\cite{shahrad2020serverless}.
+and the client gets the reply~\step{5}. The provider bills the configured
+memory and CPU for the call's duration (P3). After the call, the provider
+keeps the sandbox warm for a fixed or a learned time, which is the keep-alive
+timer, and then discards it (P5)~\cite{shahrad2020serverless}.
 
 %% ------------------------------------------------------------------
-%\vspace{-2mm}
+\vspace{-2mm}
 \subsection{Agentic AI}
 \label{sec:bg-agentic}
 
-\paragraph{Agents and their sandboxes.} This paper focuses on coding agents, which act
-through a shell (\cref{fig:anatomy}b). \hl{honestly, it is unclear to me what acting through a shell means, but you know better than me ...}
-A tool call may run any program and
-change any file. These agents therefore need a full OS sandbox.
-In mini-SWE-agent~\cite{miniswe2026docs}, the harness sends the conversation to
+This paper focuses on coding agents that act through a shell
+(\cref{fig:anatomy}b). That is, each tool call is one shell command, which
+may run any program and change any file in its sandbox. These agents
+therefore need a full OS sandbox. In
+mini-SWE-agent~\cite{miniswe2026docs}, the harness sends the conversation to
 the model server~\step{1}, which returns the next command~\step{2}. The
 harness sends the command to a sandbox~\step{3}, which runs it against the
 task's files~\step{4}. The harness then appends the command's output to the
 conversation~\step{5}. One run of this loop on one task is a \emph{session}.
-Each pass of the loop is a \emph{step}, and it runs one tool call.
-
-\paragraph{Model serving.} The model runs on a separate server, which
-another provider runs for hosted APIs. Each step re-sends the whole
-conversation, so the provider caches the prefix that it already processed.
-A cached prefix has a time-to-live (TTL) of 5 minutes by default on
-Anthropic's API~\cite{anthropic2026caching}. \hl{is this relevant here? maybe only the first sentences? This can even be confusing? so far you talk about time to leave of a sandbox and here you talk about cached content?! It is ok to say that the model serving runs somewhere else}
+Each pass of the loop is a \emph{step}, and it runs one tool call. The model
+runs on a separate server, which another provider runs for hosted APIs. The
+sandbox can belong to a third party, a \emph{sandbox service}.
 
 \begin{table*}[t]\centering\scriptsize
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.9}
-\input{tables/practice}\par\vspace{2pt}
-Sources for every row are in our repository, \url{https://github.com/bitaasudeh/misfit}.\par
-\caption{Isolation that serverless and agent systems report using. Bold technologies appear on both sides.}
+\input{tables/practice}
+\caption{Isolation reported by agent and serverless systems. Bold technologies appear on both sides (sources in our repository).}
 \label{tab:practice}
 \end{table*}
 
-
+%% ------------------------------------------------------------------
+\vspace{-2mm}
 \subsection{FaaS and Agentic AI}
 \label{sec:bg-faas-agentic}
-%%AB: this should be after the Agentic AI, otherwise the reader has no background
 
-An agent can use FaaS in three ways. First, the whole agent \hl{what it a WHOLE AGENT? } can run in one
-function, which stops at the provider's time limit~\cite{aws2026quotas}.
-Second, each tool call can run as its own function, as AgentX runs its
-tools~\cite{tokal2025agentx}. Its outputs and changed files must then pass
-through external storage. Third, durable functions can chain the agent's
-steps. They checkpoint each step's result~\cite{aws2026durable}, but each step
-still runs as a regular function. Agent platforms instead give each session
-one sandbox for its whole life~\cite{aws2026agentcore,e2b2026infra}.
-\Cref{sec:char} tests the last twos.
+An agent has three parts, and each could run as a function. The model
+already runs as a shared service. The harness computes for only
+\HmHarnessMs\,ms per step in our SWE-bench sessions (\cref{fig:char}a) and
+keeps only the conversation. It can therefore run as a durable function,
+which checkpoints each step's result and is not billed while it
+waits~\cite{aws2026durable}. The open part is the sandbox of the tool calls,
+which can use FaaS in three ways. First, the harness and its commands can run
+in one function, which stops at the provider's time
+limit~\cite{aws2026quotas}. Second, each tool call can run as its own
+function, as AgentX runs its tools~\cite{tokal2025agentx}. Its outputs and
+changed files must then pass through external storage. Third, each tool call
+can be one step of a durable function, which guarantees the data that the
+step returns but not the files and processes that it leaves in the sandbox.
+Agent platforms instead give each session one sandbox for its whole
+life~\cite{aws2026agentcore,e2b2026infra}. \Cref{sec:char} tests one function
+per tool call against this.

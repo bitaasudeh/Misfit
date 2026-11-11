@@ -13,46 +13,39 @@ We describe our setup and then test the five properties.
 \subsection{Methodology}
 \label{sec:method}
 
-\paragraph{Host.} One host with two AMD EPYC 9255 processors, 512\,GB of DDR5
+\runin{Host.} One host with two AMD EPYC 9255 processors, 512\,GB of
 DRAM and Linux 6.8 runs every workload. Each workload runs in a Firecracker
 v1.16.1 microVM with two vCPUs, 4.3\,GB of memory, a Linux 6.1.141 guest
-kernel and a disk that we build from the workload's Docker image. Both
-workloads therefore face the same sources of virtualization overhead, such
-as nested address translation~\cite{noohi2026sagepte}. A guest
+kernel and a disk built from the workload's Docker image. Both
+workloads thus share its virtualization overhead, such as nested address
+translation~\cite{noohi2026sagepte}. A guest
 daemon runs each command in a fresh control group (cgroup) and
 reports its run time and its memory peak, which counts the page cache. The
 harness runs on the host, outside the microVM (\cref{fig:anatomy}b).
 
-\paragraph{FaaS workload.} We run \NumFn{} Python functions from FunctionBench
-and vSwarm~\cite{kim2019functionbench,vswarm2026github}. Their code is
-unchanged, but storage calls go to local files and each function
-sits behind an HTTP handler. Each function boots cold \NumSvColdPer{} times,
-serves \NumSvWarmPer{} warm calls and is restored once from a snapshot.
-\hl{WHY IS THIS NECESSARY? WHAT NEW DID YOU LEARN HERE??? WE MUST justify why this is necessary, probably only to give a comparative characterization vs agentic, this is the only point}
-
-\paragraph{Agent workload.} \emph{Live sessions} run
+\runin{Agent workload.} \emph{Live sessions} run
 mini-SWE-agent 2.4.6~\cite{miniswe2026docs} with \HmName{} through its hosted
 API on two benchmarks. Each benchmark's own tests decide whether a session
 solved its task. SWE-bench Verified~\cite{openai2024swebenchverified} asks
 for a patch to a repository. We use \HmTasks{} tasks from \NumRepos{}
 repositories in two environments, with the task's Python environment active
-or, as in the published traces below, not active.
+or, as in the published traces, not active.
 Terminal-Bench~2.0~\cite{merrill2026terminalbench} asks for work beyond
 editing code, such as building software, configuring servers and training
 models. We use the \TbTasks{} of its \TbAll{} tasks that fit our microVM.
 Each task has the benchmark's time limit of 10 to 60 minutes, and we stop a
-single command after 15 minutes. Under each policy below, a task runs up to
+command after 15 minutes. Under each policy below, a task runs up to
 three times per environment on SWE-bench and twice on Terminal-Bench. We set
 aside the sessions that end for reasons outside the sandbox, nearly all
-because the model provider's safety filter cut a reply. This leaves
+because the model provider's filter against misuse cut a reply. This leaves
 \NumLiveAll{} sessions. \emph{Replayed sessions} re-execute commands in order
 and without a model. We replay the live sessions and the published traces of
 Claude Sonnet~4.5, GPT-5 mini and GLM-5 on the same SWE-bench tasks
 (\NumPubSess{} sessions, \NumPubCalls{} commands).
 
-\paragraph{Policies.} A policy decides what state a command inherits from
-the commands before it. The baseline policy, \textbf{session}, runs all commands of a
-session in one microVM, its \emph{session sandbox}, as agent platforms
+\runin{Policies.} A policy decides what state a command inherits from
+the commands before it. The baseline policy, \textbf{session}, runs all
+commands of a session in one microVM, as agent platforms
 do~\cite{aws2026agentcore,e2b2026infra}. The other policies start a new
 microVM for every command, as if each tool call were its own FaaS function
 (P2), and they differ in what they keep. \textbf{Nothing} keeps no state.
@@ -61,17 +54,25 @@ serverless agent systems keep files in external
 storage~\cite{tokal2025agentx}. On SWE-bench, it leaves out the files that
 \texttt{git} ignores. \textbf{Disk} keeps the whole disk, as a function with a
 persistent volume would. The agent runs live under each policy and is not
-told which one. We run the nothing policy only on SWE-bench and the disk
-policy only on Terminal-Bench. We also replay sessions under a policy. A replayed command is
+told which one. We run the nothing policy only on SWE-bench with the
+environment active, and the disk policy only on Terminal-Bench. We also
+replay sessions under a policy. A replayed command is
 \emph{broken} when its exit code differs from the live run's, or when fewer
 than 90\% of its output characters match the live output after we mask
-digits. We count only commands that a replay in a session sandbox reproduces.
-For P3, the \textbf{memory limit} policy replays a session in a session
-sandbox with every command under one limit between \CapAMB{} and
+digits. We count only commands that a replay under the session policy
+reproduces. For P3, the \textbf{memory limit} policy replays a session in one
+microVM with every command under one limit between \CapAMB{} and
 \TbCapEMB\,MB. These are Lambda's sizes of 128 to 2,048 binary megabytes. A
 command fails when
 the kernel's out-of-memory (OOM) killer kills one of its processes, or when
 it no longer finishes because it lacks the memory that it used live.
+
+\runin{Reference workload.} Functions only give the agent numbers a
+reference from the same microVM. We run \NumFn{} Python functions from FunctionBench
+and vSwarm~\cite{kim2019functionbench,vswarm2026github}, unchanged except
+that storage calls go to local files and each sits behind an HTTP
+handler. Each function boots cold \NumSvColdPer{} times,
+serves \NumSvWarmPer{} warm calls and resumes once from a snapshot.
 
 \vspace{-2mm}
 \subsection{A tool call is one step of a dependent loop (P1)}
@@ -80,10 +81,9 @@ it no longer finishes because it lacks the memory that it used live.
 P1 asks for calls that are short and independent. Tool calls are short. The
 median command runs for \HmExecMs\,ms on SWE-bench and \TbExecMs\,ms on
 Terminal-Bench, against \SvExecMs\,ms for a warm function (\cref{fig:char}a
-and b). However, tool calls are not independent. A function call ends when it
-returns. A tool call is one of \TbCmds{} to \HmCmds{} steps at the median,
-and each step builds on what the earlier steps left in the sandbox. The
-independent unit is the session, and a session is not short. SWE-bench
+and b). However, tool calls are not independent. A tool call is one of \TbCmds{} to \HmCmds{} steps at the median,
+and each step builds on what the earlier steps left in the sandbox. Only
+the whole session relies on no earlier call, and a session is not short. SWE-bench
 sessions end within \HmSessMaxMin{} minutes. In contrast, \TbSessOverLimit{}
 of the \TbSess{} Terminal-Bench sessions outlast the 15 minutes that Lambda
 allows a function, and the longest one lasts \TbSessMaxMin{} minutes. Even
@@ -92,39 +92,39 @@ still running when we stopped them after 15 minutes.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/state.pdf}
-\caption{Tasks solved under each policy (a) and what sessions leave in a
-session sandbox (b).}
+\caption{Tasks solved under each policy (a) and what sessions leave in
+their sandbox (b).}
 \label{fig:state}
 \end{figure}
 
-\insight{1 (P1)}{A tool call is one step of a dependent loop. The steps are
-short, but only the session is independent\hl{independent of what?}, and a session can outlast a function's time limit.}
+\insight{1 (P1)}{Each step is short but relies on the steps before it. Only
+the whole session relies on no earlier call, and it can outlast a function's
+time limit.}
 
 \vspace{-2mm}
 \subsection{Agent state is the whole sandbox (P2)}
 \label{sec:state}
 
 P2 lets the provider run each call in a new sandbox. For agents, this is the
-property that matters most (\cref{fig:state}a). With no state kept and the environment active\hl{REWRITE},
-\HmOkNone{} of \HmOkNoneOf{} SWE-bench sessions solve their task, against all
-\HmOkSessPrep{} sessions in a session sandbox. The agent must redo its edits
-inside every command, and \HmNoneLimit{} sessions use up the
-\HmNoneStepLimit{} steps that we allow. Replays show the same effect for
-single commands. With a new microVM for every command, \HmBrokenFresh\% of
-the commands of the \HmSess{} SWE-bench sessions from session sandboxes
-break, and so do \BrokenFreshLo--\BrokenFreshHi\% of each other model's
-commands.
+property that matters most (\cref{fig:state}a). Under the nothing policy,
+the agent solves \HmOkNone{} of \HmOkNoneOf{} SWE-bench tasks. It must redo
+its edits inside every command, and \HmNoneLimit{} sessions use up the
+\HmNoneStepLimit{} steps that we allow. With one sandbox per session, it
+solves the task in all \HmOkSessPrep{} sessions of the same environment.
+Replays show the same for single commands. With a new microVM for
+every command, \HmBrokenFresh\% of the commands of the \HmSess{} SWE-bench
+sessions with one sandbox per session break, as do
+\BrokenFreshLo--\BrokenFreshHi\% for each other model.
 
 Keeping the directory is enough when the work stays in it. The agent then
 solves \HmOkWs{} of \HmOkWsOf{} SWE-bench sessions, against \HmOkSess{} of
-\HmOkSessOf{} in a session sandbox\hl{maybe say in its own sandbox? I don't understand}. It pays \HmWsOverheadMs\,ms per command to
-boot, restore and save. Keeping the directory is not enough once the agent
+\HmOkSessOf{} with one sandbox per session. Keeping the directory is not enough once the agent
 changes the system. Of the published sessions, \InstSess{} of \NumPubSess{}
 install a package. After the install, \WsPostInstRate\% of their commands
 break although the directory is kept. On Terminal-Bench, \TbInstPct\% of the
 sessions install software (\cref{fig:state}b). We could grade
-\TbLadderTasks{} tasks under all three policies, and the agent solves
-\TbLadderBase{} of them in every session with a session sandbox. With only
+\TbLadderTasks{} tasks under all three policies, and under the session policy
+the agent solves \TbLadderBase{} of them in every session. With only
 the directory kept, it never solves \TbLostWs{} of these \TbLadderBase{}
 tasks. Where the agent still succeeds, it installs its tools again in the
 commands that need them, with \TbInstRatio$\times$ the install commands per
@@ -134,11 +134,10 @@ that this run covers stay lost.
 
 Keeping the whole disk is not enough either. The agent never solves
 \TbLostDisk{} of the \TbLadderBase{} tasks. In \TbLostDiskProcs{} of them,
-the session sandbox ends with a server running, such as a web server, a mail
-system or an emulator. The task's tests then contact this server, but with
-a new microVM for every command the server is gone. A session sandbox thus
-accumulates state of
-every kind. Of the Terminal-Bench sessions, \TbOutsidePct\% change files
+the session ends with a server running in its sandbox, such as a web server,
+a mail system or an emulator. The task's tests then contact this server, but with
+a new microVM for every command the server is gone. A session's sandbox
+thus accumulates state of every kind. Of the Terminal-Bench sessions, \TbOutsidePct\% change files
 outside their directory, up to \TbOutsideMax{} files, and \TbProcPct\% end
 with a process still running (\cref{fig:state}b).
 
@@ -189,9 +188,9 @@ one property that holds for agents.}
 \subsection{An idle sandbox and no single owner (P5)}
 \label{sec:owners}
 
-P5 gives a call one owner, the provider, who alone decides how long an idle
-sandbox stays warm. An agent's sandbox is idle most of the time, because it
-waits for the model. At the median, one reply takes \HmReply\,s on SWE-bench
+P5 lets the provider alone decide how long an idle sandbox stays warm and
+when to discard it. An agent's sandbox is idle most of the time, because the
+harness waits for the model before it sends the next command. At the median, one reply takes \HmReply\,s on SWE-bench
 and \TbReplyAll\,s on Terminal-Bench (\cref{fig:char}a). These waits add up to \HmWaitShare\% of a SWE-bench
 session and \TbWaitShare\% of a Terminal-Bench session at the median. In
 \TbBusySess{} of the \TbSess{} Terminal-Bench sessions, however, the sandbox
@@ -199,20 +198,18 @@ computes for more than half of the time. An idle agent sandbox cannot be
 discarded as a function's sandbox can, because it holds the session
 (\cref{sec:state}). Freeing it means saving its memory. Saving the memory of
 a \SnapMemGB\,GB function microVM, which is the size of our agent sandboxes,
-took \SnapSave\,s at the median. Resuming from the snapshot file took
-\SnapRestoreMs\,ms while the file was still in the host's page cache. A save
-and a resume together take longer than \HmReplyUnderSave\% of the model's
-SWE-bench replies.
-If the sandbox is left running, it holds its memory through every wait. When
-a SWE-bench session ends, its microVM still occupies the \HmHostEndMB\,MB of
-host memory of its peak (median).
+took \SnapSave\,s at the median. Resuming took \SnapRestoreMs\,ms while the
+snapshot file was still in the host's page cache. A sandbox that is left
+running holds its memory through every wait. When a SWE-bench session ends,
+its microVM still occupies the \HmHostEndMB\,MB of host memory of its peak
+(median).
 
 There is also no single owner. Up to three parties run a session, and each
-has its own timer (\cref{fig:anatomy}b). The model provider drops the cached
-prefix after its TTL (\cref{sec:bg-agentic}). The harness ends the session.
-The sandbox service stops a sandbox after a
-timeout~\cite{aws2026agentcore,e2b2026infra}. \hl{COMING TO THIS POINT I NEVER READ ANY PART OF THE TEXT THAT IS DISCUSSING HOW TO ARCHITECT THE AGENTIC AI ... only in background we have a discussion in which we talk only about toool calls -- nothing else! YOU MUST BE MORE EXPLICIT WITH THE ARCHITECTURE and the question you want to ask! I think the questions is now: can every piece of an AGENT be embedded into FaaS? this is even more interesting to answer ... again ARCHITECTURE should be clear since the beginning of the paper}
-The harness is kept separate
+has its own timer (\cref{fig:anatomy}b). The model provider caches the
+conversation and drops it after a time-to-live (TTL) of 5 minutes by default
+on Anthropic's API~\cite{anthropic2026caching}. The
+harness ends the session. The sandbox service stops a sandbox after a
+timeout~\cite{aws2026agentcore,e2b2026infra}. The harness is kept separate
 because it holds the user's credentials, while the sandbox runs untrusted
 commands. Only the harness then
 knows whether the model is thinking or the user has left, and it

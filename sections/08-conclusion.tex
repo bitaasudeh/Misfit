@@ -4,13 +4,14 @@
 
 Is serverless a misfit for agentic AI? Its sandbox is not, because agents
 boot it about as fast as functions do and most tool calls are as short as
-function calls. Its contract is a misfit. An agent's state is its
-whole sandbox, with its disk and its running processes. A new sandbox for
-every call therefore loses tasks, even when the working directory or the
-whole disk is kept. Agents need a sandbox that lives as long as the session,
-and agent platforms now provide
+function calls. Its contract is a misfit for an agent's tool calls. An
+agent's state is its whole sandbox, with its disk and its running processes,
+so a new sandbox for every call loses tasks even when the working directory
+or the whole disk is kept. Agents need a sandbox that lives as long as the
+session, and agent platforms now provide
 one~\cite{aws2026agentcore,e2b2026infra}. In return, the session gives up
-what the contract gave the provider, namely one memory size that fits every
-call and an idle sandbox that can be discarded. The OS \hl{why the OS? The OS provides primitives that can be used by the high-level SW to do ...} should therefore
-manage the agent session instead of the function. It should size memory per
-command and free the sandbox while the model thinks, without losing state.
+one memory size that fits every call and an idle sandbox that can be
+discarded. The sandbox service should
+therefore manage the agent session instead of the call. With the primitives
+of the OS and the VMM, it should size memory per command and free the sandbox
+while the model thinks, without losing state.
