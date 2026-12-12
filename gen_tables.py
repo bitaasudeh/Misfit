@@ -118,7 +118,7 @@ BOUNDARY_COL = True
 if CITE_ROWS:   # the submitted layout; widths sum to 0.916\textwidth so that, with \tabcolsep=4pt, the table fits
     W = [0.118, 0.088, 0.18, 0.115, 0.235, 0.18]          # \textwidth (0.928 overflowed by 5.3pt)
 elif BOUNDARY_COL:
-    W = [0.118, 0.088, 0.265, 0.055, 0.335, 0.055]
+    W = [0.148, 0.105, 0.25, 0.055, 0.303, 0.055]          # wide enough that no row label wraps
 else:           # one column fewer frees one pair of \tabcolsep (8pt)
     W = [0.12, None, 0.305, 0.055, 0.39, 0.055]
 cols = [w for w in W if w is not None]

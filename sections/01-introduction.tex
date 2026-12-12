@@ -1,6 +1,13 @@
 \section{Introduction}
 \label{sec:intro}
 
+%% Defined here so that it lands at the top of page 2 (a figure* goes to the next page at the earliest).
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figures/anatomy.pdf}
+\caption{Serving a FaaS function (a) and an agent tool call (b).}
+\label{fig:anatomy}
+\end{figure*}
+
 AI agents act through tools~\cite{yao2023react}. In a coding agent such as
 Claude Code, Codex or OpenHands, a large language model (LLM) writes shell
 commands. The agent's \emph{harness}, the program that drives the loop around
@@ -53,12 +60,6 @@ call, so it alone decides how long an idle sandbox stays warm and when to
 discard it~\cite{shahrad2020serverless}.
 This contract makes FaaS cheap to operate, because the provider can discard
 any idle sandbox and pack sandboxes by their declared sizes.
-
-\begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{figures/anatomy.pdf}
-\caption{Serving a FaaS function (a) and an agent tool call (b).}
-\label{fig:anatomy}
-\end{figure*}
 
 We test the execution model and take the sandbox's isolation as given. A
 frontier model, \HmName, drives a coding agent live on SWE-bench Verified and

@@ -1,0 +1,25 @@
+[1] Alexandru Agache, Marc Brooker, Andreea Florescu, et al. 2020. Firecracker: Lightweight Virtualization for Serverless Applications. In NSDI. 419–434.
+[2] Amazon Web Services. 2026. Lambda Durable Functions. https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html.
+[3] Amazon Web Services. 2026. Lambda Quotas. https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html.
+[4] Amazon Web Services. 2026. Run Isolated Sandboxes with Full Lifecycle Control: AWS Lambda Introduces MicroVMs. https://aws.amazon.com/blogs/aws/run-isolated-sandboxes-with-full-lifecycle-control-aws-lambda-introduces-microvms/.
+[5] Amazon Web Services. 2026. Use Isolated Sessions for Agents (Amazon Bedrock AgentCore). https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html.
+[6] Anthropic. 2026. Prompt caching. https://platform.claude.com/docs/en/build-with-claude/prompt-caching.
+[7] Yunpeng Dong, Jingkai He, Shiqi Liu, et al. 2026. DeltaBox: Scaling Stateful AI Agents with Millisecond-Level Sandbox Checkpoint/Rollback. arXiv:2605.22781
+[8] Ian Dougherty, Natalie Lambert, Joshua Wang, et al. 2026. Agentic Workflows are Serverless Applications, so deploy them that way! ACM SIGOPS Oper. Syst. Rev. 60, 1 (2026), 30–40. doi:10.1145/3830422.3830426
+[9] E2B. 2026. E2B Runtime. https://github.com/e2b-dev/runtime.
+[10] Joseph M. Hellerstein, Jose M. Faleiro, Joseph E. Gonzalez, et al. 2019. Serverless Computing: One Step Forward, Two Steps Back. In CIDR.
+[11] Carlos E. Jimenez, John Yang, Alexander Wettig, et al. 2024. SWE-bench: Can Language Models Resolve Real-world GitHub Issues?. In ICLR. arXiv:2310.06770
+[12] Eric Jonas, Johann Schleier-Smith, Vikram Sreekanti, et al. 2019. Cloud Programming Simplified: A Berkeley View on Serverless Computing. Technical Report UCB/EECS-2019-3. UC Berkeley.
+[13] Abbas Khater, Seyed Amirmasoud Noohi, Massoud Reza Hashemi, and Zeinab Zali. 2024. An NFV-Based Framework for Autonomous Deployment of New Protocols in SDN Networks. IEEE Access 12 (2024), 148727–148740. doi:10.1109/ACCESS.2024.3476244
+[14] Jeongchul Kim and Kyungyong Lee. 2019. FunctionBench: A Suite of Workloads for Serverless Cloud Function Service. In IEEE CLOUD. 502–504. doi:10.1109/CLOUD.2019.00091
+[15] Mike A. Merrill, Alexander Glenn Shaw, Nicholas Carlini, et al. 2026. Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces. In ICLR. arXiv:2601.11868
+[16] Amir Noohi, Bita Asoodeh, and Antonio Barbalace. 2026. Towards a Solution to the Management Scaling Paradox in Distributed LLM Inference. In EuroMLSys. 183–191. doi:10.1145/3805621.3807658
+[17] Amir Noohi, Mostafa Derispour, and Antonio Barbalace. 2025. RMAI: Rethinking Memory for AI (Inference): In-Kernel Remote Shared Memory as a Software Alternative to CXL. In EuroMLSys. 122–131. doi:10.1145/3721146.3721954
+[18] Amir Noohi, Mostafa Derispour, Saba Ebrahimi, and Antonio Barbalace. 2026. NTSM: OS-Level Memory for Scaling AI Without Boundaries. In Middleware.
+[19] Amir Noohi, Mostafa Derispour, Rodrigo C. O. Rocha, et al. 2026. SagePTE: Co-Locating Guest and Host PTEs to Accelerate Virtual Memory Translation. In MICRO.
+[20] OpenAI. 2024. Introducing SWE-bench Verified. https://openai.com/index/introducing-swe-bench-verified/.
+[21] Mohammad Shahrad, Rodrigo Fonseca, Íñigo Goiri, et al. 2020. Serverless in the Wild: Characterizing and Optimizing the Serverless Workload at a Large Cloud Provider. In USENIX ATC. 205–218.
+[22] SWE-agent team. 2026. mini-SWE-agent Documentation. https://mini-swe-agent.com/latest/.
+[23] Shiva Sai Krishna Anand Tokal, Vaibhav Jha, Anand Eswaran, et al. 2025. AgentX: Towards Orchestrating Robust Agentic Workflow Patterns with FaaS-hosted MCP Services. arXiv:2509.07595
+[24] vHive Ecosystem. 2026. vSwarm: Serverless Benchmarking Suite. https://github.com/vhive-serverless/vSwarm.
+[25] Shunyu Yao, Jeffrey Zhao, Dian Yu, et al. 2023. ReAct: Synergizing Reasoning and Acting in Language Models. In ICLR. arXiv:2210.03629

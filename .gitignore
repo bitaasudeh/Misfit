@@ -27,3 +27,7 @@ study/traces/*.anon.d01.csv
 # ...but the experiment logs are data, so keep them despite *.log above
 !study/logs/**
 !study/pip-vllm.log
+
+# The HotCRP bundle keeps its .aux and .bbl (HotCRP asks for them)
+!hotcrp/main.aux
+!hotcrp/main.bbl

@@ -1,0 +1,240 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{25}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Agache et~al\mbox{.}(2020)]%
+        {agache2020firecracker}
+\bibfield{author}{\bibinfo{person}{Alexandru Agache}, \bibinfo{person}{Marc Brooker}, \bibinfo{person}{Andreea Florescu}, {et~al\mbox{.}}} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Firecracker: Lightweight Virtualization for Serverless Applications}. In \bibinfo{booktitle}{\emph{NSDI}}. \bibinfo{pages}{419--434}.
+\newblock
+
+
+\bibitem[{Amazon Web Services}(2026a)]%
+        {aws2026durable}
+\bibfield{author}{\bibinfo{person}{{Amazon Web Services}}.} \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{{Lambda} Durable Functions}.
+\newblock \bibinfo{howpublished}{\url{https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html}}.
+\newblock
+
+
+\bibitem[{Amazon Web Services}(2026b)]%
+        {aws2026quotas}
+\bibfield{author}{\bibinfo{person}{{Amazon Web Services}}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{{Lambda} Quotas}.
+\newblock \bibinfo{howpublished}{\url{https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html}}.
+\newblock
+
+
+\bibitem[{Amazon Web Services}(2026c)]%
+        {aws2026lambdamicrovms}
+\bibfield{author}{\bibinfo{person}{{Amazon Web Services}}.} \bibinfo{year}{2026}\natexlab{c}.
+\newblock \bibinfo{title}{Run Isolated Sandboxes with Full Lifecycle Control: {AWS Lambda} Introduces {MicroVMs}}.
+\newblock \bibinfo{howpublished}{\url{https://aws.amazon.com/blogs/aws/run-isolated-sandboxes-with-full-lifecycle-control-aws-lambda-introduces-microvms/}}.
+\newblock
+
+
+\bibitem[{Amazon Web Services}(2026d)]%
+        {aws2026agentcore}
+\bibfield{author}{\bibinfo{person}{{Amazon Web Services}}.} \bibinfo{year}{2026}\natexlab{d}.
+\newblock \bibinfo{title}{Use Isolated Sessions for Agents ({Amazon Bedrock AgentCore})}.
+\newblock \bibinfo{howpublished}{\url{https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html}}.
+\newblock
+
+
+\bibitem[{Anthropic}(2026)]%
+        {anthropic2026caching}
+\bibfield{author}{\bibinfo{person}{{Anthropic}}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Prompt caching}.
+\newblock \bibinfo{howpublished}{\url{https://platform.claude.com/docs/en/build-with-claude/prompt-caching}}.
+\newblock
+
+
+\bibitem[Dong et~al\mbox{.}(2026)]%
+        {dong2026deltabox}
+\bibfield{author}{\bibinfo{person}{Yunpeng Dong}, \bibinfo{person}{Jingkai He}, \bibinfo{person}{Shiqi Liu}, {et~al\mbox{.}}} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{DeltaBox}: Scaling Stateful {AI} Agents with Millisecond-Level Sandbox Checkpoint/Rollback}.
+\newblock
+\showeprint[arxiv]{2605.22781}
+
+
+\bibitem[Dougherty et~al\mbox{.}(2026)]%
+        {dougherty2026agentic}
+\bibfield{author}{\bibinfo{person}{Ian Dougherty}, \bibinfo{person}{Natalie Lambert}, \bibinfo{person}{Joshua Wang}, {et~al\mbox{.}}} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Agentic Workflows are Serverless Applications, so deploy them that way!}
+\newblock \bibinfo{journal}{\emph{ACM SIGOPS Oper. Syst. Rev.}} \bibinfo{volume}{60}, \bibinfo{number}{1} (\bibinfo{year}{2026}), \bibinfo{pages}{30--40}.
+\newblock
+\href{https://doi.org/10.1145/3830422.3830426}{doi:\nolinkurl{10.1145/3830422.3830426}}
+
+
+\bibitem[{E2B}(2026)]%
+        {e2b2026infra}
+\bibfield{author}{\bibinfo{person}{{E2B}}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{E2B} Runtime}.
+\newblock \bibinfo{howpublished}{\url{https://github.com/e2b-dev/runtime}}.
+\newblock
+
+
+\bibitem[Hellerstein et~al\mbox{.}(2019)]%
+        {hellerstein2019serverless}
+\bibfield{author}{\bibinfo{person}{Joseph~M. Hellerstein}, \bibinfo{person}{Jose~M. Faleiro}, \bibinfo{person}{Joseph~E. Gonzalez}, {et~al\mbox{.}}} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Serverless Computing: One Step Forward, Two Steps Back}. In \bibinfo{booktitle}{\emph{CIDR}}.
+\newblock
+
+
+\bibitem[Jimenez et~al\mbox{.}(2024)]%
+        {jimenez2024swebench}
+\bibfield{author}{\bibinfo{person}{Carlos~E. Jimenez}, \bibinfo{person}{John Yang}, \bibinfo{person}{Alexander Wettig}, {et~al\mbox{.}}} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{SWE}-bench: Can Language Models Resolve Real-world {GitHub} Issues?}. In \bibinfo{booktitle}{\emph{ICLR}}.
+\newblock
+\showeprint[arxiv]{2310.06770}
+
+
+\bibitem[Jonas et~al\mbox{.}(2019)]%
+        {jonas2019cloud}
+\bibfield{author}{\bibinfo{person}{Eric Jonas}, \bibinfo{person}{Johann Schleier-Smith}, \bibinfo{person}{Vikram Sreekanti}, {et~al\mbox{.}}} \bibinfo{year}{2019}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Cloud Programming Simplified: A {Berkeley} View on Serverless Computing}}.
+\newblock \bibinfo{type}{{T}echnical {R}eport} UCB/EECS-2019-3. \bibinfo{institution}{UC Berkeley}.
+\newblock
+
+
+\bibitem[Khater et~al\mbox{.}(2024)]%
+        {khater2024nfv}
+\bibfield{author}{\bibinfo{person}{Abbas Khater}, \bibinfo{person}{Seyed~Amirmasoud Noohi}, \bibinfo{person}{Massoud~Reza Hashemi}, {and} \bibinfo{person}{Zeinab Zali}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{An {NFV}-Based Framework for Autonomous Deployment of New Protocols in {SDN} Networks}.
+\newblock \bibinfo{journal}{\emph{IEEE Access}}  \bibinfo{volume}{12} (\bibinfo{year}{2024}), \bibinfo{pages}{148727--148740}.
+\newblock
+\href{https://doi.org/10.1109/ACCESS.2024.3476244}{doi:\nolinkurl{10.1109/ACCESS.2024.3476244}}
+
+
+\bibitem[Kim and Lee(2019)]%
+        {kim2019functionbench}
+\bibfield{author}{\bibinfo{person}{Jeongchul Kim} {and} \bibinfo{person}{Kyungyong Lee}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{{FunctionBench}: A Suite of Workloads for Serverless Cloud Function Service}. In \bibinfo{booktitle}{\emph{IEEE CLOUD}}. \bibinfo{pages}{502--504}.
+\newblock
+\href{https://doi.org/10.1109/CLOUD.2019.00091}{doi:\nolinkurl{10.1109/CLOUD.2019.00091}}
+
+
+\bibitem[Merrill et~al\mbox{.}(2026)]%
+        {merrill2026terminalbench}
+\bibfield{author}{\bibinfo{person}{Mike~A. Merrill}, \bibinfo{person}{Alexander~Glenn Shaw}, \bibinfo{person}{Nicholas Carlini}, {et~al\mbox{.}}} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{Terminal-Bench}: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces}. In \bibinfo{booktitle}{\emph{ICLR}}.
+\newblock
+\showeprint[arxiv]{2601.11868}
+
+
+\bibitem[Noohi et~al\mbox{.}(2026a)]%
+        {noohi2026solution}
+\bibfield{author}{\bibinfo{person}{Amir Noohi}, \bibinfo{person}{Bita Asoodeh}, {and} \bibinfo{person}{Antonio Barbalace}.} \bibinfo{year}{2026}\natexlab{a}.
+\newblock \showarticletitle{Towards a Solution to the Management Scaling Paradox in Distributed {LLM} Inference}. In \bibinfo{booktitle}{\emph{EuroMLSys}}. \bibinfo{pages}{183--191}.
+\newblock
+\href{https://doi.org/10.1145/3805621.3807658}{doi:\nolinkurl{10.1145/3805621.3807658}}
+
+
+\bibitem[Noohi et~al\mbox{.}(2025)]%
+        {noohi2025rmai}
+\bibfield{author}{\bibinfo{person}{Amir Noohi}, \bibinfo{person}{Mostafa Derispour}, {and} \bibinfo{person}{Antonio Barbalace}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{RMAI}: Rethinking Memory for {AI} (Inference): In-Kernel Remote Shared Memory as a Software Alternative to {CXL}}. In \bibinfo{booktitle}{\emph{EuroMLSys}}. \bibinfo{pages}{122--131}.
+\newblock
+\href{https://doi.org/10.1145/3721146.3721954}{doi:\nolinkurl{10.1145/3721146.3721954}}
+
+
+\bibitem[Noohi et~al\mbox{.}(2026b)]%
+        {noohi2026ntsm}
+\bibfield{author}{\bibinfo{person}{Amir Noohi}, \bibinfo{person}{Mostafa Derispour}, \bibinfo{person}{Saba Ebrahimi}, {and} \bibinfo{person}{Antonio Barbalace}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \showarticletitle{{NTSM}: {OS}-Level Memory for Scaling {AI} Without Boundaries}. In \bibinfo{booktitle}{\emph{Middleware}}.
+\newblock
+
+
+\bibitem[Noohi et~al\mbox{.}(2026c)]%
+        {noohi2026sagepte}
+\bibfield{author}{\bibinfo{person}{Amir Noohi}, \bibinfo{person}{Mostafa Derispour}, \bibinfo{person}{Rodrigo C.~O. Rocha}, {et~al\mbox{.}}} \bibinfo{year}{2026}\natexlab{c}.
+\newblock \showarticletitle{{SagePTE}: Co-Locating Guest and Host {PTEs} to Accelerate Virtual Memory Translation}. In \bibinfo{booktitle}{\emph{MICRO}}.
+\newblock
+
+
+\bibitem[{OpenAI}(2024)]%
+        {openai2024swebenchverified}
+\bibfield{author}{\bibinfo{person}{{OpenAI}}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{Introducing {SWE}-bench Verified}.
+\newblock \bibinfo{howpublished}{\url{https://openai.com/index/introducing-swe-bench-verified/}}.
+\newblock
+
+
+\bibitem[Shahrad et~al\mbox{.}(2020)]%
+        {shahrad2020serverless}
+\bibfield{author}{\bibinfo{person}{Mohammad Shahrad}, \bibinfo{person}{Rodrigo Fonseca}, \bibinfo{person}{{\'I}{\~n}igo Goiri}, {et~al\mbox{.}}} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Serverless in the Wild: Characterizing and Optimizing the Serverless Workload at a Large Cloud Provider}. In \bibinfo{booktitle}{\emph{USENIX ATC}}. \bibinfo{pages}{205--218}.
+\newblock
+
+
+\bibitem[{SWE-agent team}(2026)]%
+        {miniswe2026docs}
+\bibfield{author}{\bibinfo{person}{{SWE-agent team}}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{mini-{SWE}-agent Documentation}.
+\newblock \bibinfo{howpublished}{\url{https://mini-swe-agent.com/latest/}}.
+\newblock
+
+
+\bibitem[Tokal et~al\mbox{.}(2025)]%
+        {tokal2025agentx}
+\bibfield{author}{\bibinfo{person}{Shiva Sai Krishna~Anand Tokal}, \bibinfo{person}{Vaibhav Jha}, \bibinfo{person}{Anand Eswaran}, {et~al\mbox{.}}} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{AgentX}: Towards Orchestrating Robust Agentic Workflow Patterns with {FaaS}-hosted {MCP} Services}.
+\newblock
+\showeprint[arxiv]{2509.07595}
+
+
+\bibitem[{vHive Ecosystem}(2026)]%
+        {vswarm2026github}
+\bibfield{author}{\bibinfo{person}{{vHive Ecosystem}}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{vSwarm}: Serverless Benchmarking Suite}.
+\newblock \bibinfo{howpublished}{\url{https://github.com/vhive-serverless/vSwarm}}.
+\newblock
+
+
+\bibitem[Yao et~al\mbox{.}(2023)]%
+        {yao2023react}
+\bibfield{author}{\bibinfo{person}{Shunyu Yao}, \bibinfo{person}{Jeffrey Zhao}, \bibinfo{person}{Dian Yu}, {et~al\mbox{.}}} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{ReAct}: Synergizing Reasoning and Acting in Language Models}. In \bibinfo{booktitle}{\emph{ICLR}}.
+\newblock
+\showeprint[arxiv]{2210.03629}
+
+
+\end{thebibliography}

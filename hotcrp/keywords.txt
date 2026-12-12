@@ -1,0 +1,8 @@
+serverless computing
+Function-as-a-Service
+agentic AI
+LLM agents
+sandboxing
+microVMs
+agent sessions
+workload characterization

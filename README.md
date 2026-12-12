@@ -29,6 +29,7 @@ and results are still in `study/` and in `study/FINDINGS.md`, but the paper no l
 | `tables/`, `gen_tables.py` | Table 1 (isolation survey), generated from `study/lit/`. |
 | `figures/` | Figure scripts (`make_*.py`), shared style (`paper_style.py`) and data access (`paper_data.py`). |
 | `build.sh`, `pack.py` | Build `main.pdf`; make a zip to upload to Overleaf. |
+| `hotcrp/` | The camera-ready bundle for HotCRP: PDF, minimal source zip, `.bbl`/`.aux`, abstract, references, CCS concepts, keywords. `hotcrp/make.sh` rebuilds it from the paper. |
 | `study/bench/` | Experiment and analysis scripts. |
 | `study/fc/` | Firecracker driver (`fcvm.py`) and the guest agent that runs each command (`fc-agent.c`). |
 | `study/serverless/` | The 14 functions, their HTTP handler and Dockerfile. |
@@ -51,6 +52,7 @@ python3 gen_camera_bib.py          # bibliography -> camera.bib
 python3 figures/make_all_figs.py   # figures      -> figures/*.pdf
 ./build.sh                         # paper        -> main.pdf (warns above 6 pages)
 python3 pack.py                    # optional: misfit-overleaf.zip to upload to Overleaf
+hotcrp/make.sh                     # the HotCRP bundle in hotcrp/ (rerun after any change to the paper)
 ```
 
 The first four steps read only files in this repository, so the paper can be rebuilt from it alone.

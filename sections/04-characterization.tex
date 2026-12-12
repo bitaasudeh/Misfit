@@ -62,10 +62,9 @@ than 90\% of its output characters match the live output after we mask
 digits. We count only commands that a replay under the session policy
 reproduces. For P3, the \textbf{memory limit} policy replays a session in one
 microVM with every command under one limit between \CapAMB{} and
-\TbCapEMB\,MB. These are Lambda's sizes of 128 to 2,048 binary megabytes. A
-command fails when
-the kernel's out-of-memory (OOM) killer kills one of its processes, or when
-it no longer finishes because it lacks the memory that it used live.
+\TbCapEMB\,MB, Lambda's sizes of 128 to 2,048\,MiB. A command fails when
+the out-of-memory (OOM) killer kills one of its processes, or when it stalls
+without the memory that it used live.
 
 \runin{Reference workload.} Functions only give the agent numbers a
 reference from the same microVM. We run \NumFn{} Python functions from FunctionBench
@@ -85,10 +84,9 @@ and b). However, tool calls are not independent. A tool call is one of \TbCmds{}
 and each step builds on what the earlier steps left in the sandbox. Only
 the whole session relies on no earlier call, and a session is not short. SWE-bench
 sessions end within \HmSessMaxMin{} minutes. In contrast, \TbSessOverLimit{}
-of the \TbSess{} Terminal-Bench sessions outlast the 15 minutes that Lambda
-allows a function, and the longest one lasts \TbSessMaxMin{} minutes. Even
-\TbCmdAtLimit{} single commands, a data set download and a test run, were
-still running when we stopped them after 15 minutes.
+of the \TbSess{} Terminal-Bench sessions, and even \TbCmdAtLimit{} single
+commands, outlast the 15 minutes that Lambda allows a function. The longest
+lasts \TbSessMaxMin{} minutes.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/state.pdf}
@@ -150,9 +148,8 @@ commands.}
 \label{sec:memory}
 
 P3 gives every call of a function one memory size. This fits a function,
-because a function runs one program. Its handler, with the interpreter
-included, peaks at \SvPeakTyp$\times$ its median memory, at the median over
-functions (\cref{fig:char}c). A session's commands are different programs,
+which runs one program. Its handler peaks at only \SvPeakTyp$\times$ its
+median memory (\cref{fig:char}c). A session's commands are different programs,
 and each runs in its own cgroup. A session's largest command peaks at
 \HmPeakTyp$\times$ the memory of its median command on SWE-bench and at
 \TbPeakTyp$\times$ on Terminal-Bench, at the median over sessions. The
@@ -162,8 +159,8 @@ command, a command fails in \HmCapASess{} of the \HmSess{} SWE-bench
 sessions and in \TbCapAFail{} of \TbCapAOf{} replayed Terminal-Bench sessions
 (\cref{fig:char}d). A limit of \CapDMB\,MB fails no SWE-bench session, but it
 still fails \TbCapDFail{} of \TbCapDOf{} Terminal-Bench sessions. A size that
-fits is mostly unused. Between commands, the guest holds only \HmIdleMB\,MB at
-the median over SWE-bench sessions.
+fits is mostly unused. The median SWE-bench guest holds \HmIdleMB\,MB between
+commands.
 
 \insight{3 (P3)}{A session's largest command needs
 \TbPeakTyp--\HmPeakTyp$\times$ the memory of its median command, and
@@ -173,16 +170,13 @@ sometimes gigabytes. A fixed size therefore fails commands or wastes memory.}
 \subsection{One cold start per session (P4)}
 \label{sec:lifecycle}
 
-P4 charges a cold start to a call that finds no warm sandbox. This property
-holds for agents too. The same microVM boots in \SvBootMs\,ms for a function
+P4 charges a cold start to a call that finds no warm sandbox. The same microVM boots in \SvBootMs\,ms for a function
 and in \HmBootMs\,ms for an agent (\cref{fig:char}a). Inside a session, the
 keep-alive timer (\cref{sec:bg-serverless}) never needs to expire, because
-\HmReplyUnderMin\% of the model's replies arrive within a minute. With a
-keep-alive time of a few minutes, only the first command of a session starts
-cold.
+\HmReplyUnderMin\% of the model's replies arrive within a minute.
 
-\insight{4 (P4)}{Only the first command of a session starts cold. P4 is the
-one property that holds for agents.}
+\insight{4 (P4)}{With a few minutes of keep-alive, only a session's first
+command starts cold, so P4 holds.}
 
 \vspace{-2mm}
 \subsection{An idle sandbox and no single owner (P5)}
@@ -190,19 +184,16 @@ one property that holds for agents.}
 
 P5 lets the provider alone decide how long an idle sandbox stays warm and
 when to discard it. An agent's sandbox is idle most of the time, because the
-harness waits for the model before it sends the next command. At the median, one reply takes \HmReply\,s on SWE-bench
+harness waits for the model's next command. At the median, one reply takes \HmReply\,s on SWE-bench
 and \TbReplyAll\,s on Terminal-Bench (\cref{fig:char}a). These waits add up to \HmWaitShare\% of a SWE-bench
 session and \TbWaitShare\% of a Terminal-Bench session at the median. In
 \TbBusySess{} of the \TbSess{} Terminal-Bench sessions, however, the sandbox
-computes for more than half of the time. An idle agent sandbox cannot be
-discarded as a function's sandbox can, because it holds the session
-(\cref{sec:state}). Freeing it means saving its memory. Saving the memory of
-a \SnapMemGB\,GB function microVM, which is the size of our agent sandboxes,
-took \SnapSave\,s at the median. Resuming took \SnapRestoreMs\,ms while the
-snapshot file was still in the host's page cache. A sandbox that is left
-running holds its memory through every wait. When a SWE-bench session ends,
-its microVM still occupies the \HmHostEndMB\,MB of host memory of its peak
-(median).
+computes for more than half of the time. An idle agent sandbox holds the
+session (\cref{sec:state}), so it cannot be discarded. Freeing it means
+saving its memory, which took \SnapSave\,s at the median for our
+\SnapMemGB\,GB microVM. A sandbox that is left
+running holds its memory through every wait. After a SWE-bench session ends,
+its microVM still holds \HmHostEndMB\,MB, its peak (median).
 
 There is also no single owner. Up to three parties run a session, and each
 has its own timer (\cref{fig:anatomy}b). The model provider caches the
@@ -211,10 +202,8 @@ on Anthropic's API~\cite{anthropic2026caching}. The
 harness ends the session. The sandbox service stops a sandbox after a
 timeout~\cite{aws2026agentcore,e2b2026infra}. The harness is kept separate
 because it holds the user's credentials, while the sandbox runs untrusted
-commands. Only the harness then
-knows whether the model is thinking or the user has left, and it
-owns neither the cache nor the sandbox.
+commands.
 
 \insight{5 (P5)}{The sandbox idles while the model thinks, but freeing it
-means saving its memory. Only the harness knows when that pays, and it owns
-neither the cache nor the sandbox.}
+means saving its memory. Only the harness knows whether the model is thinking
+or the user has left, and it owns neither the cache nor the sandbox.}

@@ -59,7 +59,7 @@ limit~\cite{aws2026quotas}. Second, each tool call can run as its own
 function, as AgentX runs its tools~\cite{tokal2025agentx}. Its outputs and
 changed files must then pass through external storage. Third, each tool call
 can be one step of a durable function, which guarantees the data that the
-step returns but not the files and processes that it leaves in the sandbox.
-Agent platforms instead give each session one sandbox for its whole
-life~\cite{aws2026agentcore,e2b2026infra}. \Cref{sec:char} tests one function
-per tool call against this.
+step returns but not the files and processes that it leaves.
+Agent platforms instead keep one sandbox per
+session~\cite{aws2026agentcore,e2b2026infra}. \Cref{sec:char} tests one
+function per tool call against this.
